@@ -142,6 +142,26 @@ SO THAT : I can see the line's position, length, and direction before releasing
 the mouse button to finalize it.
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
+TYPE     : USER STORY US1.008 : songboy3 : NotStarted
+NAME     : Eraser
+PRIORITY : 3
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+AS A     : user
+I WANT   : To select erase tool, set the radius, click and sweep the canvas and the
+           colors are erased
+SO THAT  : I can erase something that is drew previously but not needed currently
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US1.009 : songboy3 : NotStarted
+NAME     : Brush
+PRIORITY : 3
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+AS A     : user
+I WANT   : To select brush tool, set the radius and the color, click and sweep on
+           the canvas to fill a large area with the color
+SO THAT  : I can rapidly fill color on a large area
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
 TYPE     : BUG BUG1.001 : UTORID : NotStarted 
 NAME     : Icons instead of text for drawing mode selection
 PRIORITY : 1

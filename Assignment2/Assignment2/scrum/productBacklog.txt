@@ -116,7 +116,7 @@ I WANT   : To be able to select the current line thickness, to be applied
            		draw a squiggle
            	results in two thinly outlined circles and a thinly outlined 
            	rectangle as well as two thickly outlined rectangles and a thick squiggle
-SO THAT  : 
+SO THAT  :
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
 TYPE : USER STORY US2.001 : UTORID : xiejinc1

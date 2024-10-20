@@ -1,4 +1,4 @@
 member1: zhaoy439 Yanming,Zhao yanming.zhao@mail.utoronto.ca
 member2: xiejinc1 Jinchi Xie jinchi.xie@mail.utoronto.ca
-member3: UTORID NAME CONTACT_INFO
+member3: songboy3 Boyu Song byp.song@mail.utoronto.ca
 member4: UTORID NAME CONTACT_INFO

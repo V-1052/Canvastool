@@ -119,6 +119,29 @@ I WANT   : To be able to select the current line thickness, to be applied
 SO THAT  : 
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
+TYPE : USER STORY US2.001 : UTORID : xiejinc1
+NAME : Draw Line
+PRIORITY : 2
+ESTIMATE : (2 hours) ACTUAL :
+AS A : user
+I WANT : To click on a starting point, drag, and release to draw a straight line
+from the starting point to the current position. The line should be
+drawn using the current color, thickness, and fill style settings.
+SO THAT : I can add lines to my canvas 
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE : USER STORY US2.002 : UTORID : xiejinc1
+NAME : Line Drawing Feedback
+PRIORITY : 2
+ESTIMATE : (2 hours) ACTUAL :
+AS A : user
+I WANT : To see a preview of the line being drawn during the drag operation,
+updating in real-time as I move the cursor, similar to how circle and rectangle
+feedback works.
+SO THAT : I can see the line's position, length, and direction before releasing
+the mouse button to finalize it.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
 TYPE     : BUG BUG1.001 : UTORID : NotStarted 
 NAME     : Icons instead of text for drawing mode selection
 PRIORITY : 1

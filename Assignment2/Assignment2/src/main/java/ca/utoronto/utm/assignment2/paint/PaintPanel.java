@@ -49,19 +49,28 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                      System.out.println("Started Circle");
                      Point centre = new Point(mouseEvent.getX(), mouseEvent.getY());
                      this.circle=new Circle(centre, 0);
+                     this.model.addCircle(this.circle);
+
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED)) {
+                    this.model.removeLastCircle();
+                    double radius = Math.sqrt((this.circle.getCentre().x-mouseEvent.getX()) *
+                            (this.circle.getCentre().x-mouseEvent.getX()) +
+                            (this.circle.getCentre().y-mouseEvent.getY()) *
+                                    (this.circle.getCentre().y-mouseEvent.getY()));
+                    this.circle.setRadius(radius);
+                    this.model.addCircle(this.circle);
 
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_MOVED)) {
 
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_RELEASED)) {
                     if(this.circle!=null){
-                                // Problematic notion of radius and centre!!
-                                double radius = Math.sqrt((this.circle.getCentre().x-mouseEvent.getX()) *
-                                        (this.circle.getCentre().x-mouseEvent.getX()) +
-                                        (this.circle.getCentre().y-mouseEvent.getY()) *
-                                                (this.circle.getCentre().y-mouseEvent.getY()));
-                                this.circle.setRadius(radius);
-                                this.model.addCircle(this.circle);
+                                //this.model.removeLastCircle();
+                                //double radius = Math.sqrt((this.circle.getCentre().x-mouseEvent.getX()) *
+                                //        (this.circle.getCentre().x-mouseEvent.getX()) +
+                                //        (this.circle.getCentre().y-mouseEvent.getY()) *
+                                //                (this.circle.getCentre().y-mouseEvent.getY()));
+                                //this.circle.setRadius(radius);
+
                                 System.out.println("Added Circle");
                                 this.circle=null;
                         }

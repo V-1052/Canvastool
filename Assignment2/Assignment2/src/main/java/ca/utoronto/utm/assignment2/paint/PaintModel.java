@@ -25,4 +25,10 @@ public class PaintModel extends Observable {
         public ArrayList<Circle> getCircles(){
                 return circles;
         }
+        public Circle getLastCircle(){
+                return circles.get(circles.size()-1);
+        }
+        public void removeLastCircle(){
+                circles.remove(circles.size()-1);
+        }
 }

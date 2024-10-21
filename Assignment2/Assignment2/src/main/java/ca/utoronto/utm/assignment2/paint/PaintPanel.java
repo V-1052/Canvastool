@@ -46,9 +46,9 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
         switch(this.mode){
             case "Circle":
                 if(mouseEventType.equals(MouseEvent.MOUSE_PRESSED)) {
-                    System.out.println("Started Circle");
+                     System.out.println("Started Circle");
                      Point centre = new Point(mouseEvent.getX(), mouseEvent.getY());
-                        this.circle=new Circle(centre, 0);
+                     this.circle=new Circle(centre, 0);
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED)) {
 
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_MOVED)) {
@@ -56,7 +56,10 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_RELEASED)) {
                     if(this.circle!=null){
                                 // Problematic notion of radius and centre!!
-                                double radius = Math.abs(this.circle.getCentre().x-mouseEvent.getX());
+                                double radius = Math.sqrt((this.circle.getCentre().x-mouseEvent.getX()) *
+                                        (this.circle.getCentre().x-mouseEvent.getX()) +
+                                        (this.circle.getCentre().y-mouseEvent.getY()) *
+                                                (this.circle.getCentre().y-mouseEvent.getY()));
                                 this.circle.setRadius(radius);
                                 this.model.addCircle(this.circle);
                                 System.out.println("Added Circle");
@@ -104,7 +107,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                         double x = c.getCentre().x;
                         double y = c.getCentre().y;
                         double radius = c.getRadius();
-                        g2d.fillOval(x, y, radius, radius);
+                        g2d.fillOval(x-radius, y-radius, radius*2, radius*2);
                 }
     }
 }

@@ -30,16 +30,6 @@ SO THAT  : I can see the circle I am about to build on release of the mouse
            button.
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : USER STORY US1.003 : xiejinc1 : Started 
-NAME     : Draw Rectangle
-PRIORITY : 2
-ESTIMATE : 2 hours   ACTUAL :
-AS A     : user
-I WANT   : To click on one corner of a rectangle, drag, and release to 
-		   specify two corners of a rectangle to be drawn in the current style.
-SO THAT  : I can add rectangles to my canvas
---------------------------------------------------------------------------
---------------------------------------------------------------------------
 TYPE     : USER STORY US1.004 : zhaoy439 : Started
 NAME     : Draw Rectangle Feedback
 PRIORITY : 2
@@ -184,13 +174,6 @@ SO THAT  : I can manage complex drawings more effectively without affecting
 other parts of my artwork.
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : BUG BUG1.001 : xiejinc1 : Started 
-NAME     : Icons instead of text for drawing mode selection
-PRIORITY : 1
-ESTIMATE : 2 hours   ACTUAL :
-ISSUE    : Would be nice to have icons instead of "Circle", "Rectangle", ...
---------------------------------------------------------------------------
---------------------------------------------------------------------------
 TYPE     : BUG BUG1.002 : zhaoy439 : Started
 NAME     : Drawing selection mode not indicated
 PRIORITY : 1
@@ -252,6 +235,21 @@ I WANT   : To click the center of the circle, drag, and release to specify
            a circle to be drawn in the current style.
 SO THAT  : I can add circles to my canvas
 --------------------------------------------------------------------------
-
+--------------------------------------------------------------------------
+TYPE     : USER STORY US1.003 : xiejinc1 : Complete 
+NAME     : Draw Rectangle
+PRIORITY : 2
+ESTIMATE : 2 hours   ACTUAL :2 hours
+AS A     : user
+I WANT   : To click on one corner of a rectangle, drag, and release to 
+		   specify two corners of a rectangle to be drawn in the current style.
+SO THAT  : I can add rectangles to my canvas
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : BUG BUG1.001 : xiejinc1 : Complete 
+NAME     : Icons instead of text for drawing mode selection
+PRIORITY : 1
+ESTIMATE : 2 hours   ACTUAL :2 hours
+ISSUE    : Would be nice to have icons instead of "Circle", "Rectangle", ...
 # OMITTED USER STORIES/BUGS BELOW   ###########################################
 

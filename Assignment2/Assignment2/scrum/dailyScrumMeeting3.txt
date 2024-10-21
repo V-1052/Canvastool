@@ -33,7 +33,7 @@ Oct 19,2024
 
 Oct 20,2024
 	What I did yesterday:
-	What I will do today: Fixed bug1.005 006
+	What I will do today: Fixed bug1.005 006, Completed US1.002
 	Obstacles I face:
 
 Oct 21,2024

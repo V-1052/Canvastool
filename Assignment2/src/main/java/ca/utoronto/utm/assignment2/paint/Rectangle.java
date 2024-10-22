@@ -13,12 +13,24 @@ public class Rectangle {
         this.height = height;
     }
 
+    public Rectangle(Point startpoint) {
+        this.startpoint = startpoint;
+        this.endpoint = new Point(0,0);
+        this.width = 0;
+        this.height = 0;
+    }
+
     public Point GetStartPiont(){return startpoint;}
     public void SetStartPoint(Point startpoint){this.startpoint = startpoint;}
     public Point GetEndPiont(){return endpoint;}
-    public void SetEndPoint(Point endpoint){this.endpoint = endpoint;}
+
+    public void SetEndPoint(Point endpoint){
+        this.endpoint = endpoint;
+        this.width = Math.abs(startpoint.x - endpoint.x);
+        this.height = Math.abs(startpoint.y - endpoint.y);
+    }
     public double GetWidth(){return width;}
-    public void SetWidth(double width){this.width = width;}
+//    public void SetWidth(double width){this.width = width;}
     public double GetHeight(){return height;}
-    public void SetHeight(double height){this.height = height;}
+//    public void SetHeight(double height){this.height = height;}
 }

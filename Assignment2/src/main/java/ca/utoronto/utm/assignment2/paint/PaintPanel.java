@@ -15,7 +15,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
     private PaintModel model;
 
     public Circle circle; // This is VERY UGLY, should somehow fix this!!
-
+    public Rectangle rectangle;
     public PaintPanel(PaintModel model) {
         super(300, 300);
         this.model=model;
@@ -77,7 +77,34 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 }
 
                 break;
-            case "Rectangle": break;
+            case "Rectangle": if(mouseEventType.equals(MouseEvent.MOUSE_PRESSED)) {
+                System.out.println("Started Rectangle");
+                Point start = new Point(mouseEvent.getX(), mouseEvent.getY());
+                this.rectangle=new Rectangle(start);
+                this.model.addRectangle(this.rectangle);
+
+            } else if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED)) {
+                this.model.removeLastRectangles();
+                this.rectangle.SetEndPoint(new Point(mouseEvent.getX(), mouseEvent.getY()));
+                this.model.addRectangle(this.rectangle);
+
+            } else if (mouseEventType.equals(MouseEvent.MOUSE_MOVED)) {
+
+            } else if (mouseEventType.equals(MouseEvent.MOUSE_RELEASED)) {
+                if(this.rectangle!=null){
+                    //this.model.removeLastCircle();
+                    //double radius = Math.sqrt((this.circle.getCentre().x-mouseEvent.getX()) *
+                    //        (this.circle.getCentre().x-mouseEvent.getX()) +
+                    //        (this.circle.getCentre().y-mouseEvent.getY()) *
+                    //                (this.circle.getCentre().y-mouseEvent.getY()));
+                    //this.circle.setRadius(radius);
+
+                    System.out.println("Added Rectangle");
+                    this.rectangle=null;
+                }
+            }
+
+                break;
             case "Square": break;
             case "Squiggle":
                 if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED)) {
@@ -118,5 +145,17 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                         double radius = c.getRadius();
                         g2d.fillOval(x-radius, y-radius, radius*2, radius*2);
                 }
+                // Draw Rectangles
+                ArrayList<Rectangle> rectangles = this.model.getRectangles();
+
+                g2d.setFill(Color.BLUEVIOLET);
+                for(Rectangle r: this.model.getRectangles()){
+                    double x = Math.min(r.GetStartPiont().x,r.GetEndPiont().x);
+                    double y = Math.min(r.GetStartPiont().y,r.GetEndPiont().y);
+                    double w = r.GetWidth();
+                    double h = r.GetHeight();
+                    g2d.fillRect(x,y,w,h);
+                }
+
     }
 }

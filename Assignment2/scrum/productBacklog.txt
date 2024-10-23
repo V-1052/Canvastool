@@ -160,7 +160,6 @@ SO THAT  : I can manage complex drawings more effectively without affecting
 other parts of my artwork.
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-<<<<<<< HEAD
 TYPE    : USER STORY US2.231 : xiejinc1 : NotStarted
 NAME    : Draw Triangle
 PRIORITY: 2

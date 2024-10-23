@@ -179,6 +179,27 @@ ESTIMATE : 1 day    ACTUAL :
 AS A     : user
 I WANT   : Similarly to Draw Circle Feedback, display the triangle in mid construction.
 SO THAT  : I can see the triangle I am about to build on the second release of the mouse button.
+=======
+TYPE     : USER STORY US2.211 : songboy3 : NotStarted 
+NAME     : Draw oval
+PRIORITY : 2
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+AS A     : user
+I WANT   : To click a corner, drag, and release to specify two corners of boundaries 
+		of an oval to be drawn in current style
+SO THAT  : I can draw ovals to my canvas
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US2.212 : songboy3 : NotStarted 
+NAME     : Draw oval feedback
+PRIORITY : 2
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+AS A     : user
+I WANT   : When drawing an oval, during the drag, an temporary oval representing
+		the view of the oval to be drawn is displayed on the canvas. 
+		It should change its shape as the user drags
+SO THAT  : I can see the oval I am about to draw
+>>>>>>> 4899b388d08730d5e70692f00795ac422d2a28f5
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
 TYPE     : USER STORY US2.221 : songboy3 : NotStarted

@@ -16,20 +16,6 @@
 # as appropriate.
 
 --------------------------------------------------------------------------
-TYPE     : USER STORY US1.002 : UTORID : NotStarted 
-NAME     : Draw Circle Feedback
-PRIORITY : 2 
-ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
-AS A     : user
-I WANT   : As a user is specifying a Circle, during the drag, a 'current'
-           circle should be on display. As the user drags, the 'current'
-           circle changes in real time so that a circle is drawn with
-           centre at users initial circle click, with radius out to
-           the current dragged mouse position.
-SO THAT  : I can see the circle I am about to build on release of the mouse
-           button.
---------------------------------------------------------------------------
---------------------------------------------------------------------------
 TYPE     : USER STORY US1.004 : zhaoy439 : Started
 NAME     : Draw Rectangle Feedback
 PRIORITY : 2
@@ -174,6 +160,7 @@ SO THAT  : I can manage complex drawings more effectively without affecting
 other parts of my artwork.
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
+<<<<<<< HEAD
 TYPE    : USER STORY US2.231 : xiejinc1 : NotStarted
 NAME    : Draw Triangle
 PRIORITY: 2
@@ -193,6 +180,27 @@ ESTIMATE : 1 day    ACTUAL :
 AS A     : user
 I WANT   : Similarly to Draw Circle Feedback, display the triangle in mid construction.
 SO THAT  : I can see the triangle I am about to build on the second release of the mouse button.
+=======
+TYPE     : USER STORY US2.211 : songboy3 : NotStarted 
+NAME     : Draw oval
+PRIORITY : 2
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+AS A     : user
+I WANT   : To click a corner, drag, and release to specify two corners of boundaries 
+		of an oval to be drawn in current style
+SO THAT  : I can draw ovals to my canvas
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US2.212 : songboy3 : NotStarted 
+NAME     : Draw oval feedback
+PRIORITY : 2
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+AS A     : user
+I WANT   : When drawing an oval, during the drag, an temporary oval representing
+		the view of the oval to be drawn is displayed on the canvas. 
+		It should change its shape as the user drags
+SO THAT  : I can see the oval I am about to draw
+>>>>>>> 4899b388d08730d5e70692f00795ac422d2a28f5
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
 TYPE     : BUG BUG1.002 : zhaoy439 : Started
@@ -267,10 +275,47 @@ I WANT   : To click on one corner of a rectangle, drag, and release to
 SO THAT  : I can add rectangles to my canvas
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
+TYPE     : USER STORY US2.211 : zhaoy439 : Started
+NAME     : Draw Square
+PRIORITY : 1
+ESTIMATE : 1 day ACTUAL :
+AS A     : user
+I WANT   : To click on one corner of a square, drag, and release to
+           		   specify two corners of a square to be drawn in the current style.
+SO THAT  : I can add square to my canvas
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US2.212 : zhaoy439 : Started
+NAME     : Draw Square Feedback
+PRIORITY : 1
+ESTIMATE : 1 day ACTUAL :
+AS A     : user
+I WANT   : To see a preview of the square being drawn during the drag operation,
+           updating in real-time as I move the cursor, similar to how circle and rectangle
+           feedback works.
+SO THAT : I can see the square's position, length, and width before releasing
+           the mouse button to finalize it.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
 TYPE     : BUG BUG1.001 : xiejinc1 : Complete 
 NAME     : Icons instead of text for drawing mode selection
 PRIORITY : 1
 ESTIMATE : 2 hours   ACTUAL :2 hours
 ISSUE    : Would be nice to have icons instead of "Circle", "Rectangle", ...
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US1.002 : songboy3 : Completed 
+NAME     : Draw Circle Feedback
+PRIORITY : 2 
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+AS A     : user
+I WANT   : As a user is specifying a Circle, during the drag, a 'current'
+           circle should be on display. As the user drags, the 'current'
+           circle changes in real time so that a circle is drawn with
+           centre at users initial circle click, with radius out to
+           the current dragged mouse position.
+SO THAT  : I can see the circle I am about to build on release of the mouse
+           button.
+--------------------------------------------------------------------------
 # OMITTED USER STORIES/BUGS BELOW   ###########################################
 

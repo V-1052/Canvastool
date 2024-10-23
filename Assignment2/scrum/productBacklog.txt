@@ -253,6 +253,28 @@ I WANT   : To click on one corner of a rectangle, drag, and release to
 SO THAT  : I can add rectangles to my canvas
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
+TYPE     : USER STORY US2.211 : zhaoy439 : Started
+NAME     : Draw Square
+PRIORITY : 1
+ESTIMATE : 1 day ACTUAL :
+AS A     : user
+I WANT   : To click on one corner of a square, drag, and release to
+           		   specify two corners of a square to be drawn in the current style.
+SO THAT  : I can add square to my canvas
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US2.212 : zhaoy439 : Started
+NAME     : Draw Square Feedback
+PRIORITY : 1
+ESTIMATE : 1 day ACTUAL :
+AS A     : user
+I WANT   : To see a preview of the square being drawn during the drag operation,
+           updating in real-time as I move the cursor, similar to how circle and rectangle
+           feedback works.
+SO THAT : I can see the square's position, length, and width before releasing
+           the mouse button to finalize it.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
 TYPE     : BUG BUG1.001 : xiejinc1 : Complete 
 NAME     : Icons instead of text for drawing mode selection
 PRIORITY : 1

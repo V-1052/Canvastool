@@ -217,7 +217,7 @@ ISSUE    : The first click should specify the center of the circle, with
 TYPE     : BUG BUG3.001 : zhaoy439 : Completed
 NAME     : Triangle drawing is broken
 PRIORITY : 1
-ESTIMATE : 1 hour    ACTUAL :
+ESTIMATE : 1 hour    ACTUAL :2 hours
 ISSUE    : The current implementation of the triangle drawing feature is not
            functioning as expected. When attempting to draw a triangle, the first
            click correctly draws a line segment, but an additional drag action is

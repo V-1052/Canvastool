@@ -114,6 +114,20 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 }
                 break;
             case "Polyline": break;
+            case "Oval":
+                if(mouseEventType.equals(MouseEvent.MOUSE_PRESSED)) {
+                    System.out.println("Started Oval");
+                    Oval oval = new Oval(new Point(mouseEvent.getX(), mouseEvent.getY()),
+                            new Point(mouseEvent.getX(), mouseEvent.getY()));
+                    this.model.addOval(oval);
+                } else if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED)) {
+                    Oval oval = this.model.getLastOval();
+                    this.model.removeLastOvals();
+                    oval.setEnd(new Point(mouseEvent.getX(), mouseEvent.getY()));
+                    this.model.addOval(oval);
+                } else if (mouseEventType.equals(MouseEvent.MOUSE_RELEASED)) {
+                    System.out.println("Added Oval");
+                }
             default: break;
         }
     }
@@ -157,5 +171,14 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                     g2d.fillRect(x,y,w,h);
                 }
 
+                // Draw Ovals
+                g2d.setFill(Color.BLACK);
+                for(Oval oval: this.model.getOvals()) {
+                    double x = Math.min(oval.getStart().x, oval.getEnd().x);
+                    double y = Math.min(oval.getStart().y, oval.getEnd().y);
+                    double w = Math.abs(oval.getStart().x-oval.getEnd().x);
+                    double h = Math.abs(oval.getStart().y-oval.getEnd().y);
+                    g2d.fillOval(x, y, w, h);
+                }
     }
 }

@@ -130,7 +130,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                     this.model.addOval(oval);
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED)) {
                     Oval oval = this.model.getLastOval();
-                    this.model.removeLastOvals();
+                    this.model.removeLastOval();
                     oval.setEnd(new Point(mouseEvent.getX(), mouseEvent.getY()));
                     this.model.addOval(oval);
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_RELEASED)) {

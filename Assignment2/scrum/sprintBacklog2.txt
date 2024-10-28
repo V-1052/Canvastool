@@ -5,7 +5,7 @@
 # Sprint 2 Oct 20-Oct 27, 2024
 # Sprint 2 Backlog UserStories go below
 --------------------------------------------------------------------------
-TYPE     : USER STORY US2.211 : zhaoy439 : Started
+TYPE     : USER STORY US2.211 : zhaoy439 : Completed
 NAME     : Draw Square
 PRIORITY : 1
 ESTIMATE : 1 day ACTUAL :
@@ -15,7 +15,7 @@ I WANT   : To click on one corner of a square, drag, and release to
 SO THAT  : I can add square to my canvas
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : USER STORY US2.212 : zhaoy439 : Started
+TYPE     : USER STORY US2.212 : zhaoy439 : Completed
 NAME     : Draw Square Feedback
 PRIORITY : 1
 ESTIMATE : 1 day ACTUAL :

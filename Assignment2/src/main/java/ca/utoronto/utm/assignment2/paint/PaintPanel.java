@@ -15,6 +15,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
     private String mode = "Circle";
     private PaintModel model;
     private boolean drawline = false;
+    private boolean isdragging = false;
 
     public Circle circle; // This is VERY UGLY, should somehow fix this!!
     public Rectangle rectangle;
@@ -159,13 +160,16 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                     this.triangle = new Triangle(start);
                     this.model.addTriangle(this.triangle);
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED) && !drawline) {
+                    isdragging = true;
                     this.triangle.SetbaseEnd(new Point(mouseEvent.getX(), mouseEvent.getY()));
                     this.triangle.SetBaseline(Math.hypot(this.triangle.getBaseEnd().x - this.triangle.getBaseStart().x, this.triangle.getBaseEnd().y - this.triangle.getBaseStart().y));
                     this.model.addTriangle(this.triangle);
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_RELEASED) && !triangle.getBaseDraw()) {
+                    isdragging = false;
                     this.triangle.lineDrawn();
                     drawline = true;
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED) && triangle.getBaseDraw()) {
+                    isdragging = true;
                     this.model.removeLastTriangles();
                     this.triangle.SetThirdPoint(new Point(mouseEvent.getX(), mouseEvent.getY()));
                     this.triangle.SetSecond(Math.hypot(this.triangle.getThirdPoint().x - this.triangle.getBaseEnd().x, this.triangle.getThirdPoint().y - this.triangle.getBaseEnd().y));
@@ -173,6 +177,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                     this.model.addTriangle(this.triangle);
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_RELEASED) && triangle.getBaseDraw()) {
                     drawline = false;
+                    isdragging = false;
                     System.out.println("Added Triangle");
                     this.triangle = null;
                 }
@@ -264,7 +269,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 double y3 = triangle.getThirdPoint().y;
 
                 g2d.fillPolygon(new double[]{x1, x2, x3}, new double[]{y1, y2, y3}, 3);
-            } else {
+            } else if(isdragging) {
                 double x1 = triangle.getBaseStart().x;
                 double y1 = triangle.getBaseStart().y;
                 double x2 = triangle.getBaseEnd().x;

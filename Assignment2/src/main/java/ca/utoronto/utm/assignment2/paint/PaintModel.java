@@ -29,8 +29,9 @@ public class PaintModel extends Observable {
                 this.setChanged();
                 this.notifyObservers();
         }
-        public void addOval(Oval o){
+        public void addOval(Oval o) {
                 this.ovals.add(o);
+        }
         public void addTriangle(Triangle t){
                 this.triangles.add(t);
                 this.setChanged();
@@ -56,7 +57,7 @@ public class PaintModel extends Observable {
         public void removeLastRectangles(){
                 rectangles.remove(rectangles.size()-1);
         }
-        public void removeLastOvals(){ovals.remove(ovals.size()-1);
+        public void removeLastOvals(){ovals.remove(ovals.size()-1);}
         public void removeLastTriangles(){
                 triangles.remove(triangles.size()-1);
         }

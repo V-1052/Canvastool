@@ -128,6 +128,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                     this.model.addOval(oval);
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_RELEASED)) {
                     System.out.println("Added Oval");
+                }
             case "Triangle":
                 if(mouseEventType.equals(MouseEvent.MOUSE_PRESSED)) {
                     System.out.println("Started Triangle");
@@ -135,7 +136,6 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                     this.triangle =new Triangle(start);
                     this.model.addTriangle(this.triangle);
                 }else if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED) && !triangle.getBaseDraw()) {
-                    this.model.removeLastRectangles();
                     this.triangle.SetbaseEnd(new Point(mouseEvent.getX(), mouseEvent.getY()));
                     this.triangle.SetBaseline(Math.hypot(this.triangle.getBaseEnd().x - this.triangle.getBaseStart().x, this.triangle.getBaseEnd().y - this.triangle.getBaseStart().y));
                     this.model.addTriangle(this.triangle);
@@ -159,7 +159,6 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
             default: break;
         }
     }
-    @Override
     public void update(Observable o, Object arg) {
 
                 GraphicsContext g2d = this.getGraphicsContext2D();

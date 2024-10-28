@@ -187,6 +187,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 Point p2 = points.get(i + 1);
                 g2d.strokeLine(p1.x, p1.y, p2.x, p2.y);
             }
+
         }
 
         // Draw Circles

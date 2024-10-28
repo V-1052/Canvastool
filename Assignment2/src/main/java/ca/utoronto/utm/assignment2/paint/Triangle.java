@@ -40,6 +40,7 @@ public class Triangle {
         this.baseDrawn = false;
     }
 
+
     public Point getBaseStart() {return baseStart;}
 
     public Point getBaseEnd() {return baseEnd;}

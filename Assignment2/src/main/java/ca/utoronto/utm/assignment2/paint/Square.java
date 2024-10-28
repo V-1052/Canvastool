@@ -1,19 +1,18 @@
 package ca.utoronto.utm.assignment2.paint;
 
 public class Square extends Shape{
-    private Point startpoint;
-    private Point endpoint;
+
     private double width;
     private double height;
 
     public Square(Point start) {
         super(start);
-        this.startpoint = start;
-        this.endpoint = new Point(0,0);
+        points.add(new Point(0,0));
         this.width = 0;
         this.height = 0;
     }
     public void setEnd(Point end) {
+        points.set(1,end);
         width = getEnd().x - getStart().x;
         height = getEnd().y - getStart().y;
     }

@@ -59,10 +59,10 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
 
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED)) {
                     this.model.removeLastCircle();
-                    double radius = Math.sqrt((this.circle.getCentre().x - mouseEvent.getX()) *
-                            (this.circle.getCentre().x - mouseEvent.getX()) +
-                            (this.circle.getCentre().y - mouseEvent.getY()) *
-                                    (this.circle.getCentre().y - mouseEvent.getY()));
+                    double radius = Math.sqrt((this.circle.getStart().x - mouseEvent.getX()) *
+                            (this.circle.getStart().x - mouseEvent.getX()) +
+                            (this.circle.getStart().y - mouseEvent.getY()) *
+                                    (this.circle.getStart().y - mouseEvent.getY()));
                     this.circle.setRadius(radius);
                     this.model.addCircle(this.circle);
 
@@ -85,7 +85,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
 
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED)) {
                     this.model.removeLastRectangles();
-                    this.rectangle.SetEndPoint(new Point(mouseEvent.getX(), mouseEvent.getY()));
+                    this.rectangle.setEnd(new Point(mouseEvent.getX(), mouseEvent.getY()));
                     this.model.addRectangle(this.rectangle);
 
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_MOVED)) {
@@ -156,21 +156,21 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                       this.model.addTriangle();
                     }
                     else if(this.triangle.getNumPoints()==1){
-                        this.triangle.setEnd(start);
+                        this.triangle.addPoint(start);
                         this.model.addTriangle();
                     }
                     else {
-                        this.triangle.setEnd(start);
+                        this.triangle.addPoint(start);
                     }
 
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED)) {
                     Point start = new Point(mouseEvent.getX(), mouseEvent.getY());
                     if(this.triangle.getNumPoints()==1){
-                        triangle.setEnd(start);
+                        triangle.addPoint(start);
                     }
                     else {
                         triangle.removePoint();
-                        triangle.setEnd(start);
+                        triangle.addPoint(start);
                     }
                     model.hasChanged();
                     model.notifyObservers();
@@ -216,8 +216,8 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
 
         g2d.setFill(Color.GREEN);
         for (Circle c : this.model.getCircles()) {
-            double x = c.getCentre().x;
-            double y = c.getCentre().y;
+            double x = c.getStart().x;
+            double y = c.getStart().y;
             double radius = c.getRadius();
             g2d.fillOval(x - radius, y - radius, radius * 2, radius * 2);
         }
@@ -226,8 +226,8 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
 
         g2d.setFill(Color.BLUEVIOLET);
         for (Rectangle r : this.model.getRectangles()) {
-            double x = Math.min(r.GetStartPiont().x, r.GetEndPiont().x);
-            double y = Math.min(r.GetStartPiont().y, r.GetEndPiont().y);
+            double x = Math.min(r.getStart().x, r.getEnd().x);
+            double y = Math.min(r.getStart().y, r.getEnd().y);
             double w = r.GetWidth();
             double h = r.GetHeight();
             g2d.fillRect(x, y, w, h);

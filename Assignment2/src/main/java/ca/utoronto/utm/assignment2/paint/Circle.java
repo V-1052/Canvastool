@@ -1,21 +1,17 @@
 package ca.utoronto.utm.assignment2.paint;
 
 
-public class Circle {
-        private Point centre;
+public class Circle extends Shape{
+
         private double radius;
 
         public Circle(Point centre, int radius){
-                this.centre = centre;
+                super(centre);
                 this.radius = radius;
         }
 
-        public Point getCentre() {
-                return centre;
-        }
-
         public void setCentre(Point centre) {
-                this.centre = centre;
+                this.points.set(0,centre);
         }
 
         public double getRadius() {

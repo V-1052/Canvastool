@@ -6,6 +6,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 
+import java.lang.foreign.MemorySegment;
 import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
@@ -18,7 +19,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
     public Circle circle; // This is VERY UGLY, should somehow fix this!!
     public Rectangle rectangle;
     public Triangle triangle;
-
+    public Square square;
 
     public PaintPanel(PaintModel model) {
         super(300, 300);
@@ -98,13 +99,6 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
 
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_RELEASED)) {
                     if (this.rectangle != null) {
-                        //this.model.removeLastCircle();
-                        //double radius = Math.sqrt((this.circle.getCentre().x-mouseEvent.getX()) *
-                        //        (this.circle.getCentre().x-mouseEvent.getX()) +
-                        //        (this.circle.getCentre().y-mouseEvent.getY()) *
-                        //                (this.circle.getCentre().y-mouseEvent.getY()));
-                        //this.circle.setRadius(radius);
-
                         System.out.println("Added Rectangle");
                         this.rectangle = null;
                     }
@@ -112,6 +106,27 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
 
                 break;
             case "Square":
+                if (mouseEventType.equals(MouseEvent.MOUSE_PRESSED)) {
+                    System.out.println("Started Square");
+                    Point start = new Point(mouseEvent.getX(), mouseEvent.getY());
+                    this.square = new Square(start);
+                    this.model.addSquare(this.square);
+
+                } else if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED)) {
+                    this.model.removeLastSquare();
+                    this.square.setEnd(new Point(mouseEvent.getX(),
+                            mouseEvent.getY()));
+                    this.model.addSquare(this.square);
+
+                } else if (mouseEventType.equals(MouseEvent.MOUSE_MOVED)) {
+
+                } else if (mouseEventType.equals(MouseEvent.MOUSE_RELEASED)) {
+                    if (this.square != null) {
+                        System.out.println("Added Square");
+                        this.square = null;
+                    }
+                }
+
                 break;
             case "Squiggle":
                 if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED)) {
@@ -204,6 +219,27 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
             double w = r.GetWidth();
             double h = r.GetHeight();
             g2d.fillRect(x, y, w, h);
+        }
+
+        g2d.setFill(Color.PALEGOLDENROD);
+        for (Square s : this.model.getSquares()) {
+            double x = Math.min(s.getStart().x, s.getEnd().x);
+            double y = Math.min(s.getStart().y, s.getEnd().y);
+            double w = s.getWidth();
+            double h = s.getHeight();
+            double side = Math.abs(Math.max(Math.abs(w),Math.abs(h)));
+            if (w>0 && h>0) {
+                g2d.fillRect(s.getStart().x,  s.getStart().y, side, side);
+            }
+            else if(w>0 && h<0){
+                g2d.fillRect(s.getStart().x,  s.getStart().y-side, side, side);
+            }
+            else if(w<0 && h>0){
+                g2d.fillRect(s.getStart().x-side,  s.getStart().y, side, side);
+            }
+            else {
+                g2d.fillRect(s.getStart().x-side,  s.getStart().y-side, side, side);
+            }
         }
 
         // Draw Ovals

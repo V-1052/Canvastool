@@ -69,7 +69,7 @@ I WANT   : When drawing an oval, during the drag, an temporary oval representing
 SO THAT  : I can see the oval I am about to draw
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : BUG BUG?.003 : UTORID : NotStarted
+TYPE     : BUG BUG3.303 : UTORID : NotStarted
 NAME     : Architecture behind choosing selection mode is poor
 PRIORITY : 3
 ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :

@@ -214,7 +214,7 @@ ISSUE    : The first click should specify the center of the circle, with
            implementation.
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : BUG BUG3.001 : zhaoy439 : NotStarted
+TYPE     : BUG BUG3.001 : zhaoy439 : Completed
 NAME     : Triangle drawing is broken
 PRIORITY : 1
 ESTIMATE : 1 hour    ACTUAL :

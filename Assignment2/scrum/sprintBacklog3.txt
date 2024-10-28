@@ -6,7 +6,7 @@
 # Sprint 3 Backlog UserStories go below
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : BUG BUG3.001 : zhaoy439 : Start
+TYPE     : BUG BUG3.001 : zhaoy439 : Completed
 NAME     : Triangle drawing is broken
 PRIORITY : 1
 ESTIMATE : 1 hour    ACTUAL :

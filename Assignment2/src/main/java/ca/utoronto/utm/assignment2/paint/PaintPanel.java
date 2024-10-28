@@ -128,6 +128,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                     this.model.addOval(oval);
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_RELEASED)) {
                     System.out.println("Added Oval");
+                }
             case "Triangle":
                 if(mouseEventType.equals(MouseEvent.MOUSE_PRESSED)) {
                     System.out.println("Started Triangle");

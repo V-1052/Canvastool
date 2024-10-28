@@ -5,6 +5,7 @@
 # Sprint 2 Oct 20-Oct 27, 2024
 # Sprint 2 Backlog UserStories go below
 --------------------------------------------------------------------------
+<<<<<<< HEAD
 TYPE     : USER STORY US2.211 : zhaoy439 : Started
 NAME     : Draw Square
 PRIORITY : 1

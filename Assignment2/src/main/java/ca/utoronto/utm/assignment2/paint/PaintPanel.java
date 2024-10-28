@@ -71,13 +71,6 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
 
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_RELEASED)) {
                     if (this.circle != null) {
-                        //this.model.removeLastCircle();
-                        //double radius = Math.sqrt((this.circle.getCentre().x-mouseEvent.getX()) *
-                        //        (this.circle.getCentre().x-mouseEvent.getX()) +
-                        //        (this.circle.getCentre().y-mouseEvent.getY()) *
-                        //                (this.circle.getCentre().y-mouseEvent.getY()));
-                        //this.circle.setRadius(radius);
-
                         System.out.println("Added Circle");
                         this.circle = null;
                     }
@@ -154,32 +147,42 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 }
                 break;
             case "Triangle":
-                if (mouseEventType.equals(MouseEvent.MOUSE_PRESSED) && !drawline) {
+                if (mouseEventType.equals(MouseEvent.MOUSE_PRESSED)) {
                     System.out.println("Started Triangle");
                     Point start = new Point(mouseEvent.getX(), mouseEvent.getY());
-                    this.triangle = new Triangle(start);
+                    if (this.triangle == null || triangle.getNumPoints()==3) {
+                        this.triangle = new Triangle(start);
+                        this.model.addTriangle(this.triangle);
+                    }
+                    else if(this.triangle.getNumPoints()==1){
+                        this.triangle.addPoint(start);
+                    }
+                    else {
+                        this.triangle.addPoint(start);
+                    }
+
+                } else if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED)) {
+                    Point start = new Point(mouseEvent.getX(), mouseEvent.getY());
+                    if(this.triangle.getNumPoints()==1){
+                        triangle.addPoint(start);
+                    }
+                    else {
+                        triangle.removePoint();
+                        triangle.addPoint(start);
+                    }
                     this.model.addTriangle(this.triangle);
-                } else if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED) && !drawline) {
-                    isdragging = true;
-                    this.triangle.SetbaseEnd(new Point(mouseEvent.getX(), mouseEvent.getY()));
-                    this.triangle.SetBaseline(Math.hypot(this.triangle.getBaseEnd().x - this.triangle.getBaseStart().x, this.triangle.getBaseEnd().y - this.triangle.getBaseStart().y));
-                    this.model.addTriangle(this.triangle);
-                } else if (mouseEventType.equals(MouseEvent.MOUSE_RELEASED) && !triangle.getBaseDraw()) {
-                    isdragging = false;
-                    this.triangle.lineDrawn();
-                    drawline = true;
-                } else if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED) && triangle.getBaseDraw()) {
-                    isdragging = true;
-                    this.model.removeLastTriangles();
-                    this.triangle.SetThirdPoint(new Point(mouseEvent.getX(), mouseEvent.getY()));
-                    this.triangle.SetSecond(Math.hypot(this.triangle.getThirdPoint().x - this.triangle.getBaseEnd().x, this.triangle.getThirdPoint().y - this.triangle.getBaseEnd().y));
-                    this.triangle.SetThird(Math.hypot(this.triangle.getThirdPoint().x - this.triangle.getBaseStart().x, this.triangle.getThirdPoint().y - this.triangle.getBaseStart().y));
-                    this.model.addTriangle(this.triangle);
-                } else if (mouseEventType.equals(MouseEvent.MOUSE_RELEASED) && triangle.getBaseDraw()) {
-                    drawline = false;
-                    isdragging = false;
-                    System.out.println("Added Triangle");
-                    this.triangle = null;
+                } else if (mouseEventType.equals(MouseEvent.MOUSE_RELEASED)) {
+                    Point start = new Point(mouseEvent.getX(), mouseEvent.getY());
+                    if (this.triangle.getNumPoints()==1) {
+                        this.triangle = new Triangle(start);
+                    }
+                    else if(this.triangle.getNumPoints()==3){
+                        this.model.addTriangle(this.triangle);
+                        System.out.println("Added Triangle");
+                    }
+                    else {
+
+                    }
                 }
                 break;
             default:
@@ -260,23 +263,19 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
         // Draw Triangles
         g2d.setFill(Color.RED);
         for (Triangle triangle : this.model.getTriangles()) {
-            if (triangle.getBaseDraw()) {
-                double x1 = triangle.getBaseStart().x;
-                double y1 = triangle.getBaseStart().y;
-                double x2 = triangle.getBaseEnd().x;
-                double y2 = triangle.getBaseEnd().y;
-                double x3 = triangle.getThirdPoint().x;
-                double y3 = triangle.getThirdPoint().y;
-
-                g2d.fillPolygon(new double[]{x1, x2, x3}, new double[]{y1, y2, y3}, 3);
-            } else if(isdragging) {
-                double x1 = triangle.getBaseStart().x;
-                double y1 = triangle.getBaseStart().y;
-                double x2 = triangle.getBaseEnd().x;
-                double y2 = triangle.getBaseEnd().y;
-
-                g2d.strokeLine(x1, y1, x2, y2);
+            if (triangle.getNumPoints()==2) {
+                ArrayList<Point> triangles = triangle.getPoints();
+                g2d.strokeLine(triangles.get(0).x, triangles.get(0).y,
+                        triangles.get(1).x ,triangles.get(1).y);
+            } else if(triangle.getNumPoints()==3) {
+                ArrayList<Point> triangles = triangle.getPoints();
+                g2d.fillPolygon(new double[]{triangles.get(0).x,
+                        triangles.get(1).x, triangles.get(2).x},
+                        new double[]{triangles.get(0).y,
+                        triangles.get(1).y, triangles.get(2).y}, 3);
             }
         }
+        System.out.println(this.model.getTriangles().size());
+        System.out.println(this.model.getRectangles().size());
     }
 }

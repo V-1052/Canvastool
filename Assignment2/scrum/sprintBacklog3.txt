@@ -4,4 +4,19 @@
 
 # Sprint 3 Oct 27-Nov 03, 2024
 # Sprint 3 Backlog UserStories go below
-
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : BUG BUG3.001 : zhaoy439 : Start
+NAME     : Triangle drawing is broken
+PRIORITY : 1
+ESTIMATE : 1 hour    ACTUAL :
+ISSUE    : The current implementation of the triangle drawing feature is not
+           functioning as expected. When attempting to draw a triangle, the first
+           click correctly draws a line segment, but an additional drag action is
+           required to complete the triangle shape. If the user only performs a
+           single click, no triangle is drawn. Alternatively, if the user
+           double-clicks, the system defaults to drawing a triangle with the
+           upper-left corner as the vertex, without following the intended user
+           inputs for vertices placement.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------

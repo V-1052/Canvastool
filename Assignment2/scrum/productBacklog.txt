@@ -213,8 +213,23 @@ ISSUE    : The first click should specify the center of the circle, with
            a drag for the radius. This is not the case in the current
            implementation.
 --------------------------------------------------------------------------
-
+--------------------------------------------------------------------------
+TYPE     : BUG BUG3.001 : zhaoy439 : NotStarted
+NAME     : Triangle drawing is broken
+PRIORITY : 1
+ESTIMATE : 1 hour    ACTUAL :
+ISSUE    : The current implementation of the triangle drawing feature is not
+           functioning as expected. When attempting to draw a triangle, the first
+           click correctly draws a line segment, but an additional drag action is
+           required to complete the triangle shape. If the user only performs a
+           single click, no triangle is drawn. Alternatively, if the user double-
+           clicks, the system defaults to drawing a triangle with the upper-left
+           corner as the vertex, without following the intended user inputs for
+           vertices placement.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
 # COMPLETED USER STORIES/BUGS BELOW ###########################################
+--------------------------------------------------------------------------
 --------------------------------------------------------------------------
 TYPE     : USER STORY US1.001 : rosenbl6 : Complete
 NAME     : Draw Circle

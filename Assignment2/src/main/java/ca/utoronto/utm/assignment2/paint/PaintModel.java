@@ -71,6 +71,11 @@ public class PaintModel extends Observable {
         public void removeLastOval(){ovals.remove(ovals.size()-1);}
         public void removeLastSquare(){squares.remove(squares.size()-1);}
         public void removeLastTriangles(){
-                triangles.remove(triangles.size()-1);
+                if(triangles.size()>0) {triangles.remove(triangles.size()-1);}
+        }
+        public Triangle getLastTriangles(){
+                if(triangles.size()>0) {return null;}
+
+                return triangles.get(triangles.size()-1);
         }
 }

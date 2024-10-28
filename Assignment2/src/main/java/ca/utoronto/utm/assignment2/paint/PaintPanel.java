@@ -16,6 +16,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
 
     public Circle circle; // This is VERY UGLY, should somehow fix this!!
     public Rectangle rectangle;
+    public Triangle triangle;
     public PaintPanel(PaintModel model) {
         super(300, 300);
         this.model=model;
@@ -114,6 +115,34 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 }
                 break;
             case "Polyline": break;
+            case "Triangle":
+                if(mouseEventType.equals(MouseEvent.MOUSE_PRESSED)) {
+                    System.out.println("Started Triangle");
+                    Point start = new Point(mouseEvent.getX(), mouseEvent.getY());
+                    this.triangle =new Triangle(start);
+                    this.model.addTriangle(this.triangle);
+                }else if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED) && !triangle.getBaseDraw()) {
+                    this.model.removeLastRectangles();
+                    this.triangle.SetbaseEnd(new Point(mouseEvent.getX(), mouseEvent.getY()));
+                    this.triangle.SetBaseline(Math.hypot(this.triangle.getBaseEnd().x - this.triangle.getBaseStart().x, this.triangle.getBaseEnd().y - this.triangle.getBaseStart().y));
+                    this.model.addTriangle(this.triangle);
+                } else if (mouseEventType.equals(MouseEvent.MOUSE_RELEASED) && !triangle.getBaseDraw()) {
+                    if (this.triangle != null) {
+                        this.triangle.lineDrawn();
+                    }
+                } else if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED) && triangle.getBaseDraw()) {
+                    this.model.removeLastRectangles();
+                    this.triangle.SetThirdPoint(new Point(mouseEvent.getX(), mouseEvent.getY()));
+                    this.triangle.SetSecond(Math.hypot(this.triangle.getThirdPoint().x - this.triangle.getBaseEnd().x, this.triangle.getThirdPoint().y - this.triangle.getBaseEnd().y));
+                    this.triangle.SetThird(Math.hypot(this.triangle.getThirdPoint().x - this.triangle.getBaseStart().x, this.triangle.getThirdPoint().y - this.triangle.getBaseStart().y));
+                    this.model.addTriangle(this.triangle);
+                }else if (mouseEventType.equals(MouseEvent.MOUSE_RELEASED) && triangle.getBaseDraw()) {
+                    if (this.triangle != null) {
+                        this.triangle.triangleDrawn();
+                        System.out.println("Added Triangle");
+                        this.triangle=null;
+                    }
+                }
             default: break;
         }
     }

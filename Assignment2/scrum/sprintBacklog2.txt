@@ -28,3 +28,33 @@ SO THAT : I can see the square's position, length, and width before releasing
            the mouse button to finalize it.
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
+TYPE    : USER STORY US2.231 : xiejinc1 : Started
+NAME    : Draw Triangle
+PRIORITY: 2
+ESTIMATE :1 day  ACTUAL :
+AS A     : user
+I WANT   : to click on one corner of a triangle, drag, and release to
+           specify the other corner of the triangle, connect them to become a line
+           base one the line we have now click to start drawing the whole triangle
+           and release to specify the other corner of the triangle
+SO THAT  : I can add circles to my canvas
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US2.232 : xiejinc1 : NotStarted
+NAME     : Draw Triangle Feedback
+PRIORITY : 2
+ESTIMATE : 1 day    ACTUAL :
+AS A     : user
+I WANT   : Similarly to Draw Circle Feedback, display the triangle in mid construction.
+SO THAT  : I can see the triangle I am about to build on the second release of the mouse button.
+=======
+TYPE     : USER STORY US2.211 : songboy3 : NotStarted
+NAME     : Draw oval
+PRIORITY : 2
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+AS A     : user
+I WANT   : To click a corner, drag, and release to specify two corners of boundaries
+		of an oval to be drawn in current style
+SO THAT  : I can draw ovals to my canvas
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------

@@ -7,6 +7,7 @@ public class PaintModel extends Observable {
         private ArrayList<Point> points=new ArrayList<Point>();
         private ArrayList<Circle> circles=new ArrayList<Circle>();
         private ArrayList<Rectangle> rectangles=new ArrayList<Rectangle>();
+        private ArrayList<Triangle> triangles=new ArrayList<>();
 
         public void addPoint(Point p){
                 this.points.add(p);
@@ -27,19 +28,30 @@ public class PaintModel extends Observable {
                 this.setChanged();
                 this.notifyObservers();
         }
+        public void addTriangle(Triangle t){
+                this.triangles.add(t);
+                this.setChanged();
+                this.notifyObservers();
+        }
         public ArrayList<Circle> getCircles(){
                 return circles;
         }
         public ArrayList<Rectangle> getRectangles(){
                 return rectangles;
         }
+        public ArrayList<Triangle> getTriangles(){return triangles;}
         public Circle getLastCircle(){
                 return circles.get(circles.size()-1);
         }
+        public Rectangle getLastRectangle(){return rectangles.get(rectangles.size()-1);}
+        public Triangle getLastTriangle(){return triangles.get(triangles.size()-1);}
         public void removeLastCircle(){
                 circles.remove(circles.size()-1);
         }
         public void removeLastRectangles(){
                 rectangles.remove(rectangles.size()-1);
+        }
+        public void removeLastTriangles(){
+                triangles.remove(triangles.size()-1);
         }
 }

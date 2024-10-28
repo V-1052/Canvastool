@@ -18,7 +18,7 @@ SO THAT  : I can add square to my canvas
 TYPE     : USER STORY US2.212 : zhaoy439 : Completed
 NAME     : Draw Square Feedback
 PRIORITY : 1
-ESTIMATE : 1 day ACTUAL :
+ESTIMATE : 1 day ACTUAL :2 hours
 AS A     : user
 I WANT   : To see a preview of the square being drawn during the drag operation,
            updating in real-time as I move the cursor, similar to how circle and rectangle

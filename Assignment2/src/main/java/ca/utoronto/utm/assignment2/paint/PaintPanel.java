@@ -6,7 +6,6 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 
-import java.lang.foreign.MemorySegment;
 import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
@@ -157,21 +156,21 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                       this.model.addTriangle();
                     }
                     else if(this.triangle.getNumPoints()==1){
-                        this.triangle.addPoint(start);
+                        this.triangle.setEnd(start);
                         this.model.addTriangle();
                     }
                     else {
-                        this.triangle.addPoint(start);
+                        this.triangle.setEnd(start);
                     }
 
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED)) {
                     Point start = new Point(mouseEvent.getX(), mouseEvent.getY());
                     if(this.triangle.getNumPoints()==1){
-                        triangle.addPoint(start);
+                        triangle.setEnd(start);
                     }
                     else {
                         triangle.removePoint();
-                        triangle.addPoint(start);
+                        triangle.setEnd(start);
                     }
                     model.hasChanged();
                     model.notifyObservers();

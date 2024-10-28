@@ -1,23 +1,30 @@
 package ca.utoronto.utm.assignment2.paint;
 
-public abstract class Shape {
-    private Point startpoint;
-    private Point endpoint;
-    private double width;
-    private double height;
+import java.util.ArrayList;
 
+public abstract class Shape {
+    protected ArrayList<Point> points = new ArrayList<Point>();//Points for this shape
     public Shape(Point start) {
-        this.startpoint = start;
+        this.points.add(start);
+    }
+    public void removePoint() {
+        this.points.remove(points.size() - 1);
     }
     public void setEnd(Point end) {
-        this.endpoint = end;
-        width = end.x - startpoint.x;
-        height = end.y - startpoint.y;
+        this.points.add(end);
     }
     public Point getStart() {
-        return startpoint;
+        return points.get(0);
     }
     public Point getEnd() {
-        return endpoint;
+        return points.get(1);
+    }
+
+    public int getNumPoints() {
+        return this.points.size();
+    }
+
+    public ArrayList<Point> getPoints() {
+        return this.points;
     }
 }

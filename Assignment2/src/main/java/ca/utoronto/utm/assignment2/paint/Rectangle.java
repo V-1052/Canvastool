@@ -5,13 +5,9 @@ public class Rectangle {
     private Point endpoint;
     private double width;
     private double height;
-<<<<<<< HEAD
-//test123456
     public Rectangle(Point startpoint, Point endpoint, int width, int height) {
-=======
 
     public Rectangle(Point startpoint, Point endpoint, double width, double height) {
->>>>>>> US2.231
         this.startpoint = startpoint;
         this.endpoint = endpoint;
         this.width = width;

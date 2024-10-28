@@ -45,6 +45,11 @@ public class PaintModel extends Observable {
                 this.setChanged();
                 this.notifyObservers();
         }
+        public void addTriangle(){
+//                this.triangles.add(t);
+                this.setChanged();
+                this.notifyObservers();
+        }
         public ArrayList<Circle> getCircles(){
                 return circles;
         }
@@ -75,7 +80,7 @@ public class PaintModel extends Observable {
         }
         public Triangle getLastTriangles(){
                 if(triangles.size()>0) {return null;}
-
                 return triangles.get(triangles.size()-1);
         }
+
 }

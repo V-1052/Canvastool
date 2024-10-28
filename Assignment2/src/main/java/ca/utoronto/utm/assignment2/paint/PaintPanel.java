@@ -148,14 +148,17 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 break;
             case "Triangle":
                 if (mouseEventType.equals(MouseEvent.MOUSE_PRESSED)) {
-                    System.out.println("Started Triangle");
+
                     Point start = new Point(mouseEvent.getX(), mouseEvent.getY());
                     if (this.triangle == null || triangle.getNumPoints()==3) {
                         this.triangle = new Triangle(start);
-                        this.model.addTriangle(this.triangle);
+                        System.out.println("Started Triangle");
+                        model.addTriangle();
+                      this.model.addTriangle();
                     }
                     else if(this.triangle.getNumPoints()==1){
                         this.triangle.addPoint(start);
+                        this.model.addTriangle();
                     }
                     else {
                         this.triangle.addPoint(start);
@@ -170,7 +173,9 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                         triangle.removePoint();
                         triangle.addPoint(start);
                     }
-                    this.model.addTriangle(this.triangle);
+                    model.hasChanged();
+                    model.notifyObservers();
+                  this.model.addTriangle();
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_RELEASED)) {
                     Point start = new Point(mouseEvent.getX(), mouseEvent.getY());
                     if (this.triangle.getNumPoints()==1) {
@@ -181,7 +186,6 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                         System.out.println("Added Triangle");
                     }
                     else {
-
                     }
                 }
                 break;
@@ -262,6 +266,20 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
 
         // Draw Triangles
         g2d.setFill(Color.RED);
+        if (this.triangle != null){
+            if (triangle.getNumPoints()==2) {
+                ArrayList<Point> triangles = triangle.getPoints();
+                g2d.strokeLine(triangles.get(0).x, triangles.get(0).y,
+                        triangles.get(1).x ,triangles.get(1).y);
+            } else if(triangle.getNumPoints()==3) {
+                ArrayList<Point> triangles = triangle.getPoints();
+                g2d.fillPolygon(new double[]{triangles.get(0).x,
+                                triangles.get(1).x, triangles.get(2).x},
+                        new double[]{triangles.get(0).y,
+                                triangles.get(1).y, triangles.get(2).y}, 3);
+            }
+        }
+        // Still Draw Triangles
         for (Triangle triangle : this.model.getTriangles()) {
             if (triangle.getNumPoints()==2) {
                 ArrayList<Point> triangles = triangle.getPoints();
@@ -275,7 +293,5 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                         triangles.get(1).y, triangles.get(2).y}, 3);
             }
         }
-        System.out.println(this.model.getTriangles().size());
-        System.out.println(this.model.getRectangles().size());
     }
 }

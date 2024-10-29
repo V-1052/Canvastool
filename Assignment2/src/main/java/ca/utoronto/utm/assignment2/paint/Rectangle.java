@@ -26,8 +26,9 @@ public class Rectangle extends Shape{
         } else {
             addPoint(endpoint);
         }
-            this.width = Math.abs(getStart().x - getEnd().x);
-            this.height = Math.abs(getStart().y - getEnd().y);
+        this.width = Math.abs(getStart().x - getEnd().x);
+        this.height = Math.abs(getStart().y - getEnd().y);
+        update();
     }
     public double GetWidth(){return width;}
 //    public void SetWidth(double width){this.width = width;}

@@ -20,10 +20,10 @@ ISSUE    : The current implementation of the triangle drawing feature is not
            inputs for vertices placement.
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : BUG BUG3.303 : zhaoy439 : Started
+TYPE     : BUG BUG3.303 : zhaoy439 : Completed
 NAME     : Architecture behind choosing selection mode is poor
 PRIORITY : 3
-ESTIMATE : 2 hours    ACTUAL :
+ESTIMATE : 2 hours    ACTUAL : 1 day
 ISSUE    : Code is not modular and is difficult to expand. Need a better
            architecture behind selecting a drawing mode, and handling
            the drawing events. Consider some design patterns here.

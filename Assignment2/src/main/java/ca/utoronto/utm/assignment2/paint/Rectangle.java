@@ -1,33 +1,34 @@
 package ca.utoronto.utm.assignment2.paint;
 
-public class Rectangle {
-    private Point startpoint;
-    private Point endpoint;
+public class Rectangle extends Shape{
     private double width;
     private double height;
 
-    public Rectangle(Point startpoint, Point endpoint, double width, double height) {
-        this.startpoint = startpoint;
-        this.endpoint = endpoint;
-        this.width = width;
-        this.height = height;
+    public Rectangle(Point startpoint, Point endpoint, double width,
+                     double height) {
+
+        super(startpoint);
+        setEnd(endpoint);
+        width = getEnd().x - getStart().x;
+        height = getEnd().y - getStart().y;
     }
 
     public Rectangle(Point startpoint) {
-        this.startpoint = startpoint;
-        this.endpoint = new Point(0,0);
+        super(startpoint);
+        setEnd(new Point(0,0));
         this.width = 0;
         this.height = 0;
     }
 
-    public Point GetStartPiont(){return startpoint;}
-    public void SetStartPoint(Point startpoint){this.startpoint = startpoint;}
-    public Point GetEndPiont(){return endpoint;}
-
-    public void SetEndPoint(Point endpoint){
-        this.endpoint = endpoint;
-        this.width = Math.abs(startpoint.x - endpoint.x);
-        this.height = Math.abs(startpoint.y - endpoint.y);
+    public void setEnd(Point endpoint) {
+        if (points.size() > 1) {
+            super.setEnd(endpoint);
+        } else {
+            addPoint(endpoint);
+        }
+        this.width = Math.abs(getStart().x - getEnd().x);
+        this.height = Math.abs(getStart().y - getEnd().y);
+        update();
     }
     public double GetWidth(){return width;}
 //    public void SetWidth(double width){this.width = width;}

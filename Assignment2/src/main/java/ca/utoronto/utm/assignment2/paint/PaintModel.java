@@ -10,6 +10,7 @@ public class PaintModel extends Observable {
         private ArrayList<Oval> ovals=new ArrayList<Oval>();
         private ArrayList<Triangle> triangles=new ArrayList<>();
         private ArrayList<Square> squares=new ArrayList<>();
+        private ArrayList<Shape> shapes=new ArrayList<>();
 
         public void addPoint(Point p){
                 this.points.add(p);
@@ -20,35 +21,42 @@ public class PaintModel extends Observable {
                 return points;
         }
 
-        public void addCircle(Circle c){
+        public void addShape(Circle c){
                 this.circles.add(c);
+                this.shapes.add(c);
                 this.setChanged();
                 this.notifyObservers();
         }
-        public void addRectangle(Rectangle r){
+        public void addShape(Rectangle r){
                 this.rectangles.add(r);
+                this.shapes.add(r);
                 this.setChanged();
                 this.notifyObservers();
         }
-        public void addSquare(Square s){
+        public void addShape(Square s){
                 this.squares.add(s);
+                this.shapes.add(s);
                 this.setChanged();
                 this.notifyObservers();
         }
-        public void addOval(Oval o) {
+        public void addShape(Oval o) {
+                this.shapes.add(o);
                 this.ovals.add(o);
                 this.setChanged();
                 this.notifyObservers();
         }
-        public void addTriangle(Triangle t){
+        public void addShape(Triangle t){
+                this.shapes.add(t);
                 this.triangles.add(t);
                 this.setChanged();
                 this.notifyObservers();
         }
-        public void addTriangle(){
-//                this.triangles.add(t);
+        public void addShape(){
                 this.setChanged();
                 this.notifyObservers();
+        }
+        public ArrayList<Shape> getShapes(){
+                return shapes;
         }
         public ArrayList<Circle> getCircles(){
                 return circles;

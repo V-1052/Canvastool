@@ -1,1 +1,1 @@
-US3.004 author:songboy3 puller:songboy3 status:InProgress
+US3.004 author:songboy3 puller:songboy3 status:Completed

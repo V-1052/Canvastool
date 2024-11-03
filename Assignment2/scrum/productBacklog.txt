@@ -177,18 +177,6 @@ high-quality outputs suitable for print, digital media, or further vector
 editing as required.
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : USER STORY US2.222 : songboy3 : Completed
-NAME     : Draw oval feedback
-PRIORITY : 2
-ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
-AS A     : user
-I WANT   : When drawing an oval, during the drag, an temporary oval representing
-		the view of the oval to be drawn is displayed on the canvas. 
-		It should change its shape as the user drags
-SO THAT  : I can see the oval I am about to draw
->>>>>>> 4899b388d08730d5e70692f00795ac422d2a28f5
---------------------------------------------------------------------------
---------------------------------------------------------------------------
 TYPE     : BUG BUG1.002 : zhaoy439 : Started
 NAME     : Drawing selection mode not indicated
 PRIORITY : 1
@@ -198,7 +186,7 @@ ISSUE    : Currently, you can't tell which mode "Circle", "Rectangle", ...
            to highlight the currently selected mode?
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : BUG BUG?.004 : UTORID : NotStarted 
+TYPE     : BUG BUG3.004 : songboy3 : InProgress
 NAME     : Architecture behind Model is poor
 PRIORITY : 3
 ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
@@ -208,25 +196,6 @@ ISSUE    : Having a list of different types of drawable things in the
            so that it is more flexible, and easier to work with.
            Consider some design patterns, or change of responsibility
            here.
---------------------------------------------------------------------------
---------------------------------------------------------------------------
-TYPE     : BUG BUG1.005 : UTORID : NotStarted 
-NAME     : Squiggle is broken
-PRIORITY : 1
-ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
-ISSUE    : Squiggles are connected to each other by a straight line. Each drag
-		   of the mouse should be a separate squiggle. Possibly
-           the issue is with the representation of the squiggles in the Model.
---------------------------------------------------------------------------
---------------------------------------------------------------------------
-TYPE     : BUG BUG1.006 : UTORID : NotStarted 
-NAME     : Circle drawing is broken
-PRIORITY : 1
-ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
-ISSUE    : The first click should specify the center of the circle, with
-           a drag for the radius. This is not the case in the current
-           implementation.
---------------------------------------------------------------------------
 --------------------------------------------------------------------------
 # COMPLETED USER STORIES/BUGS BELOW ###########################################
 --------------------------------------------------------------------------
@@ -348,6 +317,34 @@ ISSUE    : Code is not modular and is difficult to expand. Need a better
            Refactor ShapeChooserPanel and PaintPanel to get rid of the
            'if' blocks in the PaintPanel mouse event code.
 --------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : BUG BUG1.006 : songboy3 : Completed
+NAME     : Circle drawing is broken
+PRIORITY : 1
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+ISSUE    : The first click should specify the center of the circle, with
+           a drag for the radius. This is not the case in the current
+           implementation.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : BUG BUG1.005 : songboy3 : Completed
+NAME     : Squiggle is broken
+PRIORITY : 1
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+ISSUE    : Squiggles are connected to each other by a straight line. Each drag
+		   of the mouse should be a separate squiggle. Possibly
+           the issue is with the representation of the squiggles in the Model.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US2.222 : songboy3 : Completed
+NAME     : Draw oval feedback
+PRIORITY : 2
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+AS A     : user
+I WANT   : When drawing an oval, during the drag, an temporary oval representing
+		the view of the oval to be drawn is displayed on the canvas.
+		It should change its shape as the user drags
+SO THAT  : I can see the oval I am about to draw
 --------------------------------------------------------------------------
 # OMITTED USER STORIES/BUGS BELOW   ###########################################
 

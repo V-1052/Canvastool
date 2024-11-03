@@ -1,0 +1,26 @@
+package ca.utoronto.utm.assignment2.paint;
+
+import javafx.event.EventType;
+
+import javafx.scene.input.MouseEvent;
+
+public class RectangleDrawingStrategy extends DrawingStrategy{
+    public RectangleDrawingStrategy() {
+        super();
+    }
+    @Override
+    public void handleMousePressed(PaintModel model, MouseEvent e) {
+        System.out.println("Started Rectangle");
+        Point start = new Point(e.getX(), e.getY());
+        model.addShape(new Rectangle(start));
+    }
+    @Override
+    public void handleMouseDragged(PaintModel model, MouseEvent e) {
+        model.getLastShape().setEnd(new Point(e.getX(), e.getY()));
+    }
+    @Override
+    public void handleMouseReleased(PaintModel model, MouseEvent e) {
+        System.out.println("Added Rectangle");
+    }
+
+}

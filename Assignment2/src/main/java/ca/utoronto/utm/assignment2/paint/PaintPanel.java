@@ -5,12 +5,14 @@ import javafx.event.EventType;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Polygon;
 
 import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
 
 public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Observer {
+    private DrawingStrategy currentStrategy;
     private String mode = "Circle";
     private PaintModel model;
 
@@ -19,6 +21,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
         this.model = model;
         Shape.model = model;
         this.model.addObserver(this);
+        this.currentStrategy = DrawingStrategyFactory.getStrategy(mode);
 
         this.addEventHandler(MouseEvent.MOUSE_PRESSED, this);
         this.addEventHandler(MouseEvent.MOUSE_RELEASED, this);
@@ -32,6 +35,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
      */
     public void setMode(String mode) {
         this.mode = mode;
+        this.currentStrategy = DrawingStrategyFactory.getStrategy(mode);
         System.out.println(this.mode);
     }
 
@@ -42,9 +46,12 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
 
         EventType<MouseEvent> mouseEventType = (EventType<MouseEvent>) mouseEvent.getEventType();
 
+        currentStrategy.handle(model, mouseEvent);
         // "Circle", "Rectangle", "Square", "Squiggle", "Polyline"
+        /*
         switch (this.mode) {
             case "Circle":
+
                 if (mouseEventType.equals(MouseEvent.MOUSE_PRESSED)) {
                     System.out.println("Started Circle");
                     Point centre = new Point(mouseEvent.getX(), mouseEvent.getY());
@@ -153,7 +160,10 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 break;
             default:
                 break;
+
+
         }
+        */
     }
 
     public void update(Observable o, Object arg) {
@@ -164,6 +174,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
         ArrayList<Point> points = this.model.getPoints();
 
         g2d.setFill(Color.RED);
+        /*
         for (int i = 0; i < points.size() - 1; i++) {
             if (points.get(i).x != -1 && points.get(i).y != -1
                     && points.get(i + 1).x != -1 && points.get(i + 1).y != -1) {
@@ -173,6 +184,8 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
             }
 
         }
+
+         */
 
         ArrayList<Shape> shapes = this.model.getShapes();
 //        System.out.println(shapes.size());
@@ -236,6 +249,19 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                                     triangles.get(1).x, triangles.get(2).x},
                             new double[]{triangles.get(0).y,
                                     triangles.get(1).y, triangles.get(2).y}, 3);
+                }
+            }
+            else if(shape instanceof Squiggle){
+                g2d.setFill(Color.BLACK);
+                Squiggle squiggle = (Squiggle)shape;
+                points = squiggle.getPoints();
+                for (int i = 0; i < points.size() - 1; i++) {
+                    if (points.get(i).x != -1 && points.get(i).y != -1
+                            && points.get(i + 1).x != -1 && points.get(i + 1).y != -1) {
+                        Point p1 = points.get(i);
+                        Point p2 = points.get(i + 1);
+                        g2d.strokeLine(p1.x, p1.y, p2.x, p2.y);
+                    }
                 }
             }
         }

@@ -95,3 +95,13 @@ I WANT   : To be able to select the current drawing color, to be applied
 SO THAT  :
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
+TYPE     : BUG BUG3.002 : zhaoy439 : Completed
+NAME     : Drawing selection mode not indicated
+PRIORITY : 1
+ESTIMATE : 1 day    ACTUAL : 1 hour
+ISSUE    : Currently, you can't tell which mode "Circle", "Rectangle", ...
+           is currently selected. Is there a way
+           to highlight the currently selected mode?
+           the name is changed from 1.002 to 3.002
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------

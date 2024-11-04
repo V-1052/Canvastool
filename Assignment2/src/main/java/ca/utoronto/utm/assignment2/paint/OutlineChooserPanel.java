@@ -9,7 +9,7 @@ import javafx.scene.layout.GridPane;
 
 public class OutlineChooserPanel extends GridPane implements EventHandler<ActionEvent> {
     private View view;
-
+    private Button selectedButton;
     public OutlineChooserPanel(View view) {
         this.view = view;
 
@@ -40,18 +40,32 @@ public class OutlineChooserPanel extends GridPane implements EventHandler<Action
                     button.setMinWidth(25);
                     button.setMinHeight(25);
                     button.setGraphic(iconView);
+                    this.selectedButton = button;
                     break;
             }
-
             this.add(button, 0, row);
             row++;
             button.setOnAction(this);
             button.setUserData(label);
         }
+
+        if (selectedButton != null) {
+            selectedButton.setStyle("");
+        }
+        selectedButton.setStyle("-fx-border-color: transparent; -fx-focus-color: transparent;  -fx-border-color: darkblue; -fx-border-width: 2; -fx-border-radius: 5;");
+
     }
 
     @Override
     public void handle(ActionEvent event) {
+        if (selectedButton != null) {
+            selectedButton.setStyle("");
+        }
+        selectedButton = (Button) event.getSource();
+        selectedButton.setStyle("-fx-border-color: transparent; -fx-focus-color: " +
+                "transparent;  -fx-border-color: darkblue; -fx-border-width: 2; " +
+                "-fx-border-radius: 5;");
+
         String command = (String) ((Button) event.getSource()).getUserData();
         if (command.equals("Outline")) {
             view.getPaintPanel().setOutline(true);

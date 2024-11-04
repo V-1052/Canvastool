@@ -1,2 +1,2 @@
 BUG3.004 author:songboy3 puller:songboy3 status:Completed
-US3.006 author:songboy3 puller:          status:InProgress
+US3.006 author:songboy3 puller:songboy3 status:Completed

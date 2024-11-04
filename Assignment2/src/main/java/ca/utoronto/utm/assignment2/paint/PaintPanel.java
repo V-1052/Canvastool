@@ -304,6 +304,19 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                     }
                 }
             }
+            else if(shape instanceof Polyline){
+                g2d.setFill(Color.BLACK);
+                Polyline polyline = (Polyline)shape;
+                points = polyline.getPoints();
+                for (int i = 0; i < points.size() - 1; i++) {
+                    if (points.get(i).x != -1 && points.get(i).y != -1
+                    && points.get(i + 1).x != -1 && points.get(i + 1).y != -1) {
+                        Point p1 = points.get(i);
+                        Point p2 = points.get(i + 1);
+                        g2d.strokeLine(p1.x, p1.y, p2.x, p2.y);
+                    }
+                }
+            }
         }
 
     }

@@ -10,14 +10,16 @@ public class CircleDrawingStrategy extends DrawingStrategy {
     }
 
     @Override
-    public void handleMousePressed(PaintModel model, MouseEvent e) {
+    public void handleMousePressed(PaintModel model, MouseEvent e, boolean outline) {
         System.out.println("Started Circle");
         Point center = new Point(e.getX(), e.getY());
-        model.addShape(new Circle(center, 0));
+        Circle circle = new Circle(center, 0);
+        circle.setOutline(outline);
+        model.addShape(circle);
     }
 
     @Override
-    public void handleMouseDragged(PaintModel model, MouseEvent e) {
+    public void handleMouseDragged(PaintModel model, MouseEvent e, boolean outline) {
         Circle circle = (Circle) model.getLastShape();
         double radius = Math.sqrt(((model.getLastShape()).getStart().x - e.getX()) *
                 (((Circle)model.getLastShape()).getStart().x - e.getX()) +
@@ -26,7 +28,7 @@ public class CircleDrawingStrategy extends DrawingStrategy {
         circle.setRadius(radius);
     }
     @Override
-    public void handleMouseReleased(PaintModel model, MouseEvent e) {
+    public void handleMouseReleased(PaintModel model, MouseEvent e, boolean outline) {
         System.out.println("Added Circle");
     }
 

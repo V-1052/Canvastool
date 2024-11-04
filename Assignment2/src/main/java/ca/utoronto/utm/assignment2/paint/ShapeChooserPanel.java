@@ -99,7 +99,7 @@ public class ShapeChooserPanel extends GridPane implements EventHandler<ActionEv
         @Override
         public void handle(ActionEvent event) {
                 String command = (String) ((Button) event.getSource()).getUserData();
-                view.setMode(command);
+                view.getPaintPanel().setMode(command);
                 System.out.println(command);
         }
 }

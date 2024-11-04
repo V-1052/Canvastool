@@ -7,7 +7,7 @@ public class TriangleDrawingStrategy extends DrawingStrategy {
         super();
     }
     @Override
-    public void handleMousePressed(PaintModel model, MouseEvent e) {
+    public void handleMousePressed(PaintModel model, MouseEvent e, boolean outline) {
         Point start = new Point(e.getX(), e.getY());
         Shape s = model.getLastShape();
         if (!(s instanceof Triangle)||s.getNumPoints()==3) {
@@ -19,7 +19,7 @@ public class TriangleDrawingStrategy extends DrawingStrategy {
         }
     }
     @Override
-    public void handleMouseDragged(PaintModel model, MouseEvent e) {
+    public void handleMouseDragged(PaintModel model, MouseEvent e, boolean outline) {
         Point start = new Point(e.getX(), e.getY());
         Shape s = model.getLastShape();
         if(s.getNumPoints()==1){
@@ -31,7 +31,7 @@ public class TriangleDrawingStrategy extends DrawingStrategy {
         }
     }
     @Override
-    public void handleMouseReleased(PaintModel model, MouseEvent e) {
+    public void handleMouseReleased(PaintModel model, MouseEvent e, boolean outline) {
             Point start = new Point(e.getX(), e.getY());
             Shape s = model.getLastShape();
             s.removePoint();

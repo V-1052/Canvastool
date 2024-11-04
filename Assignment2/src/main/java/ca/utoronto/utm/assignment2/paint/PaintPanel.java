@@ -16,7 +16,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
     private String mode = "Circle";
     private PaintModel model;
     private boolean outline = false;
-    private Color color;
+    private Color color = Color.BLACK;
 
     public PaintPanel(PaintModel model) {
         super(300, 300);
@@ -200,12 +200,15 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
         */
         ArrayList<Shape> shapes = this.model.getShapes();
 
-        // System.out.println(shapes.size());
+        //System.out.println(shapes.size());
         for (Shape shape : shapes){
             g2d.setFill(shape.getColor());
             g2d.setStroke(shape.getColor());
             if (shape instanceof Circle) {
-                System.out.println(shape.getColor().toString());
+                if (shape.getColor()==null){
+                    System.out.println("111");
+                }
+                //System.out.println(shape.getColor().toString());
                 //g2d.setFill(shape.getColor());
                 double x = shape.getStart().x;
                 double y = shape.getStart().y;

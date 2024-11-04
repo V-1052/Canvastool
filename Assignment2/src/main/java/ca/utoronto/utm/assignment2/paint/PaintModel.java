@@ -7,8 +7,8 @@ import java.util.Observable;
 
 public class PaintModel extends Observable {
         private ArrayList<Point> points=new ArrayList<Point>();
-        private ArrayList<Shape> shapes=new ArrayList<>();
-        private Color color;
+        private ArrayList<Shape> shapes=new ArrayList<Shape>();
+        private Color color = Color.BLACK;
 
         public void addPoint(Point p){
                 this.points.add(p);

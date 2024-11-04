@@ -1,5 +1,5 @@
 BUG3.004 author:songboy3 puller:songboy3 status:Completed
 US3.006 author:songboy3 puller:songboy3 status:Completed
-BUG3.005 author:songboy3 puller:songboy3 status Completed
+BUG3.005 author:xiejinc1 puller:xiejinc1 status Completed
 BUG3.002 author:zhaoy439 puller:zhaoy439 status Completed
 

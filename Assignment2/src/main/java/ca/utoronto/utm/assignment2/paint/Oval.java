@@ -1,5 +1,7 @@
 package ca.utoronto.utm.assignment2.paint;
 
+import javafx.scene.paint.Color;
+
 public class Oval extends Shape{
 
     public Oval(Point start, Point end) {

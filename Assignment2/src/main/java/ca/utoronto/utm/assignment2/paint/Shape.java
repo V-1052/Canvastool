@@ -1,5 +1,9 @@
 package ca.utoronto.utm.assignment2.paint;
 
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
+
+import java.awt.*;
 import java.util.ArrayList;
 
 public class Shape {

@@ -1,6 +1,7 @@
 package ca.utoronto.utm.assignment2.paint;
 
 import javafx.scene.input.MouseEvent;
+import javafx.scene.paint.Color;
 
 public class SquiggleDrawingStrategy extends DrawingStrategy{
     public SquiggleDrawingStrategy() {

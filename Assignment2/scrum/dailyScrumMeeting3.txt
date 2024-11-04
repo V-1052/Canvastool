@@ -98,12 +98,12 @@ Nov 1,2024
 
 Nov 2,2024
 	What I did yesterday:
-	What I will do today:
+	What I will do today: Fixed BUG3.004
 	Obstacles I face:
 
 Nov 3,2024
-	What I did yesterday:
-	What I will do today:
+	What I did yesterday: Fixed BUG3.004
+	What I will do today: work on US3.006, BUG3.005
 	Obstacles I face:
 
 Nov 4,2024

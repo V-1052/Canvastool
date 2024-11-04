@@ -66,7 +66,7 @@ I WANT   : To be able to select the current drawing style (filled or outline), t
 SO THAT  :
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : BUG BUG3.005 : songboy3 : Inprogress
+TYPE     : BUG BUG3.005 : songboy3 : Completed
 NAME     : Drawing selection mode not indicated
 PRIORITY : 3
 ESTIMATE : 1 day    ACTUAL :

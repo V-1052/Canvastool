@@ -13,6 +13,7 @@ public class OvalDrawingStrategy extends DrawingStrategy {
         System.out.println("Started Oval");
         Oval oval = new Oval(new Point(e.getX(), e.getY()), new Point(e.getX(), e.getY()));
         oval.setOutline(outline);
+        oval.setColor(model.getColor());
         model.addShape(oval);
     }
     @Override

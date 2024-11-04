@@ -18,6 +18,8 @@ public class Triangle extends Shape {
     public Triangle(Point start) {
         super(start);
     }
+    @Override
+    public void removePoint() {this.points.remove(points.size() - 1);}
 }
 
 

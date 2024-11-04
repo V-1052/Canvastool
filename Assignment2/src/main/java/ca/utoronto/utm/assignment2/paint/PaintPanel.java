@@ -49,6 +49,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
 
     public void setColor(Color color) {
         this.color = color;
+        model.setColor(color);
     }
 
     @Override
@@ -201,7 +202,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
         for (Shape shape : shapes){
 
             if (shape instanceof Circle) {
-                g2d.setFill(this.color);
+                g2d.setFill(shape.getColor());
                 double x = shape.getStart().x;
                 double y = shape.getStart().y;
                 double radius = ((Circle)shape).getRadius();
@@ -212,7 +213,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 }
             }
             else if(shape instanceof Rectangle){
-                g2d.setFill(this.color);
+                g2d.setFill(shape.getColor());
                 Rectangle r = (Rectangle)shape;
                 double x = Math.min(r.getStart().x, r.getEnd().x);
                 double y = Math.min(r.getStart().y, r.getEnd().y);
@@ -225,7 +226,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 }
             }
             else if(shape instanceof Square){
-                g2d.setFill(this.color);
+                g2d.setFill(shape.getColor());
                 Square s = (Square)shape;
                 double x = Math.min(s.getStart().x, s.getEnd().x);
                 double y = Math.min(s.getStart().y, s.getEnd().y);
@@ -258,7 +259,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                     }
             }
             else if(shape instanceof Oval){
-                g2d.setFill(this.color);
+                g2d.setFill(shape.getColor());
                 Oval oval = (Oval)shape;
                 double x = Math.min(oval.getStart().x, oval.getEnd().x);
                 double y = Math.min(oval.getStart().y, oval.getEnd().y);
@@ -271,19 +272,14 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 }
             }
             else if(shape instanceof Triangle){
-                g2d.setFill(this.color);
+                g2d.setFill(shape.getColor());
                 Triangle triangle = (Triangle)shape;
                 if (triangle.getNumPoints()==2) {
                     ArrayList<Point> triangles = triangle.getPoints();
                     g2d.strokeLine(triangles.get(0).x, triangles.get(0).y,
                             triangles.get(1).x ,triangles.get(1).y);
-                } else if(triangle.getNumPoints()==3 && shape.getOutline()) {
-                    ArrayList<Point> triangles = triangle.getPoints();
-                    g2d.strokePolygon(new double[]{triangles.get(0).x,
-                                    triangles.get(1).x, triangles.get(2).x},
-                            new double[]{triangles.get(0).y,
-                                    triangles.get(1).y, triangles.get(2).y}, 3);
-                } else {
+                }
+                else {
                     ArrayList<Point> triangles = triangle.getPoints();
                     g2d.fillPolygon(new double[]{triangles.get(0).x,
                                     triangles.get(1).x, triangles.get(2).x},
@@ -292,7 +288,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 }
             }
             else if(shape instanceof Squiggle){
-                g2d.setFill(this.color);
+                g2d.setFill(shape.getColor());
                 Squiggle squiggle = (Squiggle)shape;
                 points = squiggle.getPoints();
                 for (int i = 0; i < points.size() - 1; i++) {
@@ -305,7 +301,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 }
             }
             else if(shape instanceof Polyline){
-                g2d.setFill(Color.BLACK);
+                g2d.setFill(shape.getColor());
                 Polyline polyline = (Polyline)shape;
                 points = polyline.getPoints();
                 for (int i = 0; i < points.size() - 1; i++) {

@@ -15,6 +15,7 @@ public class CircleDrawingStrategy extends DrawingStrategy {
         Point center = new Point(e.getX(), e.getY());
         Circle circle = new Circle(center, 0);
         circle.setOutline(outline);
+        circle.setColor(model.getColor());
         model.addShape(circle);
     }
 

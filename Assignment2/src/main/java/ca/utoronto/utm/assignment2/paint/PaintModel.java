@@ -1,11 +1,14 @@
 package ca.utoronto.utm.assignment2.paint;
 
+import javafx.scene.paint.Color;
+
 import java.util.ArrayList;
 import java.util.Observable;
 
 public class PaintModel extends Observable {
         private ArrayList<Point> points=new ArrayList<Point>();
         private ArrayList<Shape> shapes=new ArrayList<>();
+        private Color color;
 
         public void addPoint(Point p){
                 this.points.add(p);
@@ -36,5 +39,16 @@ public class PaintModel extends Observable {
                 setChanged();notifyObservers();
         }
 
+        public void setColor(Color color){
+                this.color=color;
+        }
+        public Color getColor(){
+                return color;
+        }
+        public void removeLastShape(){
+                if(!shapes.isEmpty()) {
+                        shapes.removeLast();
+                }
+        }
 
 }

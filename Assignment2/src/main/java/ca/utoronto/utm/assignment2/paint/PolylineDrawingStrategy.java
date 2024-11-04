@@ -44,7 +44,7 @@ public class PolylineDrawingStrategy extends DrawingStrategy {
             p.addPoint(new Point(e.getX(), e.getY()));
         }
     }
-
+    @Override
     public void handle(PaintModel model, MouseEvent e, boolean outline) {
         EventType<MouseEvent> mouseEventType = (EventType<MouseEvent>) e.getEventType();
         if (mouseEventType == MouseEvent.MOUSE_PRESSED) {

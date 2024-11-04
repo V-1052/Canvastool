@@ -205,9 +205,6 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
             g2d.setFill(shape.getColor());
             g2d.setStroke(shape.getColor());
             if (shape instanceof Circle) {
-                if (shape.getColor()==null){
-                    System.out.println("111");
-                }
                 //System.out.println(shape.getColor().toString());
                 //g2d.setFill(shape.getColor());
                 double x = shape.getStart().x;

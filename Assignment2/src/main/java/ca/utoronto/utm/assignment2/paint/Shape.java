@@ -41,10 +41,5 @@ public class Shape {
     public Point getStart() {return points.get(0);}
     public Point getEnd() {return points.get(1);}
     public void update(){model.update();}
-    /*
-    public void draw(GraphicsContext g2d) {
-        g2d.setFill(this.c);
-    }
 
-     */
 }

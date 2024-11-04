@@ -39,15 +39,4 @@ public class Rectangle extends Shape{
 //    public void SetWidth(double width){this.width = width;}
     public double GetHeight(){return height;}
 //    public void SetHeight(double height){this.height = height;}
-/*
-    @Override
-    public void draw(GraphicsContext g2d) {
-        super.draw(g2d);
-        double x = Math.min(this.getStart().x, this.getEnd().x);
-        double y = Math.min(this.getStart().y, this.getEnd().y);
-        double w = this.GetWidth();
-        double h = this.GetHeight();
-        g2d.fillRect(x, y, w, h);
-    }
- */
 }

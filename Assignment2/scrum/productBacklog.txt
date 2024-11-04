@@ -40,29 +40,6 @@ I WANT   : To be able to select the current drawing color, to be applied
 SO THAT  : 
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : USER STORY US?.006 : songboy3 : Inprogress
-NAME     : Fill style selector
-PRIORITY : 3
-ESTIMATE : 4 hours    ACTUAL :
-AS A     : user
-I WANT   : To be able to select the current drawing style (filled or outline), to be applied
-           to subsequent shapes. Example: 
-           		selects fill style solid
-           		mode circle
-           		draw a circle
-           		draw a circle
-           		mode rectangle
-           		draw a rectangle
-           		select fill style outline
-           		draw a rectangle
-           		draw a rectangle
-           		select mode squiggle
-           		draw a squiggle
-           	results in two solid circles and a solid rectangle as well as
-           	two outlined rectangles and a squiggle
-SO THAT  : 
---------------------------------------------------------------------------
---------------------------------------------------------------------------
 TYPE     : USER STORY US?.007 : UTORID : NotStarted 
 NAME     : Line thickness selector
 PRIORITY : 3
@@ -190,7 +167,7 @@ TYPE     : BUG BUG3.005 : songboy3 : Inprogress
 NAME     : Drawing selection mode not indicated
 PRIORITY : 3
 ESTIMATE : 1 day    ACTUAL :
-ISSUE    : There is a polyline option in the tool bar but is not implemented
+ISSUE    : There is a polyline option in the toolbar but is not implemented
 --------------------------------------------------------------------------
 # COMPLETED USER STORIES/BUGS BELOW ###########################################
 --------------------------------------------------------------------------
@@ -352,6 +329,29 @@ ISSUE    : Having a list of different types of drawable things in the
            so that it is more flexible, and easier to work with.
            Consider some design patterns, or change of responsibility
            here.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US?.006 : songboy3 : Completed
+NAME     : Fill style selector
+PRIORITY : 3
+ESTIMATE : 4 hours    ACTUAL :
+AS A     : user
+I WANT   : To be able to select the current drawing style (filled or outline), to be applied
+           to subsequent shapes. Example:
+           		selects fill style solid
+           		mode circle
+           		draw a circle
+           		draw a circle
+           		mode rectangle
+           		draw a rectangle
+           		select fill style outline
+           		draw a rectangle
+           		draw a rectangle
+           		select mode squiggle
+           		draw a squiggle
+           	results in two solid circles and a solid rectangle as well as
+           	two outlined rectangles and a squiggle
+SO THAT  :
 --------------------------------------------------------------------------
 # OMITTED USER STORIES/BUGS BELOW   ###########################################
 

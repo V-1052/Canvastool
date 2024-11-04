@@ -245,26 +245,34 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                     }
                 }
             } else if (shape instanceof Oval) {
-                g2d.setFill(Color.BLACK);
                 Oval oval = (Oval) shape;
                 double x = Math.min(oval.getStart().x, oval.getEnd().x);
                 double y = Math.min(oval.getStart().y, oval.getEnd().y);
                 double w = Math.abs(oval.getStart().x - oval.getEnd().x);
                 double h = Math.abs(oval.getStart().y - oval.getEnd().y);
-                g2d.fillOval(x, y, w, h);
+                if(shape == shapes.getLast()) {
+                    g2d.setFill(this.drawColor);
+                    g2d.fillOval(x, y, w, h);
+                }
             } else if (shape instanceof Triangle) {
-                g2d.setFill(Color.LIGHTPINK);
                 Triangle triangle = (Triangle) shape;
                 if (triangle.getNumPoints() == 2) {
                     ArrayList<Point> triangles = triangle.getPoints();
-                    g2d.strokeLine(triangles.get(0).x, triangles.get(0).y,
-                            triangles.get(1).x, triangles.get(1).y);
+                    if(shape == shapes.getLast()) {
+                        g2d.setFill(this.drawColor);
+
+                        g2d.strokeLine(triangles.get(0).x, triangles.get(0).y,
+                                triangles.get(1).x, triangles.get(1).y);
+                    }
                 } else if (triangle.getNumPoints() == 3) {
                     ArrayList<Point> triangles = triangle.getPoints();
-                    g2d.fillPolygon(new double[]{triangles.get(0).x,
-                                    triangles.get(1).x, triangles.get(2).x},
-                            new double[]{triangles.get(0).y,
-                                    triangles.get(1).y, triangles.get(2).y}, 3);
+                    if (shape == shapes.getLast()) {
+                        g2d.setFill(this.drawColor);
+                        g2d.fillPolygon(new double[]{triangles.get(0).x,
+                                        triangles.get(1).x, triangles.get(2).x},
+                                new double[]{triangles.get(0).y,
+                                        triangles.get(1).y, triangles.get(2).y}, 3);
+                    }
                 }
             } else if (shape instanceof Squiggle) {
                 g2d.setFill(this.drawColor);
@@ -280,18 +288,6 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 }
             }
         }
-/*
-        g2d.setStroke(this.drawColor);
-        for(int i=0;i<points.size()-1; i++){
-            Point p1=points.get(i);
-            Point p2=points.get(i+1);
-            if (p1 != null && p2 != null){
-                g2d.strokeLine(p1.x,p1.y,p2.x,p2.y);
-            }
-        }
-    }
-
- */
 
     }
 }

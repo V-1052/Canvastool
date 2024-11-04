@@ -1,18 +1,13 @@
 package ca.utoronto.utm.assignment2.paint;
 
-import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.paint.Color;
-
 public class Rectangle extends Shape{
     private double width;
     private double height;
-    private Color color;
 
     public Rectangle(Point startpoint, Point endpoint, double width,
-                     double height, Color color) {
+                     double height) {
 
         super(startpoint);
-        this.color = color;
         setEnd(endpoint);
         width = getEnd().x - getStart().x;
         height = getEnd().y - getStart().y;

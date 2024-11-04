@@ -204,14 +204,15 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                     g2d.fillOval(x - radius, y - radius, radius * 2, radius * 2);
                 }
             } else if(shape instanceof Rectangle){
-                g2d.setFill(Color.BLUEVIOLET);
                 Rectangle r = (Rectangle)shape;
                 double x = Math.min(r.getStart().x, r.getEnd().x);
                 double y = Math.min(r.getStart().y, r.getEnd().y);
                 double w = r.GetWidth();
                 double h = r.GetHeight();
-                g2d.fillRect(x, y, w, h);
-
+                if (shape == shapes.getLast()) {
+                    g2d.setFill(this.drawColor);
+                    g2d.fillRect(x, y, w, h);
+                }
 
             } else if (shape instanceof Square) {
                 Square s = (Square) shape;

@@ -200,9 +200,9 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
 
         // System.out.println(shapes.size());
         for (Shape shape : shapes){
-
+            g2d.setFill(shape.getColor());
             if (shape instanceof Circle) {
-                g2d.setFill(shape.getColor());
+                //g2d.setFill(shape.getColor());
                 double x = shape.getStart().x;
                 double y = shape.getStart().y;
                 double radius = ((Circle)shape).getRadius();
@@ -213,7 +213,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 }
             }
             else if(shape instanceof Rectangle){
-                g2d.setFill(shape.getColor());
+                //g2d.setFill(shape.getColor());
                 Rectangle r = (Rectangle)shape;
                 double x = Math.min(r.getStart().x, r.getEnd().x);
                 double y = Math.min(r.getStart().y, r.getEnd().y);
@@ -226,7 +226,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 }
             }
             else if(shape instanceof Square){
-                g2d.setFill(shape.getColor());
+                //g2d.setFill(shape.getColor());
                 Square s = (Square)shape;
                 double x = Math.min(s.getStart().x, s.getEnd().x);
                 double y = Math.min(s.getStart().y, s.getEnd().y);
@@ -259,7 +259,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                     }
             }
             else if(shape instanceof Oval){
-                g2d.setFill(shape.getColor());
+                //g2d.setFill(shape.getColor());
                 Oval oval = (Oval)shape;
                 double x = Math.min(oval.getStart().x, oval.getEnd().x);
                 double y = Math.min(oval.getStart().y, oval.getEnd().y);
@@ -272,7 +272,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 }
             }
             else if(shape instanceof Triangle){
-                g2d.setFill(shape.getColor());
+                //g2d.setFill(shape.getColor());
                 Triangle triangle = (Triangle)shape;
                 if (triangle.getNumPoints()==2) {
                     ArrayList<Point> triangles = triangle.getPoints();
@@ -288,7 +288,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 }
             }
             else if(shape instanceof Squiggle){
-                g2d.setFill(shape.getColor());
+                //g2d.setFill(shape.getColor());
                 Squiggle squiggle = (Squiggle)shape;
                 points = squiggle.getPoints();
                 for (int i = 0; i < points.size() - 1; i++) {
@@ -301,7 +301,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 }
             }
             else if(shape instanceof Polyline){
-                g2d.setFill(shape.getColor());
+                //g2d.setFill(shape.getColor());
                 Polyline polyline = (Polyline)shape;
                 points = polyline.getPoints();
                 for (int i = 0; i < points.size() - 1; i++) {

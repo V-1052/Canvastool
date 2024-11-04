@@ -1,11 +1,18 @@
 package ca.utoronto.utm.assignment2.paint;
 
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
+
+import java.awt.*;
 import java.util.ArrayList;
 
 public class Shape {
     static protected PaintModel model;
     protected ArrayList<Point> points= new ArrayList<Point>();
     public Shape(Point start) {points.add(start);}
+    protected Color c;
+
+    public Shape(Color c) {this.c = c;}
 
     public void setStart(Point start) {
         if (points.size() > 0) {
@@ -34,4 +41,10 @@ public class Shape {
     public Point getStart() {return points.get(0);}
     public Point getEnd() {return points.get(1);}
     public void update(){model.update();}
+    /*
+    public void draw(GraphicsContext g2d) {
+        g2d.setFill(this.c);
+    }
+
+     */
 }

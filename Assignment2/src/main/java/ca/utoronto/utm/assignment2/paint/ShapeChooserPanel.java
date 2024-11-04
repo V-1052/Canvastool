@@ -10,6 +10,7 @@ import javafx.scene.layout.GridPane;
 public class ShapeChooserPanel extends GridPane implements EventHandler<ActionEvent> {
 
         private View view;
+        private Button selectedButton;
 
         public ShapeChooserPanel(View view) {
                 this.view = view;
@@ -31,6 +32,7 @@ public class ShapeChooserPanel extends GridPane implements EventHandler<ActionEv
                                         button.setMinWidth(25);
                                         button.setMinHeight(25);
                                         button.setGraphic(iconView);
+                                        this.selectedButton = button;
                                         break;
                                 case "Rectangle":
                                         icon = new Image("file:src/main/java/ca/utoronto/utm/assignment2/paint/images/rectangle.jpg");
@@ -94,10 +96,22 @@ public class ShapeChooserPanel extends GridPane implements EventHandler<ActionEv
                         button.setOnAction(this);
                         button.setUserData(label);
                 }
+                if (selectedButton != null) {
+                        selectedButton.setStyle("");
+                }
+                selectedButton.setStyle("-fx-border-color: transparent; -fx-focus-color: transparent;  -fx-border-color: darkblue; -fx-border-width: 2; -fx-border-radius: 5;");
+
         }
 
         @Override
         public void handle(ActionEvent event) {
+                if (selectedButton != null) {
+                        selectedButton.setStyle("");
+                }
+                selectedButton = (Button) event.getSource();
+                selectedButton.setStyle("-fx-border-color: transparent; -fx-focus-color: transparent;  -fx-border-color: darkblue; -fx-border-width: 2; -fx-border-radius: 5;");
+
+
                 String command = (String) ((Button) event.getSource()).getUserData();
                 view.getPaintPanel().setMode(command);
                 System.out.println(command);

@@ -153,15 +153,6 @@ SO THAT : I can seamlessly transfer my designs across applications, ensuring
 high-quality outputs suitable for print, digital media, or further vector
 editing as required.
 --------------------------------------------------------------------------
---------------------------------------------------------------------------
-TYPE     : BUG BUG1.002 : zhaoy439 : Started
-NAME     : Drawing selection mode not indicated
-PRIORITY : 1
-ESTIMATE : 1 day    ACTUAL :
-ISSUE    : Currently, you can't tell which mode "Circle", "Rectangle", ...
-           is currently selected. Is there a way
-           to highlight the currently selected mode?
---------------------------------------------------------------------------
 # COMPLETED USER STORIES/BUGS BELOW ###########################################
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
@@ -270,6 +261,16 @@ ISSUE    : The current implementation of the triangle drawing feature is not
            clicks, the system defaults to drawing a triangle with the upper-left
            corner as the vertex, without following the intended user inputs for
            vertices placement.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : BUG BUG3.002 : zhaoy439 : Completed
+NAME     : Drawing selection mode not indicated
+PRIORITY : 1
+ESTIMATE : 1 day    ACTUAL : 1 hour
+ISSUE    : Currently, you can't tell which mode "Circle", "Rectangle", ...
+           is currently selected. Is there a way
+           to highlight the currently selected mode?
+           the name is changed from 1.002 to 3.002
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
 TYPE     : BUG BUG3.303 : zhaoy439 : Completed

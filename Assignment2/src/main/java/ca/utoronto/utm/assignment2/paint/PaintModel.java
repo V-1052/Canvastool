@@ -48,6 +48,8 @@ public class PaintModel extends Observable {
         public void removeLastShape(){
                 if(!shapes.isEmpty()) {
                         shapes.removeLast();
+                        this.setChanged();
+                        this.notifyObservers();
                 }
         }
 

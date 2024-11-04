@@ -25,7 +25,7 @@ public class PolylineDrawingStrategy extends DrawingStrategy {
             System.out.println("Added Polyline");
         }
         else if (e.getButton() == MouseButton.PRIMARY && newline) {
-            System.out.println("Started Polyline");
+            System.out.println("Started Polyline (right click to stop)");
             newline = false;
             Polyline polyline = new Polyline(new Point(e.getX(), e.getY()));
             polyline.addPoint(new Point(e.getX(), e.getY()));

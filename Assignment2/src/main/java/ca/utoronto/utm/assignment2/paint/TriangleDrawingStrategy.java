@@ -23,7 +23,7 @@ public class TriangleDrawingStrategy extends DrawingStrategy {
         Point start = new Point(e.getX(), e.getY());
         Shape s = model.getLastShape();
         if (e.getButton() == MouseButton.PRIMARY && newTriangle) {
-            System.out.println("Started Triangle");
+            System.out.println("Started Triangle (Right click to cancel)");
             Triangle triangle = new Triangle(start);
             triangle.addPoint(start);
             triangle.setColor(model.getColor());
@@ -38,6 +38,8 @@ public class TriangleDrawingStrategy extends DrawingStrategy {
         }
         else if (e.getButton() == MouseButton.SECONDARY && !newTriangle) {
             model.removeLastShape();
+            newTriangle=true;
+            System.out.println("Cancelled Triangle");
         }
     }
     public void handleMouseMoved(PaintModel model, MouseEvent e, boolean outline) {

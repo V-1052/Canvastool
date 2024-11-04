@@ -184,6 +184,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
         GraphicsContext g2d = this.getGraphicsContext2D();
         g2d.clearRect(0, 0, this.getWidth(), this.getHeight());
         // Draw Lines
+        /*
         ArrayList<Point> points = this.model.getPoints();
 
         g2d.setFill(this.color);
@@ -196,12 +197,15 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
             }
 
         }
+        */
         ArrayList<Shape> shapes = this.model.getShapes();
 
         // System.out.println(shapes.size());
         for (Shape shape : shapes){
             g2d.setFill(shape.getColor());
+            g2d.setStroke(shape.getColor());
             if (shape instanceof Circle) {
+                System.out.println(shape.getColor().toString());
                 //g2d.setFill(shape.getColor());
                 double x = shape.getStart().x;
                 double y = shape.getStart().y;
@@ -290,7 +294,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
             else if(shape instanceof Squiggle){
                 //g2d.setFill(shape.getColor());
                 Squiggle squiggle = (Squiggle)shape;
-                points = squiggle.getPoints();
+                ArrayList<Point> points = squiggle.getPoints();
                 for (int i = 0; i < points.size() - 1; i++) {
                     if (points.get(i).x != -1 && points.get(i).y != -1
                             && points.get(i + 1).x != -1 && points.get(i + 1).y != -1) {
@@ -303,7 +307,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
             else if(shape instanceof Polyline){
                 //g2d.setFill(shape.getColor());
                 Polyline polyline = (Polyline)shape;
-                points = polyline.getPoints();
+                ArrayList<Point> points = polyline.getPoints();
                 for (int i = 0; i < points.size() - 1; i++) {
                     if (points.get(i).x != -1 && points.get(i).y != -1
                     && points.get(i + 1).x != -1 && points.get(i + 1).y != -1) {

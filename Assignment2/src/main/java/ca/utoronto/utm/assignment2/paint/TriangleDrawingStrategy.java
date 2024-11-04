@@ -27,6 +27,7 @@ public class TriangleDrawingStrategy extends DrawingStrategy {
             Triangle triangle = new Triangle(start);
             triangle.addPoint(start);
             triangle.setColor(model.getColor());
+            triangle.setOutline(outline);
             model.addShape(triangle);
             newTriangle=false;
         }

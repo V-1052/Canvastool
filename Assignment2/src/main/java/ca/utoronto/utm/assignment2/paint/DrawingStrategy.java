@@ -4,17 +4,17 @@ import javafx.event.EventType;
 import javafx.scene.input.MouseEvent;
 
 public abstract class DrawingStrategy {
-    abstract void handleMousePressed(PaintModel model, MouseEvent e);
-    abstract void handleMouseDragged(PaintModel model, MouseEvent e);
-    abstract void handleMouseReleased(PaintModel model, MouseEvent e);
-    public void handle(PaintModel model, MouseEvent e) {
+    abstract void handleMousePressed(PaintModel model, MouseEvent e, boolean outline);
+    abstract void handleMouseDragged(PaintModel model, MouseEvent e, boolean outline);
+    abstract void handleMouseReleased(PaintModel model, MouseEvent e, boolean outline);
+    public void handle(PaintModel model, MouseEvent e, boolean outline) {
         EventType<MouseEvent> mouseEventType = (EventType<MouseEvent>) e.getEventType();
         if (mouseEventType == MouseEvent.MOUSE_PRESSED) {
-            handleMousePressed(model, e);
+            handleMousePressed(model, e, outline);
         } else if (mouseEventType == MouseEvent.MOUSE_DRAGGED) {
-            handleMouseDragged(model, e);
+            handleMouseDragged(model, e, outline);
         } else if (mouseEventType == MouseEvent.MOUSE_RELEASED) {
-            handleMouseReleased(model, e);
+            handleMouseReleased(model, e, outline);
         }
     }
 }

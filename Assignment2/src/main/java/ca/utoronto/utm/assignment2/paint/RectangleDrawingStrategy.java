@@ -3,6 +3,7 @@ package ca.utoronto.utm.assignment2.paint;
 import javafx.event.EventType;
 
 import javafx.scene.input.MouseEvent;
+import javafx.scene.paint.Color;
 
 public class RectangleDrawingStrategy extends DrawingStrategy{
     public RectangleDrawingStrategy() {

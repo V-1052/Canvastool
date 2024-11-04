@@ -1,5 +1,7 @@
 package ca.utoronto.utm.assignment2.paint;
 
+import javafx.scene.paint.Color;
+
 public class Square extends Shape{
 
     private double width;

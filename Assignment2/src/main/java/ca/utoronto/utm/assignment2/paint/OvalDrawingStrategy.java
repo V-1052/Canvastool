@@ -1,11 +1,13 @@
 package ca.utoronto.utm.assignment2.paint;
 
 import javafx.scene.input.MouseEvent;
+import javafx.scene.paint.Color;
 
 public class OvalDrawingStrategy extends DrawingStrategy {
     public OvalDrawingStrategy() {
         super();
     }
+
     @Override
     public void handleMousePressed(PaintModel model, MouseEvent e) {
         System.out.println("Started Oval");

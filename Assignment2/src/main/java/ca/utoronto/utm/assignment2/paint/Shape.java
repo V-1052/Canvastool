@@ -9,10 +9,9 @@ import java.util.ArrayList;
 public class Shape {
     static protected PaintModel model;
     protected ArrayList<Point> points= new ArrayList<Point>();
-    public Shape(Point start) {points.add(start);}
-    protected Color c;
-
-    public Shape(Color c) {this.c = c;}
+    public Shape(Point start) {
+        points.add(start);
+    }
 
     public void setStart(Point start) {
         if (points.size() > 0) {
@@ -41,5 +40,9 @@ public class Shape {
     public Point getStart() {return points.get(0);}
     public Point getEnd() {return points.get(1);}
     public void update(){model.update();}
-
+/*
+    public void draw(GraphicsContext gc) {
+        gc.setFill(color);
+    }
+*/
 }

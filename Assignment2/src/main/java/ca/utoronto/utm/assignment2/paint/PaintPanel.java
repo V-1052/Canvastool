@@ -15,7 +15,8 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
     private DrawingStrategy currentStrategy;
     private String mode = "Circle";
     private PaintModel model;
-    private Color drawColor = Color.BLACK;
+    private boolean outline = false;
+    private Color color;
 
     public PaintPanel(PaintModel model) {
         super(300, 300);
@@ -23,6 +24,8 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
         Shape.model = model;
         this.model.addObserver(this);
         this.currentStrategy = DrawingStrategyFactory.getStrategy(mode);
+        this.outline = false;
+        this.color = Color.BLACK;
 
         this.addEventHandler(MouseEvent.MOUSE_PRESSED, this);
         this.addEventHandler(MouseEvent.MOUSE_RELEASED, this);
@@ -40,8 +43,12 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
         System.out.println(this.mode);
     }
 
+    public void setOutline(boolean outline) {
+        this.outline = outline;
+    }
+
     public void setColor(Color color) {
-        this.drawColor = color;
+        this.color = color;
     }
 
     @Override
@@ -169,14 +176,16 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
 
         }
         */
-
     }
 
     public void update(Observable o, Object arg) {
 
         GraphicsContext g2d = this.getGraphicsContext2D();
+        g2d.clearRect(0, 0, this.getWidth(), this.getHeight());
         // Draw Lines
         ArrayList<Point> points = this.model.getPoints();
+
+        g2d.setFill(this.color);
         for (int i = 0; i < points.size() - 1; i++) {
             if (points.get(i).x != -1 && points.get(i).y != -1
                     && points.get(i + 1).x != -1 && points.get(i + 1).y != -1) {
@@ -186,97 +195,84 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
             }
 
         }
-
-
         ArrayList<Shape> shapes = this.model.getShapes();
 
-
         // System.out.println(shapes.size());
-        for (Shape shape : shapes) {
-            if (shape instanceof Circle) {
+        for (Shape shape : shapes){
 
-                Circle s = (Circle) shape;
-                double x = s.getStart().x;
-                double y = s.getStart().y;
-                double radius = ((Circle) shape).getRadius();
-                if(shape == shapes.getLast()){
-                    g2d.setFill(this.drawColor);
-                    g2d.fillOval(x - radius, y - radius, radius * 2, radius * 2);
-                }
-            } else if(shape instanceof Rectangle){
+            if (shape instanceof Circle) {
+                g2d.setFill(this.color);
+                double x = shape.getStart().x;
+                double y = shape.getStart().y;
+                double radius = ((Circle)shape).getRadius();
+
+                g2d.fillOval(x - radius, y - radius, radius * 2, radius * 2);
+
+            }
+            else if(shape instanceof Rectangle){
+                g2d.setFill(this.color);
                 Rectangle r = (Rectangle)shape;
                 double x = Math.min(r.getStart().x, r.getEnd().x);
                 double y = Math.min(r.getStart().y, r.getEnd().y);
                 double w = r.GetWidth();
                 double h = r.GetHeight();
-                if (shape == shapes.getLast()) {
-                    g2d.setFill(this.drawColor);
-                    g2d.fillRect(x, y, w, h);
-                }
+                g2d.fillRect(x, y, w, h);
 
-            } else if (shape instanceof Square) {
-                Square s = (Square) shape;
+            }
+            else if(shape instanceof Square){
+                g2d.setFill(this.color);
+                Square s = (Square)shape;
                 double x = Math.min(s.getStart().x, s.getEnd().x);
                 double y = Math.min(s.getStart().y, s.getEnd().y);
                 double w = s.getWidth();
                 double h = s.getHeight();
-                double side = Math.abs(Math.max(Math.abs(w), Math.abs(h)));
-                if (w > 0 && h > 0) {
-                    if(shape == shapes.getLast()) {
-
-                        g2d.setFill(this.drawColor);
-                        g2d.fillRect(x,y, side, side);
-                    }
-
-                } else if (w > 0 && h < 0) {
-                    if(shape == shapes.getLast()) {
-                        g2d.setFill(this.drawColor);
-                        g2d.fillRect(s.getStart().x, s.getStart().y - side, side, side);
-                    }
-                } else if (w < 0 && h > 0) {
-                    if (shape == shapes.getLast()) {
-                        g2d.setFill(this.drawColor);
-                        g2d.fillRect(s.getStart().x - side, s.getStart().y, side, side);
-                    }
-                } else {
-                    if (shape == shapes.getLast()) {
-                        g2d.setFill(this.drawColor);
-                        g2d.fillRect(s.getStart().x - side, s.getStart().y - side, side, side);
-                    }
+                double side = Math.abs(Math.max(Math.abs(w),Math.abs(h)));
+                if(w>0 && h>0) {
+                    g2d.strokeRect(s.getStart().x,  s.getStart().y, side, side);
                 }
-            } else if (shape instanceof Oval) {
-                Oval oval = (Oval) shape;
+                else if(w>0 && h<0 ) {
+                    g2d.fillRect(s.getStart().x,  s.getStart().y-side, side, side);
+                }
+                else if(w<0 && h>0 ){
+                    g2d.fillRect(s.getStart().x-side,  s.getStart().y, side, side);
+                }
+                else if(w<0 && h<0 ){
+                    g2d.fillRect(s.getStart().x-side,  s.getStart().y-side, side, side);
+                }
+            }
+            else if(shape instanceof Oval){
+                g2d.setFill(this.color);
+                Oval oval = (Oval)shape;
                 double x = Math.min(oval.getStart().x, oval.getEnd().x);
                 double y = Math.min(oval.getStart().y, oval.getEnd().y);
                 double w = Math.abs(oval.getStart().x - oval.getEnd().x);
                 double h = Math.abs(oval.getStart().y - oval.getEnd().y);
-                if(shape == shapes.getLast()) {
-                    g2d.setFill(this.drawColor);
-                    g2d.fillOval(x, y, w, h);
-                }
-            } else if (shape instanceof Triangle) {
-                Triangle triangle = (Triangle) shape;
-                if (triangle.getNumPoints() == 2) {
+                g2d.fillOval(x, y, w, h);
+            }
+            else if(shape instanceof Triangle){
+                g2d.setFill(this.color);
+                Triangle triangle = (Triangle)shape;
+                if (triangle.getNumPoints()==2) {
                     ArrayList<Point> triangles = triangle.getPoints();
-                    if(shape == shapes.getLast()) {
-                        g2d.setFill(this.drawColor);
-
-                        g2d.strokeLine(triangles.get(0).x, triangles.get(0).y,
-                                triangles.get(1).x, triangles.get(1).y);
-                    }
-                } else if (triangle.getNumPoints() == 3) {
+                    g2d.strokeLine(triangles.get(0).x, triangles.get(0).y,
+                            triangles.get(1).x ,triangles.get(1).y);
+                } else if(triangle.getNumPoints()==3 ) {
                     ArrayList<Point> triangles = triangle.getPoints();
-                    if (shape == shapes.getLast()) {
-                        g2d.setFill(this.drawColor);
-                        g2d.fillPolygon(new double[]{triangles.get(0).x,
-                                        triangles.get(1).x, triangles.get(2).x},
-                                new double[]{triangles.get(0).y,
-                                        triangles.get(1).y, triangles.get(2).y}, 3);
-                    }
+                    g2d.strokePolygon(new double[]{triangles.get(0).x,
+                                    triangles.get(1).x, triangles.get(2).x},
+                            new double[]{triangles.get(0).y,
+                                    triangles.get(1).y, triangles.get(2).y}, 3);
+                } else {
+                    ArrayList<Point> triangles = triangle.getPoints();
+                    g2d.fillPolygon(new double[]{triangles.get(0).x,
+                                    triangles.get(1).x, triangles.get(2).x},
+                            new double[]{triangles.get(0).y,
+                                    triangles.get(1).y, triangles.get(2).y}, 3);
                 }
-            } else if (shape instanceof Squiggle) {
-                g2d.setFill(this.drawColor);
-                Squiggle squiggle = (Squiggle) shape;
+            }
+            else if(shape instanceof Squiggle){
+                g2d.setFill(this.color);
+                Squiggle squiggle = (Squiggle)shape;
                 points = squiggle.getPoints();
                 for (int i = 0; i < points.size() - 1; i++) {
                     if (points.get(i).x != -1 && points.get(i).y != -1

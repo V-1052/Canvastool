@@ -16,7 +16,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
     private String mode = "Circle";
     private PaintModel model;
     private boolean outline = false;
-    private Color color;
+    private Color color = Color.BLACK;
 
     public PaintPanel(PaintModel model) {
         super(300, 300);

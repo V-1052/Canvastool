@@ -61,29 +61,6 @@ I WANT   : To select brush tool, set the radius and the color, click and sweep o
 SO THAT  : I can rapidly fill color on a large area
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE : USER STORY US1.010 : xiejinc1: NotStarted
-NAME : Draw Line
-PRIORITY : 3
-ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days) ACTUAL :
-AS A : user
-I WANT : To click on a starting point, drag, and release to draw a straight line
-from the starting point to the current position. The line should be
-drawn using the current color, thickness, and fill style settings.
-SO THAT : I can add lines to my canvas 
---------------------------------------------------------------------------
---------------------------------------------------------------------------
-TYPE : USER STORY US1.011 : xiejinc1 : NotStarted
-NAME : Line Drawing Feedback
-PRIORITY : 3
-ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days) ACTUAL :
-AS A : user
-I WANT : To see a preview of the line being drawn during the drag operation,
-updating in real-time as I move the cursor, similar to how circle and rectangle
-feedback works.
-SO THAT : I can see the line's position, length, and direction before releasing
-the mouse button to finalize it.
---------------------------------------------------------------------------
---------------------------------------------------------------------------
 TYPE : USER STORY US?.015 : zhaoy439 : NotStarted
 NAME : Layer Transparency Adjustment
 PRIORITY : 3

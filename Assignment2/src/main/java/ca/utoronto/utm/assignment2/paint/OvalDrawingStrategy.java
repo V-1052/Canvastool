@@ -9,19 +9,19 @@ public class OvalDrawingStrategy extends DrawingStrategy {
     }
 
     @Override
-    public void handleMousePressed(PaintModel model, MouseEvent e, boolean outline) {
+    public void handleMousePressed(PaintModel model, MouseEvent e) {
         System.out.println("Started Oval");
         Oval oval = new Oval(new Point(e.getX(), e.getY()), new Point(e.getX(), e.getY()));
-        oval.setOutline(outline);
+        oval.setOutline(model.getOutline());
         oval.setColor(model.getColor());
         model.addShape(oval);
     }
     @Override
-    public void handleMouseDragged(PaintModel model, MouseEvent e, boolean outline) {
+    public void handleMouseDragged(PaintModel model, MouseEvent e) {
         model.getLastShape().setEnd(new Point(e.getX(), e.getY()));
     }
     @Override
-    public void handleMouseReleased(PaintModel model, MouseEvent e, boolean outline) {
+    public void handleMouseReleased(PaintModel model, MouseEvent e) {
         System.out.println("Added Oval");
     }
 }

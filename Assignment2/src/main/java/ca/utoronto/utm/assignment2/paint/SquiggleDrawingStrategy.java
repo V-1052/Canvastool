@@ -8,17 +8,19 @@ public class SquiggleDrawingStrategy extends DrawingStrategy{
         super();
     }
     @Override
-    public void handleMousePressed(PaintModel model, MouseEvent e, boolean outline) {
+    public void handleMousePressed(PaintModel model, MouseEvent e) {
         System.out.println("Started Squiggle");
         Point start = new Point(e.getX(), e.getY());
-        model.addShape(new Squiggle(start));
+        Squiggle squiggle = new Squiggle(start);
+        squiggle.setColor(model.getColor());
+        model.addShape(squiggle);
     }
     @Override
-    public void handleMouseDragged(PaintModel model, MouseEvent e, boolean outline) {
+    public void handleMouseDragged(PaintModel model, MouseEvent e) {
         model.getLastShape().addPoint(new Point(e.getX(), e.getY()));
     }
     @Override
-    public void handleMouseReleased(PaintModel model, MouseEvent e, boolean outline) {
+    public void handleMouseReleased(PaintModel model, MouseEvent e) {
         if (model.getLastShape() != null) {
             System.out.println("Added Squiggle");
         }

@@ -10,20 +10,20 @@ public class RectangleDrawingStrategy extends DrawingStrategy{
         super();
     }
     @Override
-    public void handleMousePressed(PaintModel model, MouseEvent e, boolean outline) {
+    public void handleMousePressed(PaintModel model, MouseEvent e) {
         System.out.println("Started Rectangle");
         Point start = new Point(e.getX(), e.getY());
         Rectangle rect = new Rectangle(start);
-        rect.setOutline(outline);
+        rect.setOutline(model.getOutline());
         rect.setColor(model.getColor());
         model.addShape(rect);
     }
     @Override
-    public void handleMouseDragged(PaintModel model, MouseEvent e, boolean outline) {
+    public void handleMouseDragged(PaintModel model, MouseEvent e) {
         model.getLastShape().setEnd(new Point(e.getX(), e.getY()));
     }
     @Override
-    public void handleMouseReleased(PaintModel model, MouseEvent e, boolean outline) {
+    public void handleMouseReleased(PaintModel model, MouseEvent e) {
         System.out.println("Added Rectangle");
     }
 

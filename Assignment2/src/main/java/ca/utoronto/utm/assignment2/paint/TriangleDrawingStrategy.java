@@ -13,13 +13,13 @@ public class TriangleDrawingStrategy extends DrawingStrategy {
         newTriangle=true;
     }
     @Override
-    public void handleMousePressed(PaintModel model, MouseEvent e, boolean outline) {}
+    public void handleMousePressed(PaintModel model, MouseEvent e) {}
     @Override
-    public void handleMouseDragged(PaintModel model, MouseEvent e, boolean outline) {}
+    public void handleMouseDragged(PaintModel model, MouseEvent e) {}
     @Override
-    public void handleMouseReleased(PaintModel model, MouseEvent e, boolean outline) {}
+    public void handleMouseReleased(PaintModel model, MouseEvent e) {}
 
-    public void handleMouseClicked(PaintModel model, MouseEvent e, boolean outline) {
+    public void handleMouseClicked(PaintModel model, MouseEvent e) {
         Point start = new Point(e.getX(), e.getY());
         Shape s = model.getLastShape();
         if (e.getButton() == MouseButton.PRIMARY && newTriangle) {
@@ -27,7 +27,7 @@ public class TriangleDrawingStrategy extends DrawingStrategy {
             Triangle triangle = new Triangle(start);
             triangle.addPoint(start);
             triangle.setColor(model.getColor());
-            triangle.setOutline(outline);
+            triangle.setOutline(model.getOutline());
             model.addShape(triangle);
             newTriangle=false;
         }
@@ -43,7 +43,7 @@ public class TriangleDrawingStrategy extends DrawingStrategy {
             System.out.println("Cancelled Triangle");
         }
     }
-    public void handleMouseMoved(PaintModel model, MouseEvent e, boolean outline) {
+    public void handleMouseMoved(PaintModel model, MouseEvent e) {
         if (!newTriangle){
             Shape triangle = model.getLastShape();
             triangle.removePoint();
@@ -51,18 +51,18 @@ public class TriangleDrawingStrategy extends DrawingStrategy {
         }
     }
     @Override
-    public void handle(PaintModel model, MouseEvent e, boolean outline) {
+    public void handle(PaintModel model, MouseEvent e) {
         EventType<MouseEvent> mouseEventType = (EventType<MouseEvent>) e.getEventType();
         if (mouseEventType == MouseEvent.MOUSE_PRESSED) {
-            handleMousePressed(model, e, outline);
+            handleMousePressed(model, e);
         } else if (mouseEventType == MouseEvent.MOUSE_DRAGGED) {
-            handleMouseDragged(model, e, outline);
+            handleMouseDragged(model, e);
         } else if (mouseEventType == MouseEvent.MOUSE_RELEASED) {
-            handleMouseReleased(model, e, outline);
+            handleMouseReleased(model, e);
         } else if (mouseEventType == MouseEvent.MOUSE_CLICKED) {
-            handleMouseClicked(model, e, outline);
+            handleMouseClicked(model, e);
         } else if (mouseEventType == MouseEvent.MOUSE_MOVED) {
-            handleMouseMoved(model, e, outline);
+            handleMouseMoved(model, e);
         }
     }
 }

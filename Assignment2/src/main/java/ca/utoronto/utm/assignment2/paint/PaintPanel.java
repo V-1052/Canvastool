@@ -45,6 +45,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
 
     public void setOutline(boolean outline) {
         this.outline = outline;
+        model.setOutline(outline);
     }
 
     public void setColor(Color color) {
@@ -59,7 +60,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
 
         EventType<MouseEvent> mouseEventType = (EventType<MouseEvent>) mouseEvent.getEventType();
 
-        currentStrategy.handle(model, mouseEvent, outline);
+        currentStrategy.handle(model, mouseEvent);
         // "Circle", "Rectangle", "Square", "Squiggle", "Polyline"
         /*
         switch (this.mode) {
@@ -282,6 +283,13 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                     ArrayList<Point> triangles = triangle.getPoints();
                     g2d.strokeLine(triangles.get(0).x, triangles.get(0).y,
                             triangles.get(1).x ,triangles.get(1).y);
+                }
+                else if (triangle.getNumPoints()==3 && triangle.getOutline()){
+                    ArrayList<Point> triangles = triangle.getPoints();
+                    g2d.strokePolygon(new double[]{triangles.get(0).x,
+                                    triangles.get(1).x, triangles.get(2).x},
+                            new double[]{triangles.get(0).y,
+                                    triangles.get(1).y, triangles.get(2).y}, 3);
                 }
                 else {
                     ArrayList<Point> triangles = triangle.getPoints();

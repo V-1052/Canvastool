@@ -6,18 +6,18 @@ import javafx.scene.paint.Color;
 
 public abstract class DrawingStrategy {
 
-    abstract void handleMousePressed(PaintModel model, MouseEvent e, boolean outline);
-    abstract void handleMouseDragged(PaintModel model, MouseEvent e, boolean outline);
-    abstract void handleMouseReleased(PaintModel model, MouseEvent e, boolean outline);
-    public void handle(PaintModel model, MouseEvent e, boolean outline) {
+    abstract void handleMousePressed(PaintModel model, MouseEvent e);
+    abstract void handleMouseDragged(PaintModel model, MouseEvent e);
+    abstract void handleMouseReleased(PaintModel model, MouseEvent e);
+    public void handle(PaintModel model, MouseEvent e) {
 
         EventType<MouseEvent> mouseEventType = (EventType<MouseEvent>) e.getEventType();
         if (mouseEventType == MouseEvent.MOUSE_PRESSED) {
-            handleMousePressed(model, e, outline);
+            handleMousePressed(model, e);
         } else if (mouseEventType == MouseEvent.MOUSE_DRAGGED) {
-            handleMouseDragged(model, e, outline);
+            handleMouseDragged(model, e);
         } else if (mouseEventType == MouseEvent.MOUSE_RELEASED) {
-            handleMouseReleased(model, e, outline);
+            handleMouseReleased(model, e);
         }
     }
 }

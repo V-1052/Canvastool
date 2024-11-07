@@ -17,6 +17,8 @@ public class DrawingStrategyFactory {
                 return new TriangleDrawingStrategy();
             case "Polyline":
                 return new PolylineDrawingStrategy();
+            case "Curve":
+                return new CurveDrawingStrategy();
 
             default:
                 throw new IllegalArgumentException("Unknown drawing mode: " + mode);

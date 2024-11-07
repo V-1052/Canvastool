@@ -325,6 +325,34 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                     }
                 }
             }
+            else if(shape instanceof Curve){//instanceof should be changed
+                Curve curve = (Curve)shape;
+                ArrayList<Point> points = curve.getPoints();
+
+                if (points.size() <= 2){
+                    Point p1 = points.get(0);
+                    Point p2 = points.get(1);
+                    g2d.strokeLine(p1.x, p1.y, p2.x, p2.y);
+                }
+
+                if (points.size() > 2) {
+                    Point startPoint = points.get(1);
+                    Point controlPoint = points.get(2);
+                    Point endPoint = points.get(3);
+                    double prevX = startPoint.x;
+                    double prevY = startPoint.y;
+                    double tStep = 0.01;
+
+                    for (double t = tStep; t <= 1.0; t += tStep) {
+                        double x = Math.pow(1 - t, 2) * startPoint.x + 2 * (1 - t) * t * controlPoint.x + Math.pow(t, 2) * endPoint.x;
+                        double y = Math.pow(1 - t, 2) * startPoint.y + 2 * (1 - t) * t * controlPoint.y + Math.pow(t, 2) * endPoint.y;
+
+                        g2d.strokeLine(prevX, prevY, x, y);
+                        prevX = x;
+                        prevY = y;
+                    }
+                }
+            }
         }
 
     }

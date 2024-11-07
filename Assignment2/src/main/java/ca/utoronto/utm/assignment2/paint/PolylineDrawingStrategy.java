@@ -30,6 +30,7 @@ public class PolylineDrawingStrategy extends DrawingStrategy {
             Polyline polyline = new Polyline(new Point(e.getX(), e.getY()));
             polyline.setColor(model.getColor());
             polyline.addPoint(new Point(e.getX(), e.getY()));
+            System.out.println(polyline.getPoints().size());
             model.addShape(polyline);
         }
         else if (e.getButton() == MouseButton.PRIMARY){

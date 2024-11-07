@@ -15,7 +15,7 @@ public class ShapeChooserPanel extends GridPane implements EventHandler<ActionEv
         public ShapeChooserPanel(View view) {
                 this.view = view;
 
-                String[] buttonLabels = { "Circle", "Rectangle", "Square", "Squiggle", "Polyline", "Oval", "Triangle" };
+                String[] buttonLabels = { "Circle", "Rectangle", "Square", "Squiggle", "Polyline", "Oval", "Triangle","Curve" };
 
                 int row = 0;
                 for (String label : buttonLabels) {
@@ -88,6 +88,14 @@ public class ShapeChooserPanel extends GridPane implements EventHandler<ActionEv
                                         button.setMinHeight(25);
                                         button.setGraphic(iconView);
                                         break;
+                                case "Curve":
+                                        icon = new Image("file:src/main/java/ca/utoronto/utm/assignment2/paint/images/curve.jpg");
+                                        iconView = new ImageView(icon);
+                                        iconView.setFitHeight(25);
+                                        iconView.setFitWidth(25);
+                                        button.setMinWidth(25);
+                                        button.setMinHeight(25);
+                                        button.setGraphic(iconView);
 
                         }
 

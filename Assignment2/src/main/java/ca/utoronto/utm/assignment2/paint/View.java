@@ -7,7 +7,10 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+
+import java.io.File;
 
 public class View implements EventHandler<ActionEvent> {
 
@@ -120,6 +123,19 @@ public class View implements EventHandler<ActionEvent> {
                 System.out.println(command);
                 if (command.equals("Exit")) {
                         Platform.exit();
+                }else if (command.equals("New")) {
+                    Command newCommand = new NewCommand(paintModel);
+                    newCommand.execute();
+                }else if (command.equals("Save")) {
+                    FileChooser fileChooser = new FileChooser();
+                    fileChooser.setTitle("Save Image");
+                    fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PNG Files", "*.png"));
+                    Stage stage = new Stage();
+                    File file = fileChooser.showSaveDialog(stage);
+                    if (file != null) {
+                        Command saveCommand = new SaveCommand(paintPanel, file);
+                        saveCommand.execute();
+                    }
                 }
         }
 

@@ -9,8 +9,8 @@ public class PaintModel extends Observable {
         private ArrayList<Point> points=new ArrayList<Point>();
         private ArrayList<Shape> shapes=new ArrayList<Shape>();
         private ArrayList<Layer> layers=
-                new ArrayList<Layer>(Arrays.asList(new Layer("a"),new Layer("b")));
-        private Layer currentLayer;
+                new ArrayList<Layer>(Arrays.asList(new Layer("new layer 1")));
+        private int currentLayer;
         private Color color = Color.BLACK;
         private boolean outline = false;
         private GraphicsContext g2d;
@@ -24,7 +24,7 @@ public class PaintModel extends Observable {
         }
 
         public void addShape(Shape shape){
-                currentLayer.addCommand(new ShapeDrawingCommand(shape));
+                getCurrentLayer().addCommand(new ShapeDrawingCommand(shape));
                 this.shapes.add(shape);
                 this.setChanged();
                 this.notifyObservers();
@@ -69,7 +69,31 @@ public class PaintModel extends Observable {
         public ArrayList<Layer> getLayers() {
                 return layers;
         }
-        public void changeLayer(Layer newLayer){
+        public Layer getCurrentLayer(){
+                return layers.get(currentLayer);
+        }
+        public void changeLayer(int newLayer){
                 currentLayer=newLayer;
+        }
+        public void moveLayerUp(){
+                if (currentLayer == 0) {
+                        System.out.println("The layer is already at the top and " +
+                                "cannot be moved up");
+                }
+                else{
+                        Collections.swap(layers, currentLayer, currentLayer - 1);
+                        currentLayer--;
+                }
+        }
+        public void moveLayerDown(){
+                if (currentLayer == 0) {
+                        System.out.println("The layer is already at the buttom and" +
+                                " " +
+                                "cannot be moved down");
+                }
+                else{
+                        Collections.swap(layers, currentLayer, currentLayer + 1);
+                        currentLayer++;
+                }
         }
 }

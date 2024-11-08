@@ -22,7 +22,6 @@ public class ShapeChooserPanel extends GridPane implements EventHandler<ActionEv
                         Button button = new Button();
                         Image icon;
                         ImageView iconView;
-
                         switch (label) {
                                 case "Circle":
                                         icon = new Image("file:src/main/java/ca/utoronto/utm/assignment2/paint/images/circle.jpg");

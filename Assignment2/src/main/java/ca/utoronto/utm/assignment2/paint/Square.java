@@ -6,7 +6,7 @@ public class Square extends Shape{
 
     private double width;
     private double height;
-
+    private String type = "Square";
     public Square(Point start) {
         super(start);
         points.add(new Point(0,0));

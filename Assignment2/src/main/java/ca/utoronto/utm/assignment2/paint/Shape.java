@@ -11,6 +11,7 @@ public class Shape {
     protected ArrayList<Point> points= new ArrayList<Point>();
     private boolean outline=false;
     private Color color=Color.BLACK;
+    private String type;
 
     public Shape(Point start) {points.add(start);}
 
@@ -47,4 +48,5 @@ public class Shape {
 
     public void setColor(Color color) {this.color = color;}
     public Color getColor() {return color;}
+    public String getType() {return type;}
 }

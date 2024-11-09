@@ -22,5 +22,4 @@ public class Circle extends Shape{
                 this.radius = radius;
                 update();
         }
-
 }

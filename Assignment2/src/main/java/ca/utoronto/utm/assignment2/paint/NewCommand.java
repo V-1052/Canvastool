@@ -11,7 +11,8 @@ public class NewCommand implements Command {
 
     @Override
     public void execute() {
+        PaintModel newModel = new PaintModel();
         Stage newStage = new Stage();
-        new View(new PaintModel(), newStage);
+        View view = new View(newModel, newStage);
     }
 }

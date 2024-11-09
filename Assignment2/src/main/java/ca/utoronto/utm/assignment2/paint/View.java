@@ -121,20 +121,34 @@ public class View implements EventHandler<ActionEvent> {
                 System.out.println(((MenuItem) event.getSource()).getText());
                 String command = ((MenuItem) event.getSource()).getText();
                 System.out.println(command);
+                
                 if (command.equals("Exit")) {
                         Platform.exit();
-                }else if (command.equals("New")) {
+                } else if (command.equals("New")) {
                     Command newCommand = new NewCommand(paintModel);
                     newCommand.execute();
-                }else if (command.equals("Save")) {
+                } else if (command.equals("Save")) {
                     FileChooser fileChooser = new FileChooser();
-                    fileChooser.setTitle("Save Image");
-                    fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PNG Files", "*.png"));
-                    Stage stage = new Stage();
-                    File file = fileChooser.showSaveDialog(stage);
+                    fileChooser.setTitle("Save");
+                    fileChooser.getExtensionFilters().add(
+                        new FileChooser.ExtensionFilter("Text Files", "*.txt")
+                    );
+                    File file = fileChooser.showSaveDialog(null);
                     if (file != null) {
-                        Command saveCommand = new SaveCommand(paintPanel, file);
+                        Command saveCommand = new SaveCommand(paintModel, file);
                         saveCommand.execute();
+                    }
+                } else if (command.equals("Open")) {
+                    FileChooser fileChooser = new FileChooser();
+                    fileChooser.setTitle("Open");
+                    fileChooser.getExtensionFilters().add(
+                        new FileChooser.ExtensionFilter("Text Files", "*.txt")
+                    );
+                    File file = fileChooser.showOpenDialog(null);
+                    if (file != null) {
+                        Command openCommand = new OpenCommand(paintModel, file);
+                        openCommand.execute();
+                        paintModel.update();
                     }
                 }
         }

@@ -19,6 +19,7 @@ public class View implements EventHandler<ActionEvent> {
         private ShapeChooserPanel shapeChooserPanel;
         private OutlineChooserPanel outlineChooserPanel;
         private ColorChoosePanel colorChosePanel;
+        private ThicknessChooserPanel thicknessChooserPanel;
 
         public View(PaintModel model, Stage stage) {
             this.paintModel = model;
@@ -27,10 +28,11 @@ public class View implements EventHandler<ActionEvent> {
             this.shapeChooserPanel = new ShapeChooserPanel(this);
             this.outlineChooserPanel = new OutlineChooserPanel(this);
             this.colorChosePanel = new ColorChoosePanel(this.paintPanel);
+            this.thicknessChooserPanel = new ThicknessChooserPanel(this);
 
             BorderPane root = new BorderPane();
             HBox hbox = new HBox();
-            hbox.getChildren().addAll(shapeChooserPanel, outlineChooserPanel);
+            hbox.getChildren().addAll(shapeChooserPanel, outlineChooserPanel, thicknessChooserPanel);
             root.setTop(createMenuBar());
             root.setCenter(this.paintPanel);
             root.setLeft(hbox);

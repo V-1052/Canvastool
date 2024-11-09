@@ -20,9 +20,10 @@ public class OpenCommand implements Command {
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             model.getShapes().clear();
             
-            String line;
-            while ((line = reader.readLine()) != null) {
+            String line = reader.readLine();
+            while (line != null) {
                 Shape shape = createShape(line);
+                line = reader.readLine();
                 if (shape != null) {
                     model.addShape(shape);
                 }
@@ -66,25 +67,21 @@ public class OpenCommand implements Command {
                 );
                 ((Square)shape).setEnd(end);
                 break;
-                
-            case "Curve":
-            case "Polyline":
-            case "Squiggle":
-            case "Triangle":
+
+            case "Curve", "Polyline", "Squiggle", "Triangle":
 
                 Point firstPoint = new Point(
                     Double.parseDouble(parts[4]),
                     Double.parseDouble(parts[5])
                 );
-                
+
                 switch (shapeType) {
                     case "Curve": shape = new Curve(firstPoint); break;
                     case "Polyline": shape = new Polyline(firstPoint); break;
                     case "Squiggle": shape = new Squiggle(firstPoint); break;
                     case "Triangle": shape = new Triangle(firstPoint); break;
                 }
-                
-                // 添加其余的点
+
                 for (int i = 6; i < parts.length; i += 2) {
                     Point point = new Point(
                         Double.parseDouble(parts[i]),

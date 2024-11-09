@@ -7,8 +7,8 @@ import java.awt.*;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-public class Shape implements Serializable {
-    protected PaintModel model;
+public class Shape{
+    protected static PaintModel model;
     protected ArrayList<Point> points = new ArrayList<Point>();
     private boolean outline = false;
     private Color color = Color.BLACK;

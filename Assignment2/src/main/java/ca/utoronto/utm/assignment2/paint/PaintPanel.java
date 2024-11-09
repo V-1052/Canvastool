@@ -21,6 +21,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
     public PaintPanel(PaintModel model) {
         super(300, 300);
         this.model = model;
+        Shape.model = model;
         this.model.addObserver(this);
         this.currentStrategy = DrawingStrategyFactory.getStrategy(mode);
         this.outline = false;
@@ -69,7 +70,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                     System.out.println("Started Circle");
                     Point centre = new Point(mouseEvent.getX(), mouseEvent.getY());
 
-                    this.model.addShape(new Circle(centre, 0, this.model));
+                    this.model.addShape(new Circle(centre, 0));
 
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED)) {
                     double radius = Math.sqrt(((this.model.getLastShape()).getStart().x - mouseEvent.getX()) *
@@ -90,7 +91,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 if (mouseEventType.equals(MouseEvent.MOUSE_PRESSED)) {
                     System.out.println("Started Rectangle");
                     Point start = new Point(mouseEvent.getX(), mouseEvent.getY());
-                    this.model.addShape(new Rectangle(start, this.model));
+                    this.model.addShape(new Rectangle(start));
 
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED)) {
                     this.model.getLastShape().setEnd(new Point(mouseEvent.getX(),
@@ -107,7 +108,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 if (mouseEventType.equals(MouseEvent.MOUSE_PRESSED)) {
                     System.out.println("Started Square");
                     Point start = new Point(mouseEvent.getX(), mouseEvent.getY());
-                    this.model.addShape(new Square(start, this.model));
+                    this.model.addShape(new Square(start));
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED)) {
                     this.model.getLastShape().setEnd(new Point(mouseEvent.getX(),
                             mouseEvent.getY()));
@@ -133,7 +134,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 if (mouseEventType.equals(MouseEvent.MOUSE_PRESSED)) {
                     System.out.println("Started Oval");
                     this.model.addShape(new Oval(new Point(mouseEvent.getX(), mouseEvent.getY()),
-                            new Point(mouseEvent.getX(), mouseEvent.getY()), this.model));
+                            new Point(mouseEvent.getX(), mouseEvent.getY())));
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_DRAGGED)) {
                     model.getLastShape().setEnd(new Point(mouseEvent.getX(), mouseEvent.getY()));
                 } else if (mouseEventType.equals(MouseEvent.MOUSE_RELEASED)) {
@@ -146,7 +147,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                     Shape s = this.model.getLastShape();
                     if (!(s instanceof Triangle)||s.getNumPoints()==3) {
                         System.out.println("Started Triangle");
-                        model.addShape(new Triangle(start, this.model));
+                        model.addShape(new Triangle(start));
                     }
                     else {
                         s.addPoint(start);
@@ -237,30 +238,30 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 double w = s.getWidth();
                 double h = s.getHeight();
                 double side = Math.abs(Math.max(Math.abs(w),Math.abs(h)));
-                    if(w>0 && h>0 && shape.getOutline()) {
-                        g2d.strokeRect(s.getStart().x,  s.getStart().y, side, side);
-                    }
-                    else if(w>0 && h>0 && !shape.getOutline()) {
-                        g2d.fillRect(s.getStart().x,  s.getStart().y, side, side);
-                    }
-                    else if(w>0 && h<0 && shape.getOutline()) {
-                        g2d.strokeRect(s.getStart().x,  s.getStart().y-side, side, side);
-                    }
-                    else if(w>0 && h<0 && !shape.getOutline()) {
-                        g2d.fillRect(s.getStart().x,  s.getStart().y-side, side, side);
-                    }
-                    else if(w<0 && h>0 && shape.getOutline()){
-                        g2d.strokeRect(s.getStart().x-side,  s.getStart().y, side, side);
-                    }
-                    else if(w<0 && h>0 && !shape.getOutline()){
-                        g2d.fillRect(s.getStart().x-side,  s.getStart().y, side, side);
-                    }
-                    else if(w<0 && h<0 && shape.getOutline()) {
-                        g2d.strokeRect(s.getStart().x-side,  s.getStart().y-side, side, side);
-                    }
-                    else if(w<0 && h<0 && !shape.getOutline()){
-                        g2d.fillRect(s.getStart().x-side,  s.getStart().y-side, side, side);
-                    }
+                if(w>0 && h>0 && shape.getOutline()) {
+                    g2d.strokeRect(s.getStart().x,  s.getStart().y, side, side);
+                }
+                else if(w>0 && h>0 && !shape.getOutline()) {
+                    g2d.fillRect(s.getStart().x,  s.getStart().y, side, side);
+                }
+                else if(w>0 && h<0 && shape.getOutline()) {
+                    g2d.strokeRect(s.getStart().x,  s.getStart().y-side, side, side);
+                }
+                else if(w>0 && h<0 && !shape.getOutline()) {
+                    g2d.fillRect(s.getStart().x,  s.getStart().y-side, side, side);
+                }
+                else if(w<0 && h>0 && shape.getOutline()){
+                    g2d.strokeRect(s.getStart().x-side,  s.getStart().y, side, side);
+                }
+                else if(w<0 && h>0 && !shape.getOutline()){
+                    g2d.fillRect(s.getStart().x-side,  s.getStart().y, side, side);
+                }
+                else if(w<0 && h<0 && shape.getOutline()) {
+                    g2d.strokeRect(s.getStart().x-side,  s.getStart().y-side, side, side);
+                }
+                else if(w<0 && h<0 && !shape.getOutline()){
+                    g2d.fillRect(s.getStart().x-side,  s.getStart().y-side, side, side);
+                }
             }
             else if(shape instanceof Oval){
                 //g2d.setFill(shape.getColor());
@@ -317,13 +318,14 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 ArrayList<Point> points = polyline.getPoints();
                 for (int i = 0; i < points.size() - 1; i++) {
                     if (points.get(i).x != -1 && points.get(i).y != -1
-                    && points.get(i + 1).x != -1 && points.get(i + 1).y != -1) {
+                            && points.get(i + 1).x != -1 && points.get(i + 1).y != -1) {
                         Point p1 = points.get(i);
                         Point p2 = points.get(i + 1);
                         g2d.strokeLine(p1.x, p1.y, p2.x, p2.y);
                     }
                 }
             }
+
             else if(shape instanceof Curve){//instanceof should be changed
                 Curve curve = (Curve)shape;
                 ArrayList<Point> points = curve.getPoints();
@@ -333,6 +335,8 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                     Point p2 = points.get(1);
                     g2d.strokeLine(p1.x, p1.y, p2.x, p2.y);
                 }
+
+
 
                 if (points.size() > 2) {
                     Point startPoint = points.get(1);

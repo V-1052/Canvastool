@@ -10,6 +10,7 @@ public class PaintModel extends Observable {
         private ArrayList<Shape> shapes=new ArrayList<Shape>();
         private Color color = Color.BLACK;
         private boolean outline = false;
+        private int size = 1;
 
         public void addPoint(Point p){
                 this.points.add(p);
@@ -59,6 +60,13 @@ public class PaintModel extends Observable {
         }
         public boolean getOutline(){
                 return outline;
+        }
+
+        public void setSize(int size){
+                this.size=size;
+        }
+        public int getSize(){
+                return size;
         }
 
 }

@@ -25,6 +25,7 @@ public class TriangleDrawingStrategy extends DrawingStrategy {
         if (e.getButton() == MouseButton.PRIMARY && newTriangle) {
             System.out.println("Started Triangle (Right click to cancel)");
             Triangle triangle = new Triangle(start);
+            triangle.setThickness(model.getSize());
             triangle.addPoint(start);
             triangle.setColor(model.getColor());
             triangle.setOutline(model.getOutline());

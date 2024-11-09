@@ -15,8 +15,6 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
     private DrawingStrategy currentStrategy;
     private String mode = "Circle";
     private PaintModel model;
-    private boolean outline = false;
-    private Color color = Color.BLACK;
 
     public PaintPanel(PaintModel model) {
         super(300, 300);
@@ -24,8 +22,6 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
         Shape.model = model;
         this.model.addObserver(this);
         this.currentStrategy = DrawingStrategyFactory.getStrategy(mode);
-        this.outline = false;
-        this.color = Color.BLACK;
 
         this.addEventHandler(MouseEvent.MOUSE_PRESSED, this);
         this.addEventHandler(MouseEvent.MOUSE_RELEASED, this);
@@ -43,13 +39,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
         System.out.println(this.mode);
     }
 
-    public void setOutline(boolean outline) {
-        this.outline = outline;
-        model.setOutline(outline);
-    }
-
     public void setColor(Color color) {
-        this.color = color;
         model.setColor(color);
     }
 
@@ -205,6 +195,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
         for (Shape shape : shapes){
             g2d.setFill(shape.getColor());
             g2d.setStroke(shape.getColor());
+            g2d.setLineWidth(shape.getThickness());
             if (shape instanceof Circle) {
                 //System.out.println(shape.getColor().toString());
                 //g2d.setFill(shape.getColor());
@@ -299,10 +290,10 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                                     triangles.get(1).y, triangles.get(2).y}, 3);
                 }
             }
-            else if(shape instanceof Squiggle){
+            else if(shape instanceof Squiggle | shape instanceof Polyline){
                 //g2d.setFill(shape.getColor());
-                Squiggle squiggle = (Squiggle)shape;
-                ArrayList<Point> points = squiggle.getPoints();
+                Shape linesegment = shape;
+                ArrayList<Point> points = linesegment.getPoints();
                 for (int i = 0; i < points.size() - 1; i++) {
                     if (points.get(i).x != -1 && points.get(i).y != -1
                             && points.get(i + 1).x != -1 && points.get(i + 1).y != -1) {
@@ -312,7 +303,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                     }
                 }
             }
-            else if(shape instanceof Polyline){
+            /*else if(shape instanceof Polyline){
                 //g2d.setFill(shape.getColor());
                 Polyline polyline = (Polyline)shape;
                 ArrayList<Point> points = polyline.getPoints();
@@ -326,6 +317,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 }
             }
 
+             */
             else if(shape instanceof Curve){//instanceof should be changed
                 Curve curve = (Curve)shape;
                 ArrayList<Point> points = curve.getPoints();

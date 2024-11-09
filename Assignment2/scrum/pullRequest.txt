@@ -4,3 +4,4 @@ BUG3.005 author:songboy3 puller:songboy3 status: Completed
 US3.005 author:xiejinc1 puller:xiejinc1 status: Completed
 fix-bug author:songboy3 puller:songboy3 status: Completed
 fix-bug2 author:songboy3 puller:songboy3 status: Completed
+US4.007 author:songboy3 puller:songboy3 status: Completed

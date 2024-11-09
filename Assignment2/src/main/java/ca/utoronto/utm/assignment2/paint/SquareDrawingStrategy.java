@@ -11,6 +11,7 @@ public class SquareDrawingStrategy extends DrawingStrategy {
         System.out.println("Started Square");
         Point start = new Point(e.getX(), e.getY());
         Square square = new Square(start);
+        square.setThickness(model.getSize());
         square.setOutline(model.getOutline());
         square.setColor(model.getColor());
         model.addShape(square);

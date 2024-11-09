@@ -28,6 +28,7 @@ public class PolylineDrawingStrategy extends DrawingStrategy {
             System.out.println("Started Polyline (right click to stop)");
             newline = false;
             Polyline polyline = new Polyline(new Point(e.getX(), e.getY()));
+            polyline.setThickness(model.getSize());
             polyline.setColor(model.getColor());
             polyline.addPoint(new Point(e.getX(), e.getY()));
             System.out.println(polyline.getPoints().size());

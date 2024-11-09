@@ -68,9 +68,9 @@ public class OutlineChooserPanel extends GridPane implements EventHandler<Action
 
         String command = (String) ((Button) event.getSource()).getUserData();
         if (command.equals("Outline")) {
-            view.getPaintPanel().setOutline(true);
+            view.getPaintModel().setOutline(true);
         } else if (command.equals("Fill")) {
-            view.getPaintPanel().setOutline(false);
+            view.getPaintModel().setOutline(false);
         }
     }
 }

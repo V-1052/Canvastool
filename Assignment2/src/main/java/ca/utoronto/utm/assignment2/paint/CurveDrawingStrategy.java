@@ -13,7 +13,8 @@ public class CurveDrawingStrategy extends DrawingStrategy {
         Point start = new Point(e.getX(), e.getY());
         Curve curve = new Curve(start);
 
-        curve.addPoint(start);
+        curve.setThickness(model.getSize());
+        curve.setModel(model);
         curve.setColor(model.getColor());
         curve.update();
         model.addShape(curve);
@@ -25,7 +26,7 @@ public class CurveDrawingStrategy extends DrawingStrategy {
 
 
         if (c.getStart()!=null) {
-            Point start = c.getPoints().get(1);
+            Point start = c.getPoints().get(0);
             if (c.getPoints().size() > 2) {
 
                 c.removePoint();
@@ -43,7 +44,7 @@ public class CurveDrawingStrategy extends DrawingStrategy {
     public void handleMouseReleased(PaintModel model, MouseEvent e) {
         Curve c = (Curve)model.getLastShape();
         if (c.getStart()!=null) {
-            Point start = c.getPoints().get(1);
+            Point start = c.getPoints().get(0);
             if (c.getPoints().size() > 2) {
                 c.removePoint();
                 c.removePoint();

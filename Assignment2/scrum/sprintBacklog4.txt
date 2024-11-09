@@ -57,3 +57,12 @@ ISSUE    : The stored file type is incorrect, and the opened graphic cannot
 coexist with the new graphic
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
+TYPE     : USER STORY US4.031 : xiejinc1 : Completed
+NAME     : New canvas
+PRIORITY : 4
+ESTIMATE :4 hours   ACTUAL : 4 hours
+AS A     : user
+I WANT   : To open a new blank paint board when I press new button
+SO THAT  : I can draw on two or more board at the same time
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------

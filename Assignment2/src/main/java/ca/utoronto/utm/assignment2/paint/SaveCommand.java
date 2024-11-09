@@ -35,7 +35,9 @@ public class SaveCommand implements Command {
         sb.append(shape.getClass().getSimpleName()).append(",")
           .append(color.getRed()).append(",")
           .append(color.getGreen()).append(",")
-          .append(color.getBlue());
+          .append(color.getBlue()).append(",")
+          .append(shape.getThickness()).append(",")
+                .append(shape.getOutline());
 
         for (Point point : points) {
             sb.append(",").append(point.x).append(",").append(point.y);
@@ -48,8 +50,11 @@ public class SaveCommand implements Command {
             Square square = (Square) shape;
             sb.append(",").append(square.getWidth())
               .append(",").append(square.getHeight());
+        } else if (shape instanceof Rectangle) {
+            Rectangle rectangle = (Rectangle) shape;
+            sb.append(",").append(rectangle.GetWidth())
+                    .append(",").append(rectangle.GetHeight());
         }
-        
         return sb.toString();
     }
 }

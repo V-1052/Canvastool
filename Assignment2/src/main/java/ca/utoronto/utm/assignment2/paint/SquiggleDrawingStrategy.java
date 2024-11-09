@@ -12,6 +12,7 @@ public class SquiggleDrawingStrategy extends DrawingStrategy{
         System.out.println("Started Squiggle");
         Point start = new Point(e.getX(), e.getY());
         Squiggle squiggle = new Squiggle(start);
+        squiggle.setModel(model);
         squiggle.setThickness(model.getSize());
         squiggle.setColor(model.getColor());
         model.addShape(squiggle);

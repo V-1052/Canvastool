@@ -133,7 +133,7 @@ Nov 8,2024
 
 Nov 9,2024
 	What I did yesterday: complete the save and open mode
-	What I will do today: fix some problem with these mode
+	What I will do today: fix some problem with these mode and start new mode
 	Obstacles I face:
 
 Nov 10,2024

@@ -14,5 +14,11 @@ public class NewCommand implements Command {
         PaintModel newModel = new PaintModel();
         Stage newStage = new Stage();
         View view = new View(newModel, newStage);
+        
+        view.getPaintPanel().setModel(newModel);
+        
+        newStage.setTitle("Paint");
+        newStage.show();
+        
     }
 }

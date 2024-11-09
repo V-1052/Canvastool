@@ -19,7 +19,6 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
     public PaintPanel(PaintModel model) {
         super(300, 300);
         this.model = model;
-        Shape.model = model;
         this.model.addObserver(this);
         this.currentStrategy = DrawingStrategyFactory.getStrategy(mode);
 
@@ -28,6 +27,10 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
         this.addEventHandler(MouseEvent.MOUSE_MOVED, this);
         this.addEventHandler(MouseEvent.MOUSE_CLICKED, this);
         this.addEventHandler(MouseEvent.MOUSE_DRAGGED, this);
+    }
+
+    public void setModel(PaintModel model) {
+        this.model = model;
     }
 
     /**
@@ -322,18 +325,18 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 Curve curve = (Curve)shape;
                 ArrayList<Point> points = curve.getPoints();
 
-                if (points.size() <= 2){
+                if (points.size() < 2){
                     Point p1 = points.get(0);
-                    Point p2 = points.get(1);
+                    Point p2 = points.get(0);
                     g2d.strokeLine(p1.x, p1.y, p2.x, p2.y);
                 }
 
 
 
                 if (points.size() > 2) {
-                    Point startPoint = points.get(1);
-                    Point controlPoint = points.get(2);
-                    Point endPoint = points.get(3);
+                    Point startPoint = points.get(0);
+                    Point controlPoint = points.get(1);
+                    Point endPoint = points.get(2);
                     double prevX = startPoint.x;
                     double prevY = startPoint.y;
                     double tStep = 0.01;

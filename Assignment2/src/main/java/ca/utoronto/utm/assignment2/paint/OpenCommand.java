@@ -19,7 +19,7 @@ public class OpenCommand implements Command {
     public void execute() {
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             model.getShapes().clear();
-            
+
             String line = reader.readLine();
             while (line != null) {
                 Shape shape = createShape(line);
@@ -35,79 +35,136 @@ public class OpenCommand implements Command {
 
     private Shape createShape(String line) {
         String[] parts = line.split(",");
+        if (parts.length < 5) return null;
+
         String shapeType = parts[0];
-
         Color color = Color.color(
-            Double.parseDouble(parts[1]),
-            Double.parseDouble(parts[2]),
-            Double.parseDouble(parts[3])
+                Double.parseDouble(parts[1]),
+                Double.parseDouble(parts[2]),
+                Double.parseDouble(parts[3])
         );
-
+        int thickness = Integer.parseInt(parts[4]);
+        boolean filled = Boolean.parseBoolean(parts[5]);
         Shape shape = null;
-        
+
         switch (shapeType) {
             case "Circle":
-                Point center = new Point(
-                    Double.parseDouble(parts[4]),
-                    Double.parseDouble(parts[5])
-                );
-                double radius = Double.parseDouble(parts[6]);
-                shape = new Circle(center, (int)radius);
-                break;
-                
-            case "Square":
-                Point start = new Point(
-                    Double.parseDouble(parts[4]),
-                    Double.parseDouble(parts[5])
-                );
-                shape = new Square(start);
-                Point end = new Point(
-                    Double.parseDouble(parts[6]),
-                    Double.parseDouble(parts[7])
-                );
-                ((Square)shape).setEnd(end);
-                break;
-
-            case "Curve", "Polyline", "Squiggle", "Triangle":
-
-                Point firstPoint = new Point(
-                    Double.parseDouble(parts[4]),
-                    Double.parseDouble(parts[5])
-                );
-
-                switch (shapeType) {
-                    case "Curve": shape = new Curve(firstPoint); break;
-                    case "Polyline": shape = new Polyline(firstPoint); break;
-                    case "Squiggle": shape = new Squiggle(firstPoint); break;
-                    case "Triangle": shape = new Triangle(firstPoint); break;
-                }
-
-                for (int i = 6; i < parts.length; i += 2) {
-                    Point point = new Point(
-                        Double.parseDouble(parts[i]),
-                        Double.parseDouble(parts[i + 1])
+                    Point center = new Point(
+                            Double.parseDouble(parts[6]),
+                            Double.parseDouble(parts[7])
                     );
-                    shape.addPoint(point);
+                    double radius = Double.parseDouble(parts[8]);
+                    shape = new Circle(center, (int)radius);
+                break;
+
+            case "Square":
+                    Point start = new Point(
+                            Double.parseDouble(parts[6]),
+                            Double.parseDouble(parts[7])
+                    );
+                    shape = new Square(start);
+                    Point end = new Point(
+                            Double.parseDouble(parts[8]),
+                            Double.parseDouble(parts[9])
+                    );
+                    ((Square)shape).setEnd(end);
+                break;
+
+            case "Curve":
+                if (parts.length >= 10) {
+                    Point firstPoint = new Point(
+                            Double.parseDouble(parts[6]),
+                            Double.parseDouble(parts[7])
+                    );
+                    shape = new Curve(firstPoint);
+
+                    Point secondPoint = new Point(
+                            Double.parseDouble(parts[8]),
+                            Double.parseDouble(parts[9])
+                    );
+                    shape.addPoint(secondPoint);
+
+                    Point thirdPoint = new Point(
+                            Double.parseDouble(parts[10]),
+                            Double.parseDouble(parts[11])
+                    );
+                    shape.addPoint(thirdPoint);
                 }
                 break;
-                
-            case "Oval":
-                Point ovalStart = new Point(
-                    Double.parseDouble(parts[4]),
-                    Double.parseDouble(parts[5])
+            case "Polyline":
+                if (parts.length >= 8) {
+                    Point firstPoint = new Point(
+                            Double.parseDouble(parts[6]),
+                            Double.parseDouble(parts[7])
+                    );
+                    shape = new Polyline(firstPoint);
+
+                    for (int i = 8; i + 1 < parts.length; i += 2) {
+                        Point point = new Point(
+                                Double.parseDouble(parts[i]),
+                                Double.parseDouble(parts[i + 1])
+                        );
+                        shape.addPoint(point);
+                    }
+                }
+                break;
+
+            case "Squiggle":
+                if (parts.length >= 8) {
+                    Point firstPoint = new Point(
+                            Double.parseDouble(parts[6]),
+                            Double.parseDouble(parts[7])
+                    );
+                    shape = new Squiggle(firstPoint);
+
+                    for (int i = 8; i + 1 < parts.length; i += 2) {
+                        Point point = new Point(
+                                Double.parseDouble(parts[i]),
+                                Double.parseDouble(parts[i + 1])
+                        );
+                        shape.addPoint(point);
+                    }
+                }
+                break;
+
+            case "Triangle":
+                if (parts.length >= 8) {
+                    Point triangleFirstPoint = new Point(
+                            Double.parseDouble(parts[6]),
+                            Double.parseDouble(parts[7])
+                    );
+                    shape = new Triangle(triangleFirstPoint);
+                    for (int i = 8; i + 1 < parts.length; i += 2) {
+                        Point point = new Point(
+                                Double.parseDouble(parts[i]),
+                                Double.parseDouble(parts[i + 1])
+                        );
+                        shape.addPoint(point);
+                    }
+                }
+                break;
+
+            case "Rectangle":
+                Point rectStart = new Point(
+                        Double.parseDouble(parts[6]),
+                        Double.parseDouble(parts[7])
                 );
-                Point ovalEnd = new Point(
-                    Double.parseDouble(parts[6]),
-                    Double.parseDouble(parts[7])
+                Point rectEnd = new Point(
+                        Double.parseDouble(parts[8]),
+                        Double.parseDouble(parts[9])
                 );
-                shape = new Oval(ovalStart, ovalEnd);
+                shape = new Rectangle(rectStart);
+                ((Rectangle)shape).setEnd(rectEnd);
                 break;
         }
-        
+
         if (shape != null) {
             shape.setColor(color);
+            shape.setThickness(thickness);
+            shape.setModel(model);
+            shape.setOutline(filled);
         }
-        
+
         return shape;
     }
-} 
+}

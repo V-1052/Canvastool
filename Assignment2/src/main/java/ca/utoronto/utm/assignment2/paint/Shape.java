@@ -9,7 +9,7 @@ import java.util.ArrayList;
 
 
 public class Shape {
-    static protected PaintModel model;
+    protected PaintModel model;
     protected ArrayList<Point> points= new ArrayList<Point>();
     private boolean outline=false;
     private Color color=Color.BLACK;
@@ -58,4 +58,8 @@ public class Shape {
     public Color getColor() {return color;}
     public void setThickness(int thickness) {this.thickness = thickness;}
     public int getThickness() {return thickness;}
+
+    public void setModel(PaintModel model) {
+        this.model = model;
+    }
 }

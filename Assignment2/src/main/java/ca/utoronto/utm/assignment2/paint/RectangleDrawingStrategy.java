@@ -14,6 +14,7 @@ public class RectangleDrawingStrategy extends DrawingStrategy{
         System.out.println("Started Rectangle");
         Point start = new Point(e.getX(), e.getY());
         Rectangle rect = new Rectangle(start);
+        rect.setModel(model);
         rect.setThickness(model.getSize());
         rect.setOutline(model.getOutline());
         rect.setColor(model.getColor());

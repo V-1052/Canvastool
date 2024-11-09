@@ -28,7 +28,9 @@ I WANT   : To be able to select the current line thickness, to be applied
            	results in two thinly outlined circles and a thinly outlined
            	rectangle as well as two thickly outlined rectangles and a thick squiggle
 SO THAT  :
-TYPE     : USER STORY US3.431 : xiejinc1 : Completed
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US4.431 : xiejinc1 : Completed
 NAME     : Save drawing
 PRIORITY : 4
 ESTIMATE :4 hours   ACTUAL : 4 hours
@@ -38,7 +40,7 @@ and the position on canvas
 SO THAT  : I can see the information in a txt file
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : USER STORY US3.432 : xiejinc1 : Completed
+TYPE     : USER STORY US4.432 : xiejinc1 : Completed
 NAME     : Open drawing
 PRIORITY : 4
 ESTIMATE :4 hours   ACTUAL : 4 hours
@@ -47,7 +49,7 @@ I WANT   : To use the file i saved by save drawings
 SO THAT  : I can see the drawings I want to open on canvas
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : BUG BUG3.431 : xiejinc1 : Completed
+TYPE     : BUG BUG4.431 : xiejinc1 : Completed
 NAME     : The format of saving
 PRIORITY : 4
 ESTIMATE : 4 hours   ACTUAL : 4 hours

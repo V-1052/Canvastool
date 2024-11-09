@@ -32,7 +32,7 @@ public class View extends Canvas implements EventHandler<ActionEvent>, Observer 
             this.outlineChooserPanel = new OutlineChooserPanel(this);
             this.colorChosePanel = new ColorChoosePanel(this.paintPanel);
             this.layerManagerPanel = new LayerManagerPanel(model);
-
+            ShapeDrawingCommand.setModel(model);
             BorderPane root = new BorderPane();
             HBox hbox = new HBox();
             hbox.getChildren().addAll(shapeChooserPanel, outlineChooserPanel);

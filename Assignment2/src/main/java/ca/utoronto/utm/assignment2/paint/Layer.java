@@ -3,7 +3,7 @@ import java.awt.*;
 import java.util.*;
 public class Layer {
     private String name;
-    ArrayList<Command> commands;
+    ArrayList<ShapeDrawingCommand> commands;
     public Layer() {
         commands = new ArrayList<>();
     }
@@ -14,11 +14,15 @@ public class Layer {
     public String getName() {
         return name;
     }
-    public void addCommand(Command command) {
+    public void addCommand(ShapeDrawingCommand command) {
         commands.add(command);
     }
     public void removeCommand(Command command) {
         commands.remove(command);
+    }
+    public Shape getLastShape(){
+        if(commands.size()>0) {return commands.get(commands.size()-1).getShape();}
+        return null;
     }
     public void execute() {
         for (Command command : commands) {

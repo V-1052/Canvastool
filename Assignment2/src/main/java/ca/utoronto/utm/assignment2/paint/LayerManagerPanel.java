@@ -33,6 +33,7 @@ public class LayerManagerPanel extends BorderPane implements EventHandler<MouseE
         layers = model.getLayers();
         Listview = new ListView<Node>();
         Listview.setMaxWidth(150);
+        Listview.setMaxHeight(200);
         Listview.getSelectionModel().setSelectionMode(SelectionMode.SINGLE);
         newLayerNameField = new TextField();
         newLayerNameField.setPromptText("Enter new layer name");

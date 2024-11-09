@@ -25,6 +25,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
         this.model = model;
         Shape.model = model;
         this.model.addObserver(this);
+        this.model.addG2d(g2d);
         this.currentStrategy = DrawingStrategyFactory.getStrategy(mode);
         this.outline = false;
         this.color = Color.BLACK;
@@ -42,7 +43,6 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
     public void setMode(String mode) {
         this.mode = mode;
         this.currentStrategy = DrawingStrategyFactory.getStrategy(mode);
-        System.out.println(this.mode);
     }
 
     public void setOutline(boolean outline) {
@@ -57,6 +57,8 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
 
     @Override
     public void handle(MouseEvent mouseEvent) {
+        EventType<MouseEvent> mouseEventType = (EventType<MouseEvent>) mouseEvent.getEventType();
+        currentStrategy.handle(model, mouseEvent);
     }
 
     public void update(Observable o, Object arg) {

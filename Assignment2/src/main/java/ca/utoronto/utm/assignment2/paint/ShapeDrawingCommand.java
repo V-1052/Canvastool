@@ -6,12 +6,20 @@ import java.util.ArrayList;
 
 public class ShapeDrawingCommand implements Command {
     private Shape shape;
-    public ShapeDrawingCommand(Shape shape) {}
+    public ShapeDrawingCommand(Shape shape) {
+        this.shape = shape;
+    }
     public Shape getShape() {return shape;}
-    private PaintModel model;
+    static private PaintModel model;
+    static private GraphicsContext g2d;
+
+    public static void setModel(PaintModel model) {
+        ShapeDrawingCommand.model = model;
+        g2d = model.getG2d();
+    }
     @Override
     public void execute() {
-        GraphicsContext g2d = model.getG2d();
+        GraphicsContext g2d = ShapeDrawingCommand.g2d;
         g2d.setFill(shape.getColor());
         g2d.setStroke(shape.getColor());
         if (shape instanceof Circle) {

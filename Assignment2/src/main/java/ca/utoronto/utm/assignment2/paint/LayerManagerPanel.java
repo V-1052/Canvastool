@@ -45,6 +45,13 @@ public class LayerManagerPanel extends BorderPane implements EventHandler<MouseE
             }
         });
         Button deleteLayerButton = new Button("Delete Layer");
+        deleteLayerButton.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event) {
+                model.deleteLayer();
+                model.setLayer(-1);
+            }
+        });
         HBox controlButtons = new HBox(10, addLayerButton, deleteLayerButton);
         controlButtons.setPadding(new Insets(10));
 
@@ -54,20 +61,18 @@ public class LayerManagerPanel extends BorderPane implements EventHandler<MouseE
         this.setCenter(inputBox);
         this.setBottom(controlButtons);
         Listview.setStyle(
-                "-fx-border-color: darkgray;" +  // 边框颜色
-                        "-fx-border-width: 2;" +        // 边框宽度
-                        "-fx-border-radius: 5;" +       // 边框圆角半径
-                        "-fx-padding: 5;"               // 内边距
+                "-fx-border-color: darkgray;" +
+                        "-fx-border-width: 2;" +
+                        "-fx-border-radius: 5;" +
+                        "-fx-padding: 5;"
         );
         Listview.setStyle(
-                "  -fx-selection-bar: pink;" // 选中项背景色
-                        + "  -fx-selection-bar-text: yellow;" // 选中项文字颜色
+                "  -fx-selection-bar: pink;"
+                        + "  -fx-selection-bar-text: yellow;"
         );
         Listview.setOnMouseClicked(this);
         update(null, null);
     }
-
-
 
     @Override
     public void handle(MouseEvent event) {
@@ -87,7 +92,7 @@ public class LayerManagerPanel extends BorderPane implements EventHandler<MouseE
             if(i==model.getCurrentLayer()) {
                 Button down = new Button("down");
                 down.setStyle(
-                        "-fx-shape: 'M 360 360 L 340 280 L 360 300 L 380 280 L 360 360 '; " +  // 倒三角形路径
+                        "-fx-shape: 'M 360 360 L 340 280 L 360 300 L 380 280 L 360 360 '; " +
                                 "-fx-min-width: 20px; " +
                                 "-fx-min-height: 20px; " +
                                 "-fx-pref-width: 20px; " +

@@ -10,13 +10,16 @@ public class PaintModel extends Observable {
         private ArrayList<Shape> shapes=new ArrayList<Shape>();
         private ArrayList<Layer> layers=
                 new ArrayList<Layer>(Arrays.asList(new Layer("new layer 1")));
+
         private int currentLayer=0;
         private Color color = Color.BLACK;
         private boolean outline = false;
         private GraphicsContext g2d;
+
         public void addG2d(GraphicsContext g2d) {
                 this.g2d = g2d;
         }
+
         public void addShape(Shape shape){
                 layers.get(getCurrentLayer()).addCommand(new ShapeDrawingCommand(shape));
                 this.setChanged();
@@ -101,5 +104,11 @@ public class PaintModel extends Observable {
                         currentLayer++;
                         update();
                 }
+        }
+        public void deleteLayer(){
+                layers.remove(currentLayer);
+        }
+        public boolean onVaildLayer(){
+                return currentLayer >= 0;
         }
 }

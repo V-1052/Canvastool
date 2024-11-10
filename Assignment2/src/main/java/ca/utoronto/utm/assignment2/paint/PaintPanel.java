@@ -15,8 +15,6 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
     private DrawingStrategy currentStrategy;
     private String mode = "Circle";
     private PaintModel model;
-    private boolean outline = false;
-    private Color color = Color.BLACK;
     private GraphicsContext g2d;
 
     public PaintPanel(PaintModel model) {
@@ -27,8 +25,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
         this.model.addObserver(this);
         this.model.addG2d(g2d);
         this.currentStrategy = DrawingStrategyFactory.getStrategy(mode);
-        this.outline = false;
-        this.color = Color.BLACK;
+
 
         this.addEventHandler(MouseEvent.MOUSE_PRESSED, this);
         this.addEventHandler(MouseEvent.MOUSE_RELEASED, this);
@@ -46,19 +43,25 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
     }
 
     public void setOutline(boolean outline) {
-        this.outline = outline;
         model.setOutline(outline);
     }
 
     public void setColor(Color color) {
-        this.color = color;
         model.setColor(color);
     }
 
     @Override
     public void handle(MouseEvent mouseEvent) {
         EventType<MouseEvent> mouseEventType = (EventType<MouseEvent>) mouseEvent.getEventType();
-        currentStrategy.handle(model, mouseEvent);
+        if (mouseEventType == MouseEvent.MOUSE_MOVED) {
+            return;
+        }
+        else if (model.onVaildLayer()){
+            currentStrategy.handle(model, mouseEvent);
+        }
+        else {
+            System.out.println("Not on a vaild layer");
+        }
     }
 
     public void update(Observable o, Object arg) {

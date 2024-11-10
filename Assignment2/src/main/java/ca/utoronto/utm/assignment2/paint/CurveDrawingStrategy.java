@@ -8,6 +8,10 @@ import javafx.scene.input.MouseEvent;
  * and drawing a curve
  */
 public class CurveDrawingStrategy extends DrawingStrategy {
+
+    /**
+     * Construct a new CurveDrawingStrategy
+     */
     public CurveDrawingStrategy() {super();}
 
     /**
@@ -29,6 +33,12 @@ public class CurveDrawingStrategy extends DrawingStrategy {
         model.addShape(curve);
 
     }
+
+    /**
+     * update the curve
+     * @param model
+     * @param e
+     */
     @Override
     public void handleMouseDragged(PaintModel model, MouseEvent e) {
         Curve c = (Curve)model.getLastShape();
@@ -49,6 +59,12 @@ public class CurveDrawingStrategy extends DrawingStrategy {
         }
 
     }
+
+    /**
+     * Finish the curve
+     * @param model
+     * @param e
+     */
     @Override
     public void handleMouseReleased(PaintModel model, MouseEvent e) {
         Curve c = (Curve)model.getLastShape();
@@ -64,16 +80,5 @@ public class CurveDrawingStrategy extends DrawingStrategy {
             c.update();
             System.out.println("Added Curve");
         }
-    }
-    public void handle(PaintModel model, MouseEvent e) {
-        EventType<MouseEvent> mouseEventType = (EventType<MouseEvent>) e.getEventType();
-        if (mouseEventType == MouseEvent.MOUSE_PRESSED) {
-            handleMousePressed(model, e);
-        } else if (mouseEventType == MouseEvent.MOUSE_DRAGGED) {
-            handleMouseDragged(model, e);
-        } else if (mouseEventType == MouseEvent.MOUSE_RELEASED) {
-            handleMouseReleased(model, e);
-        }
-
     }
 }

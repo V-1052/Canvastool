@@ -1,12 +1,24 @@
 package ca.utoronto.utm.assignment2.paint;
 import java.awt.*;
 import java.util.*;
+
+/**
+ * Layer provides different sets of shapes, allowing users to modify in a particular set
+ */
 public class Layer {
     private String name;
     ArrayList<ShapeDrawingCommand> commands;
+
+    /**
+     * Construct a new layer
+     */
     public Layer() {
         commands = new ArrayList<>();
     }
+
+    /**
+     * Construct a new layer
+     */
     public Layer(String name) {
         this.name = name;
         commands = new ArrayList<>();

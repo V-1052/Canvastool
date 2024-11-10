@@ -21,7 +21,9 @@ public class Layer {
         commands.remove(command);
     }
     public Shape getLastShape(){
-        if(commands.size()>0) {return commands.get(commands.size()-1).getShape();}
+        if(commands.size()>0) {return commands.get(commands.size()-1).getShape();
+        }
+
         return null;
     }
     public void execute() {

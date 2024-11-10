@@ -97,10 +97,10 @@ I WANT   : To select brush tool, set the radius and the color, click and sweep o
 SO THAT  : I can rapidly fill color on a large area
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : BUG BUG4.001 : zhaoy439 : In Progress
+TYPE     : BUG BUG4.001 : zhaoy439 : Complete
 NAME     : Unable to Draw on Canvas after Merge
 PRIORITY : 2
-ESTIMATE : 3 hours    ACTUAL : [not yet completed or estimated time if known]
+ESTIMATE : 3 hours    ACTUAL : 1 hour
 ISSUE    : After the recent merge in Sprint 4, clicking on the canvas
            does not result in any drawing action.
 
@@ -111,5 +111,17 @@ ISSUE    : After the recent merge in Sprint 4, clicking on the canvas
            Additionally, conflicts during the merge might have affected
            state management in `ShapeChooserPanel` or `PaintPanel`,
            resulting in the canvas not registering clicks for drawing.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : BUG BUG4.002 : zhaoy439 : Complete
+NAME     : Unable to Draw Curves and Eraser/Brush Tool Not Working
+PRIORITY : 1
+ESTIMATE : 4 hours    ACTUAL : 1 hour
+ISSUE    : Users are unable to draw curves on the canvas, and both the
+           Eraser and Brush tools are non-functional. Suspected cause
+           could be related to recent changes or merge conflicts affecting
+           the event handling or tool selection logic in `PaintPanel`.
+           This may involve broken references or initialization issues
+           within the drawing and erasing functionalities.
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------

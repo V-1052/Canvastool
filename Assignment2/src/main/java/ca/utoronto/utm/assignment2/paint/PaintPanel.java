@@ -11,6 +11,9 @@ import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
 
+/**
+ * The canvas that contains most of the drawn shapes.
+ */
 public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Observer {
     private DrawingStrategy currentStrategy;
     private String mode = "Circle";
@@ -18,6 +21,10 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
     private GraphicsContext g2d;
 
 
+    /**
+     * Constructs a new paint panel
+     * @param model the model corresponding to the panel
+     */
     public PaintPanel(PaintModel model) {
         super(300, 300);
         g2d = this.getGraphicsContext2D();
@@ -34,6 +41,10 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
         this.addEventHandler(MouseEvent.MOUSE_DRAGGED, this);
     }
 
+    /**
+     * Set the current drawing mode
+     * @param model
+     */
     public void setModel(PaintModel model) {
         this.model = model;
     }
@@ -46,14 +57,18 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
         this.currentStrategy = DrawingStrategyFactory.getStrategy(mode);
     }
 
-    public void setOutline(boolean outline) {
-        model.setOutline(outline);
-    }
-
+    /**
+     * Set the current color
+     * @param color
+     */
     public void setColor(Color color) {
         model.setColor(color);
     }
 
+    /**
+     * handles the mouse event based on the mode selected by the user
+     * @param mouseEvent
+     */
     @Override
     public void handle(MouseEvent mouseEvent) {
         EventType<MouseEvent> mouseEventType = (EventType<MouseEvent>) mouseEvent.getEventType();
@@ -66,6 +81,12 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
         }
     }
 
+    /**
+     * Update the canvas
+     * @param o     the observable object.
+     * @param arg   an argument passed to the {@code notifyObservers}
+     *                 method.
+     */
     public void update(Observable o, Object arg) {
         g2d.clearRect(0, 0, this.getWidth(), this.getHeight());
         ArrayList<Shape> shapes = this.model.getShapes();

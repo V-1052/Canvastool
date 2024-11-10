@@ -96,3 +96,20 @@ I WANT   : To select brush tool, set the radius and the color, click and sweep o
            the canvas to fill a large area with the color
 SO THAT  : I can rapidly fill color on a large area
 --------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : BUG BUG4.001 : zhaoy439 : In Progress
+NAME     : Unable to Draw on Canvas after Merge
+PRIORITY : 2
+ESTIMATE : 3 hours    ACTUAL : [not yet completed or estimated time if known]
+ISSUE    : After the recent merge in Sprint 4, clicking on the canvas
+           does not result in any drawing action.
+
+           **Suspected Cause**: The recent merge may have overwritten or
+           altered critical parts of the event handling code in
+           `PaintPanel`. This could involve modifications in mouse
+           listeners or initialization methods that trigger drawing actions.
+           Additionally, conflicts during the merge might have affected
+           state management in `ShapeChooserPanel` or `PaintPanel`,
+           resulting in the canvas not registering clicks for drawing.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------

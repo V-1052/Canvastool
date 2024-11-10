@@ -28,14 +28,11 @@ public class View extends Canvas implements EventHandler<ActionEvent>, Observer 
         private LayerManagerPanel layerManagerPanel;
         public View(PaintModel model, Stage stage) {
             this.paintModel = model;
-
             this.paintPanel = new PaintPanel(this.paintModel);
             this.shapeChooserPanel = new ShapeChooserPanel(this);
             this.outlineChooserPanel = new OutlineChooserPanel(this);
             this.colorChosePanel = new ColorChoosePanel(this.paintPanel);
-
             this.thicknessChooserPanel = new ThicknessChooserPanel(this);
-
             this.layerManagerPanel = new LayerManagerPanel(model);
             ShapeDrawingCommand.setModel(model);
 

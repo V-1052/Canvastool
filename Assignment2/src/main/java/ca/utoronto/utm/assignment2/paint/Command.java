@@ -1,11 +1,12 @@
 package ca.utoronto.utm.assignment2.paint;
 
 /**
- * The interface command represents actions taken by the user
+ * The Command interface represents an executable command.
  */
+
 public interface Command {
     /**
-     * Execute the command
+     * Execute the command.
      */
     void execute();
 }

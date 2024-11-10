@@ -32,8 +32,11 @@ public class SaveCommand implements Command {
     @Override
     public void execute() {
         try (FileWriter writer = new FileWriter(file)) {
-            for (Shape shape : model.getShapes()) {
-                writer.write(formatShape(shape) + "\n");
+            for (Layer layer : model.getLayers()) {
+                for (ShapeDrawingCommand command : layer.commands) {
+                    Shape shape = command.getShape();
+                    writer.write(formatShape(shape) + "\n");
+                }
             }
         } catch (IOException e) {
             e.printStackTrace();

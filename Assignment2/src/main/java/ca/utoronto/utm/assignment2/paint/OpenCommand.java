@@ -30,16 +30,19 @@ public class OpenCommand implements Command {
     @Override
     public void execute() {
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-            model.getShapes().clear();
+            model.getLayers().clear();
+            Layer layer = new Layer("Imported Layer");
+            model.addLayer(layer);
 
             String line = reader.readLine();
             while (line != null) {
                 Shape shape = createShape(line);
-                line = reader.readLine();
                 if (shape != null) {
-                    model.addShape(shape);
+                    layer.addCommand(new ShapeDrawingCommand(shape));
                 }
+                line = reader.readLine();
             }
+            model.update();
         } catch (IOException e) {
             e.printStackTrace();
         }

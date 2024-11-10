@@ -2,10 +2,20 @@ package ca.utoronto.utm.assignment2.paint;
 
 import javafx.scene.input.MouseEvent;
 
+/**
+ * BrushDrawingStrategy is a subclass of DrawingStrategy, aiming to handle the mouse events
+ * when the user is trying to construct a new instance of brush
+ */
 public class BrushDrawingStrategy extends DrawingStrategy {
     public BrushDrawingStrategy() {
         super();
     }
+
+    /**
+     * Start a new object drawn by the brush
+     * @param model
+     * @param e
+     */
     @Override
     public void handleMousePressed(PaintModel model, MouseEvent e) {
         System.out.println("Started Brush");
@@ -18,6 +28,11 @@ public class BrushDrawingStrategy extends DrawingStrategy {
         model.addShape(brush);
     }
 
+    /**
+     * Update the object
+     * @param model
+     * @param e
+     */
     @Override
     public void handleMouseDragged(PaintModel model, MouseEvent e) {
         Brush brush = (Brush) model.getLastShape();

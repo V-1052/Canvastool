@@ -33,7 +33,6 @@ public class CircleDrawingStrategy extends DrawingStrategy {
     @Override
     public void handleMouseReleased(PaintModel model, MouseEvent e) {
         System.out.println("Added Circle");
-        Circle circle = (Circle) model.getLastShape();
     }
 
 }

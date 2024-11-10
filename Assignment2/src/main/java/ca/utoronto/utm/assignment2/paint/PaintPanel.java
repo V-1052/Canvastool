@@ -351,6 +351,22 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                     }
                 }
             }
+            else if (shape instanceof Brush){
+                Brush brush = (Brush)shape;
+                ArrayList<Point> points = brush.getPoints();
+                for (Point p : points) {
+                    g2d.fillOval(p.x-2*shape.getThickness(), p.y-2*shape.getThickness(),
+                            4*shape.getThickness(), 4*shape.getThickness());
+                }
+            }
+            else if(shape instanceof Eraser){
+                Eraser eraser = (Eraser)shape;
+                ArrayList<Point> points = eraser.getPoints();
+                for (Point p : points) {
+                    g2d.clearRect(p.x-2*shape.getThickness(), p.y-2*shape.getThickness(),
+                            4*shape.getThickness(), 4*shape.getThickness());
+                }
+            }
         }
 
     }

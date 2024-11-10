@@ -17,7 +17,7 @@
 
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : USER STORY US1.008 : songboy3 : NotStarted
+TYPE     : USER STORY US1.008 : songboy3 : InProgress
 NAME     : Eraser
 PRIORITY : 3
 ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
@@ -27,7 +27,7 @@ I WANT   : To select erase tool, set the radius, click and sweep the canvas and 
 SO THAT  : I can erase something that is drew previously but not needed currently
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : USER STORY US1.009 : songboy3 : NotStarted
+TYPE     : USER STORY US1.009 : songboy3 : InProgress
 NAME     : Brush
 PRIORITY : 3
 ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :

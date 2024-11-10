@@ -19,6 +19,10 @@ public class DrawingStrategyFactory {
                 return new PolylineDrawingStrategy();
             case "Curve":
                 return new CurveDrawingStrategy();
+            case "Brush":
+                return new BrushDrawingStrategy();
+            case "Eraser":
+                return new EraserDrawingStrategy();
 
             default:
                 throw new IllegalArgumentException("Unknown drawing mode: " + mode);

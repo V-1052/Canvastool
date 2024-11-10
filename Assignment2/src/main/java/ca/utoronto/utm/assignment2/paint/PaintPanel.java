@@ -15,23 +15,22 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
     private DrawingStrategy currentStrategy;
     private String mode = "Circle";
     private PaintModel model;
-    private boolean outline = false;
-    private Color color = Color.BLACK;
 
     public PaintPanel(PaintModel model) {
         super(300, 300);
         this.model = model;
-        Shape.model = model;
         this.model.addObserver(this);
         this.currentStrategy = DrawingStrategyFactory.getStrategy(mode);
-        this.outline = false;
-        this.color = Color.BLACK;
 
         this.addEventHandler(MouseEvent.MOUSE_PRESSED, this);
         this.addEventHandler(MouseEvent.MOUSE_RELEASED, this);
         this.addEventHandler(MouseEvent.MOUSE_MOVED, this);
         this.addEventHandler(MouseEvent.MOUSE_CLICKED, this);
         this.addEventHandler(MouseEvent.MOUSE_DRAGGED, this);
+    }
+
+    public void setModel(PaintModel model) {
+        this.model = model;
     }
 
     /**
@@ -43,13 +42,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
         System.out.println(this.mode);
     }
 
-    public void setOutline(boolean outline) {
-        this.outline = outline;
-        model.setOutline(outline);
-    }
-
     public void setColor(Color color) {
-        this.color = color;
         model.setColor(color);
     }
 
@@ -205,6 +198,7 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
         for (Shape shape : shapes){
             g2d.setFill(shape.getColor());
             g2d.setStroke(shape.getColor());
+            g2d.setLineWidth(shape.getThickness());
             if (shape instanceof Circle) {
                 //System.out.println(shape.getColor().toString());
                 //g2d.setFill(shape.getColor());
@@ -238,30 +232,30 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                 double w = s.getWidth();
                 double h = s.getHeight();
                 double side = Math.abs(Math.max(Math.abs(w),Math.abs(h)));
-                    if(w>0 && h>0 && shape.getOutline()) {
-                        g2d.strokeRect(s.getStart().x,  s.getStart().y, side, side);
-                    }
-                    else if(w>0 && h>0 && !shape.getOutline()) {
-                        g2d.fillRect(s.getStart().x,  s.getStart().y, side, side);
-                    }
-                    else if(w>0 && h<0 && shape.getOutline()) {
-                        g2d.strokeRect(s.getStart().x,  s.getStart().y-side, side, side);
-                    }
-                    else if(w>0 && h<0 && !shape.getOutline()) {
-                        g2d.fillRect(s.getStart().x,  s.getStart().y-side, side, side);
-                    }
-                    else if(w<0 && h>0 && shape.getOutline()){
-                        g2d.strokeRect(s.getStart().x-side,  s.getStart().y, side, side);
-                    }
-                    else if(w<0 && h>0 && !shape.getOutline()){
-                        g2d.fillRect(s.getStart().x-side,  s.getStart().y, side, side);
-                    }
-                    else if(w<0 && h<0 && shape.getOutline()) {
-                        g2d.strokeRect(s.getStart().x-side,  s.getStart().y-side, side, side);
-                    }
-                    else if(w<0 && h<0 && !shape.getOutline()){
-                        g2d.fillRect(s.getStart().x-side,  s.getStart().y-side, side, side);
-                    }
+                if(w>0 && h>0 && shape.getOutline()) {
+                    g2d.strokeRect(s.getStart().x,  s.getStart().y, side, side);
+                }
+                else if(w>0 && h>0 && !shape.getOutline()) {
+                    g2d.fillRect(s.getStart().x,  s.getStart().y, side, side);
+                }
+                else if(w>0 && h<0 && shape.getOutline()) {
+                    g2d.strokeRect(s.getStart().x,  s.getStart().y-side, side, side);
+                }
+                else if(w>0 && h<0 && !shape.getOutline()) {
+                    g2d.fillRect(s.getStart().x,  s.getStart().y-side, side, side);
+                }
+                else if(w<0 && h>0 && shape.getOutline()){
+                    g2d.strokeRect(s.getStart().x-side,  s.getStart().y, side, side);
+                }
+                else if(w<0 && h>0 && !shape.getOutline()){
+                    g2d.fillRect(s.getStart().x-side,  s.getStart().y, side, side);
+                }
+                else if(w<0 && h<0 && shape.getOutline()) {
+                    g2d.strokeRect(s.getStart().x-side,  s.getStart().y-side, side, side);
+                }
+                else if(w<0 && h<0 && !shape.getOutline()){
+                    g2d.fillRect(s.getStart().x-side,  s.getStart().y-side, side, side);
+                }
             }
             else if(shape instanceof Oval){
                 //g2d.setFill(shape.getColor());
@@ -299,10 +293,10 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                                     triangles.get(1).y, triangles.get(2).y}, 3);
                 }
             }
-            else if(shape instanceof Squiggle){
+            else if(shape instanceof Squiggle | shape instanceof Polyline){
                 //g2d.setFill(shape.getColor());
-                Squiggle squiggle = (Squiggle)shape;
-                ArrayList<Point> points = squiggle.getPoints();
+                Shape linesegment = shape;
+                ArrayList<Point> points = linesegment.getPoints();
                 for (int i = 0; i < points.size() - 1; i++) {
                     if (points.get(i).x != -1 && points.get(i).y != -1
                             && points.get(i + 1).x != -1 && points.get(i + 1).y != -1) {
@@ -312,33 +306,37 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                     }
                 }
             }
-            else if(shape instanceof Polyline){
+            /*else if(shape instanceof Polyline){
                 //g2d.setFill(shape.getColor());
                 Polyline polyline = (Polyline)shape;
                 ArrayList<Point> points = polyline.getPoints();
                 for (int i = 0; i < points.size() - 1; i++) {
                     if (points.get(i).x != -1 && points.get(i).y != -1
-                    && points.get(i + 1).x != -1 && points.get(i + 1).y != -1) {
+                            && points.get(i + 1).x != -1 && points.get(i + 1).y != -1) {
                         Point p1 = points.get(i);
                         Point p2 = points.get(i + 1);
                         g2d.strokeLine(p1.x, p1.y, p2.x, p2.y);
                     }
                 }
             }
+
+             */
             else if(shape instanceof Curve){//instanceof should be changed
                 Curve curve = (Curve)shape;
                 ArrayList<Point> points = curve.getPoints();
 
-                if (points.size() <= 2){
+                if (points.size() < 2){
                     Point p1 = points.get(0);
-                    Point p2 = points.get(1);
+                    Point p2 = points.get(0);
                     g2d.strokeLine(p1.x, p1.y, p2.x, p2.y);
                 }
 
+
+
                 if (points.size() > 2) {
-                    Point startPoint = points.get(1);
-                    Point controlPoint = points.get(2);
-                    Point endPoint = points.get(3);
+                    Point startPoint = points.get(0);
+                    Point controlPoint = points.get(1);
+                    Point endPoint = points.get(2);
                     double prevX = startPoint.x;
                     double prevY = startPoint.y;
                     double tStep = 0.01;
@@ -351,6 +349,22 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
                         prevX = x;
                         prevY = y;
                     }
+                }
+            }
+            else if (shape instanceof Brush){
+                Brush brush = (Brush)shape;
+                ArrayList<Point> points = brush.getPoints();
+                for (Point p : points) {
+                    g2d.fillOval(p.x-2*shape.getThickness(), p.y-2*shape.getThickness(),
+                            4*shape.getThickness(), 4*shape.getThickness());
+                }
+            }
+            else if(shape instanceof Eraser){
+                Eraser eraser = (Eraser)shape;
+                ArrayList<Point> points = eraser.getPoints();
+                for (Point p : points) {
+                    g2d.clearRect(p.x-2*shape.getThickness(), p.y-2*shape.getThickness(),
+                            4*shape.getThickness(), 4*shape.getThickness());
                 }
             }
         }

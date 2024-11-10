@@ -4,6 +4,7 @@
 
 # Sprint 4 Nov 10-Nov 10, 2024
 # Sprint 4 Backlog UserStories go below
+<<<<<<< HEAD
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
 TYPE : USER STORY US4.013 : zhaoy439 : Complete
@@ -17,3 +18,86 @@ SO THAT : I can manage complex drawings more effectively without affecting
 other parts of my artwork.
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
+=======
+
+--------------------------------------------------------------------------
+TYPE     : USER STORY US4.007 : songboy3 : Completed
+NAME     : Line thickness selector
+PRIORITY : 3
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+AS A     : user
+I WANT   : To be able to select the current line thickness, to be applied
+           to subsequent shapes. Example:
+           		select fill style outline
+           		selects line thickness 1
+           		mode circle
+           		draw a circle
+           		draw a circle
+           		mode rectangle
+           		draw a rectangle
+           		select line thickness 9
+           		draw a rectangle
+           		draw a rectangle
+           		select mode squiggle
+           		draw a squiggle
+           	results in two thinly outlined circles and a thinly outlined
+           	rectangle as well as two thickly outlined rectangles and a thick squiggle
+SO THAT  :
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US4.431 : xiejinc1 : Completed
+NAME     : Save drawing
+PRIORITY : 4
+ESTIMATE :4 hours   ACTUAL : 4 hours
+AS A     : user
+I WANT   : To save all the information about my drawing such as shape type, color
+and the position on canvas
+SO THAT  : I can see the information in a txt file
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US4.432 : xiejinc1 : Completed
+NAME     : Open drawing
+PRIORITY : 4
+ESTIMATE :4 hours   ACTUAL : 4 hours
+AS A     : user
+I WANT   : To use the file i saved by save drawings
+SO THAT  : I can see the drawings I want to open on canvas
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : BUG BUG4.431 : xiejinc1 : Completed
+NAME     : The format of saving
+PRIORITY : 4
+ESTIMATE : 4 hours   ACTUAL : 4 hours
+ISSUE    : The stored file type is incorrect, and the opened graphic cannot
+coexist with the new graphic
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US4.031 : xiejinc1 : Completed
+NAME     : New canvas
+PRIORITY : 4
+ESTIMATE :4 hours   ACTUAL : 4 hours
+AS A     : user
+I WANT   : To open a new blank paint board when I press new button
+SO THAT  : I can draw on two or more board at the same time
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US1.008 : songboy3 : Completed
+NAME     : Eraser
+PRIORITY : 3
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+AS A     : user
+I WANT   : To select erase tool, set the radius, click and sweep the canvas and the
+           colors are erased
+SO THAT  : I can erase something that is drew previously but not needed currently
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US1.009 : songboy3 : Completed
+NAME     : Brush
+PRIORITY : 3
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+AS A     : user
+I WANT   : To select brush tool, set the radius and the color, click and sweep on
+           the canvas to fill a large area with the color
+SO THAT  : I can rapidly fill color on a large area
+--------------------------------------------------------------------------
+>>>>>>> b20d1399fba822e37b2903d3534fc2a7998cb778

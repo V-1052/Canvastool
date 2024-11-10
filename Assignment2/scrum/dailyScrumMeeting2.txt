@@ -1,5 +1,5 @@
 # Fill in, commit and push each day.
-Member name:      email:     utorid:   
+Member name: Jinchi Xie     email:jinchi.xie@utoronto.ca     utorid: xiejinc1
 
 Oct 14,2024
 	What I did yesterday:
@@ -123,17 +123,17 @@ Nov 6,2024
 
 Nov 7,2024
 	What I did yesterday:
-	What I will do today:
+	What I will do today: start to complete save and open mode
 	Obstacles I face:
 
 Nov 8,2024
-	What I did yesterday:
-	What I will do today:
+	What I did yesterday: start to complete save and open mode
+	What I will do today: complete the save and open mode
 	Obstacles I face:
 
 Nov 9,2024
-	What I did yesterday:
-	What I will do today:
+	What I did yesterday: complete the save and open mode
+	What I will do today: fix some problem with these mode and start new mode
 	Obstacles I face:
 
 Nov 10,2024

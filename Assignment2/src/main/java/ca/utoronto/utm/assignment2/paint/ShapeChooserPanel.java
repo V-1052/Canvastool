@@ -15,7 +15,7 @@ public class ShapeChooserPanel extends GridPane implements EventHandler<ActionEv
         public ShapeChooserPanel(View view) {
                 this.view = view;
 
-                String[] buttonLabels = { "Circle", "Rectangle", "Square", "Squiggle", "Polyline", "Oval", "Triangle","Curve" };
+                String[] buttonLabels = { "Circle", "Rectangle", "Square", "Squiggle", "Polyline", "Oval", "Triangle","Curve", "Brush", "Eraser" };
 
                 int row = 0;
                 for (String label : buttonLabels) {
@@ -96,7 +96,25 @@ public class ShapeChooserPanel extends GridPane implements EventHandler<ActionEv
                                         button.setMinWidth(25);
                                         button.setMinHeight(25);
                                         button.setGraphic(iconView);
-
+                                        break;
+                                case "Brush":
+                                        icon = new Image("file:src/main/java/ca/utoronto/utm/assignment2/paint/images/brush.jpg");
+                                        iconView = new ImageView(icon);
+                                        iconView.setFitHeight(25);
+                                        iconView.setFitWidth(25);
+                                        button.setMinWidth(25);
+                                        button.setMinHeight(25);
+                                        button.setGraphic(iconView);
+                                        break;
+                                case "Eraser":
+                                        icon = new Image("file:src/main/java/ca/utoronto/utm/assignment2/paint/images/eraser.jpg");
+                                        iconView = new ImageView(icon);
+                                        iconView.setFitHeight(25);
+                                        iconView.setFitWidth(25);
+                                        button.setMinWidth(25);
+                                        button.setMinHeight(25);
+                                        button.setGraphic(iconView);
+                                        break;
                         }
 
                         this.add(button, 0, row);

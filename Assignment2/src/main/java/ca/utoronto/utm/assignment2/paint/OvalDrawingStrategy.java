@@ -12,6 +12,8 @@ public class OvalDrawingStrategy extends DrawingStrategy {
     public void handleMousePressed(PaintModel model, MouseEvent e) {
         System.out.println("Started Oval");
         Oval oval = new Oval(new Point(e.getX(), e.getY()), new Point(e.getX(), e.getY()));
+        oval.setModel(model);
+        oval.setThickness(model.getSize());
         oval.setOutline(model.getOutline());
         oval.setColor(model.getColor());
         model.addShape(oval);

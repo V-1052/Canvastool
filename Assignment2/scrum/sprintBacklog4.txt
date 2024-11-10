@@ -97,10 +97,10 @@ I WANT   : To select brush tool, set the radius and the color, click and sweep o
 SO THAT  : I can rapidly fill color on a large area
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : BUG BUG4.001 : zhaoy439 : In Progress
+TYPE     : BUG BUG4.001 : zhaoy439 : Complete
 NAME     : Unable to Draw on Canvas after Merge
 PRIORITY : 2
-ESTIMATE : 3 hours    ACTUAL : [not yet completed or estimated time if known]
+ESTIMATE : 3 hours    ACTUAL : 1 hour
 ISSUE    : After the recent merge in Sprint 4, clicking on the canvas
            does not result in any drawing action.
 

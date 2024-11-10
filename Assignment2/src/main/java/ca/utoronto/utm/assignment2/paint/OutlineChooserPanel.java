@@ -7,9 +7,17 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 
+/**
+ * OutlineChooserPanel allows the user to switch between drawing outline of the shape of fill it
+ */
 public class OutlineChooserPanel extends GridPane implements EventHandler<ActionEvent> {
     private View view;
     private Button selectedButton;
+
+    /**
+     * Construct a new OutlineChooserPanel
+     * @param view
+     */
     public OutlineChooserPanel(View view) {
         this.view = view;
 
@@ -56,6 +64,10 @@ public class OutlineChooserPanel extends GridPane implements EventHandler<Action
 
     }
 
+    /**
+     * Set the mode based on the user's choice
+     * @param event
+     */
     @Override
     public void handle(ActionEvent event) {
         if (selectedButton != null) {

@@ -4,7 +4,7 @@ package ca.utoronto.utm.assignment2.paint;
 public class Circle extends Shape{
 
         private double radius;
-
+        private String type = "Circle";
         public Circle(Point centre, int radius){
                 super(centre);
                 this.radius = radius;

@@ -1,6 +1,7 @@
 package ca.utoronto.utm.assignment2.paint;
 
 public class Curve extends Shape {
+    private String type = "Curve";
     public Curve(Point start) {
         super(start);
     }

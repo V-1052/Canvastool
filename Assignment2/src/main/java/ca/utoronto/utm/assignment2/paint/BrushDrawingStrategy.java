@@ -38,6 +38,12 @@ public class BrushDrawingStrategy extends DrawingStrategy {
         Brush brush = (Brush) model.getLastShape();
         brush.addPoint(new Point(e.getX(), e.getY()));
     }
+
+    /**
+     * Finish the object
+     * @param model
+     * @param e
+     */
     @Override
     public void handleMouseReleased(PaintModel model, MouseEvent e) {
         System.out.println("Added Brush");

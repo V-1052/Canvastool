@@ -8,6 +8,7 @@ package ca.utoronto.utm.assignment2.paint;
 public class Circle extends Shape{
 
         private double radius;
+        private String type = "Circle";
 
         /**
          * Construct a new instance of brush

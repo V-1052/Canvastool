@@ -14,6 +14,8 @@ public class Shape {
     private boolean outline=false;
     private Color color=Color.BLACK;
     private int thickness=1;
+    private String type;
+
 
     public Shape(Point start) {
         points.add(start);
@@ -58,8 +60,9 @@ public class Shape {
     public Color getColor() {return color;}
     public void setThickness(int thickness) {this.thickness = thickness;}
     public int getThickness() {return thickness;}
-
     public void setModel(PaintModel model) {
         this.model = model;
     }
+    public String getType() {return type;}
+
 }

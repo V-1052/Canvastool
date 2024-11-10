@@ -14,7 +14,7 @@ import javafx.stage.Stage;
 import java.util.ArrayList;
 
 public class Triangle extends Shape {
-
+    private String type = "Triangle";
     public Triangle(Point start) {
         super(start);
     }

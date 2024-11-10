@@ -7,6 +7,7 @@ import javafx.scene.paint.Color;
 public class Rectangle extends Shape{
     private double width;
     private double height;
+    private String type = "Rectangle";
 
     public Rectangle(Point startpoint, Point endpoint, double width,
                      double height, Color color) {

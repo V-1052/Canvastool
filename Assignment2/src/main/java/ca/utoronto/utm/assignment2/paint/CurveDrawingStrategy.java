@@ -3,9 +3,18 @@ package ca.utoronto.utm.assignment2.paint;
 import javafx.event.EventType;
 import javafx.scene.input.MouseEvent;
 
+/**
+ * CurveDrawingStrategy aims to handle mouse events when the mode is selected
+ * and drawing a curve
+ */
 public class CurveDrawingStrategy extends DrawingStrategy {
     public CurveDrawingStrategy() {super();}
 
+    /**
+     * Construct a new curve
+     * @param model
+     * @param e
+     */
     @Override
     public void handleMousePressed(PaintModel model, MouseEvent e) {
         System.out.println("Started Curve");

@@ -6,6 +6,9 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 
+/**
+ * ColorChoosePanel allows the users to select color.
+ */
 public class ColorChoosePanel extends HBox implements EventHandler<ActionEvent> {
     private PaintPanel paintPanel;
     private Button[] colorButtons;
@@ -16,6 +19,10 @@ public class ColorChoosePanel extends HBox implements EventHandler<ActionEvent> 
     };
     private Button selectedButton = null; // Track the currently selected button
 
+    /**
+     * Construct a new instance of ColorChoosePanel
+     * @param paintPanel
+     */
     public ColorChoosePanel(PaintPanel paintPanel) {
         this.paintPanel = paintPanel;
         colorButtons = new Button[colors.length];
@@ -37,6 +44,10 @@ public class ColorChoosePanel extends HBox implements EventHandler<ActionEvent> 
         }
     }
 
+    /**
+     * Handling mouse events, set the current color
+     * @param event
+     */
     @Override
     public void handle(ActionEvent event) {
         Button sourceButton = (Button) event.getSource();

@@ -1,6 +1,15 @@
 package ca.utoronto.utm.assignment2.paint;
 
+/**
+ * DrawingStrategyFactory aims to allocate the correct mode to the canvas.
+ */
 public class DrawingStrategyFactory {
+
+    /**
+     * the output is a new drawing strategy instance
+     * @param mode
+     * @return the required drawing strategy
+     */
     public static DrawingStrategy getStrategy(String mode) {
         switch (mode) {
             case "Circle":

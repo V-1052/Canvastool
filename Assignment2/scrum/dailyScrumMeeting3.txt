@@ -137,8 +137,8 @@ Nov 9,2024
 	Obstacles I face:
 
 Nov 10,2024
-	What I did yesterday:
-	What I will do today:
+	What I did yesterday: completed US1.008/009
+	What I will do today: add docstrings
 	Obstacles I face:
 
 Nov 11,2024

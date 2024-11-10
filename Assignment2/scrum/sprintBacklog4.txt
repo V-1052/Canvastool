@@ -4,4 +4,16 @@
 
 # Sprint 4 Nov 10-Nov 10, 2024
 # Sprint 4 Backlog UserStories go below
-
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE : USER STORY US4.013 : zhaoy439 : Complete
+NAME : Layer Management
+PRIORITY : 3
+ESTIMATE : 2 days  ACTUAL : 1 day
+AS A : user
+I WANT : To organize different elements of my drawing into layers, where
+I can lock, hide, or reorder layers.
+SO THAT : I can manage complex drawings more effectively without affecting
+other parts of my artwork.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------

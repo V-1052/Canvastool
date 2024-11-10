@@ -73,10 +73,10 @@ SO THAT : I can layer multiple shapes and images with varying opacity,
 enabling a more nuanced and complex composition that better meets design needs.
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE : USER STORY US?.013 : zhaoy439 : NotStarted
+TYPE : USER STORY US4.013 : zhaoy439 : Complete
 NAME : Layer Management
 PRIORITY : 3
-ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)  ACTUAL :
+ESTIMATE : 2 days  ACTUAL : 1 day
 AS A : user
 I WANT : To organize different elements of my drawing into layers, where
 I can lock, hide, or reorder layers.
@@ -120,7 +120,7 @@ I WANT   : To click the center of the circle, drag, and release to specify
 SO THAT  : I can add circles to my canvas
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : USER STORY US1.003 : xiejinc1 : Complete 
+TYPE     : USER STORY US1.003 : xiejinc1 : Complete
 NAME     : Draw Rectangle
 PRIORITY : 2
 ESTIMATE : 2 hours   ACTUAL :2 hours
@@ -130,7 +130,7 @@ I WANT   : To click on one corner of a rectangle, drag, and release to
 SO THAT  : I can add rectangles to my canvas
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : USER STORY US2.211 : zhaoy439 : Completed
+TYPE     : USER STORY US2.211 : zhaoy439 : Complete
 NAME     : Draw Square
 PRIORITY : 1
 ESTIMATE : 1 day ACTUAL :2 hours

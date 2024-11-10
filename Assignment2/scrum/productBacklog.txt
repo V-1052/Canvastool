@@ -16,27 +16,6 @@
 # as appropriate.
 
 --------------------------------------------------------------------------
---------------------------------------------------------------------------
-TYPE     : USER STORY US1.008 : songboy3 : InProgress
-NAME     : Eraser
-PRIORITY : 3
-ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
-AS A     : user
-I WANT   : To select erase tool, set the radius, click and sweep the canvas and the
-           colors are erased
-SO THAT  : I can erase something that is drew previously but not needed currently
---------------------------------------------------------------------------
---------------------------------------------------------------------------
-TYPE     : USER STORY US1.009 : songboy3 : InProgress
-NAME     : Brush
-PRIORITY : 3
-ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
-AS A     : user
-I WANT   : To select brush tool, set the radius and the color, click and sweep on
-           the canvas to fill a large area with the color
-SO THAT  : I can rapidly fill color on a large area
---------------------------------------------------------------------------
---------------------------------------------------------------------------
 TYPE : USER STORY US?.015 : zhaoy439 : NotStarted
 NAME : Layer Transparency Adjustment
 PRIORITY : 3
@@ -400,6 +379,25 @@ AS A     : user
 I WANT   : To open a new blank paint board when I press new button
 SO THAT  : I can draw on two or more board at the same time
 --------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US1.008 : songboy3 : Completed
+NAME     : Eraser
+PRIORITY : 3
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+AS A     : user
+I WANT   : To select erase tool, set the radius, click and sweep the canvas and the
+           colors are erased
+SO THAT  : I can erase something that is drew previously but not needed currently
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US1.009 : songboy3 : Completed
+NAME     : Brush
+PRIORITY : 3
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+AS A     : user
+I WANT   : To select brush tool, set the radius and the color, click and sweep on
+           the canvas to fill a large area with the color
+SO THAT  : I can rapidly fill color on a large area
 --------------------------------------------------------------------------
 # OMITTED USER STORIES/BUGS BELOW   ###########################################
 

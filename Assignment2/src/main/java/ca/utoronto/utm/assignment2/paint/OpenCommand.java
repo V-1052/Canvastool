@@ -156,6 +156,42 @@ public class OpenCommand implements Command {
                 shape = new Rectangle(rectStart);
                 ((Rectangle)shape).setEnd(rectEnd);
                 break;
+
+            case "Brush":
+                if (parts.length >= 8) {
+                    Point firstPoint = new Point(
+                            Double.parseDouble(parts[6]),
+                            Double.parseDouble(parts[7])
+                    );
+                    shape = new Brush(firstPoint);
+
+                    for (int i = 8; i + 1 < parts.length; i += 2) {
+                        Point point = new Point(
+                                Double.parseDouble(parts[i]),
+                                Double.parseDouble(parts[i + 1])
+                        );
+                        shape.addPoint(point);
+                    }
+                }
+                break;
+
+            case "Eraser":
+                if (parts.length >= 8) {
+                    Point firstPoint = new Point(
+                            Double.parseDouble(parts[6]),
+                            Double.parseDouble(parts[7])
+                    );
+                    shape = new Eraser(firstPoint);
+
+                    for (int i = 8; i + 1 < parts.length; i += 2) {
+                        Point point = new Point(
+                                Double.parseDouble(parts[i]),
+                                Double.parseDouble(parts[i + 1])
+                        );
+                        shape.addPoint(point);
+                    }
+                }
+                break;
         }
 
         if (shape != null) {

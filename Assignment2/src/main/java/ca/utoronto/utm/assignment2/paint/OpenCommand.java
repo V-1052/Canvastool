@@ -6,15 +6,27 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 
+/**
+ * The OpenCommand class is responsible for loading saved shapes from a file and adding them to the PaintModel.
+ */
+
 public class OpenCommand implements Command {
     private PaintModel model;
     private File file;
 
+    /**
+     * Creates an OpenCommand with the specified PaintModel and file.
+     *
+     * @param paintModel The PaintModel to add loaded shapes to.
+     * @param file       The file to load shapes from.
+     */
     public OpenCommand(PaintModel paintModel, File file) {
         this.model = paintModel;
         this.file = file;
     }
-
+    /**
+     * Executes the OpenCommand by reading shapes from the provided file and adding them to the PaintModel.
+     */
     @Override
     public void execute() {
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
@@ -32,6 +44,12 @@ public class OpenCommand implements Command {
             e.printStackTrace();
         }
     }
+    /**
+     * Creates a Shape object based on the provided line of text from the file.
+     *
+     * @param line The line containing shape information.
+     * @return The created Shape object, or null if the line cannot be parsed into a valid shape.
+     */
 
     private Shape createShape(String line) {
         String[] parts = line.split(",");
@@ -155,6 +173,42 @@ public class OpenCommand implements Command {
                 );
                 shape = new Rectangle(rectStart);
                 ((Rectangle)shape).setEnd(rectEnd);
+                break;
+
+            case "Brush":
+                if (parts.length >= 8) {
+                    Point firstPoint = new Point(
+                            Double.parseDouble(parts[6]),
+                            Double.parseDouble(parts[7])
+                    );
+                    shape = new Brush(firstPoint);
+
+                    for (int i = 8; i + 1 < parts.length; i += 2) {
+                        Point point = new Point(
+                                Double.parseDouble(parts[i]),
+                                Double.parseDouble(parts[i + 1])
+                        );
+                        shape.addPoint(point);
+                    }
+                }
+                break;
+
+            case "Eraser":
+                if (parts.length >= 8) {
+                    Point firstPoint = new Point(
+                            Double.parseDouble(parts[6]),
+                            Double.parseDouble(parts[7])
+                    );
+                    shape = new Eraser(firstPoint);
+
+                    for (int i = 8; i + 1 < parts.length; i += 2) {
+                        Point point = new Point(
+                                Double.parseDouble(parts[i]),
+                                Double.parseDouble(parts[i + 1])
+                        );
+                        shape.addPoint(point);
+                    }
+                }
                 break;
         }
 

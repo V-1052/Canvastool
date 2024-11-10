@@ -6,14 +6,28 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 
+/**
+ * The SaveCommand class is responsible for saving the current shapes in the PaintModel to a file.
+ */
 public class SaveCommand implements Command {
     private PaintModel model;
     private File file;
+
+    /**
+     * Creates a SaveCommand with the specified PaintModel and file.
+     *
+     * @param paintModel The PaintModel containing shapes to save.
+     * @param file       The file to save the shapes to.
+     */
 
     public SaveCommand(PaintModel paintModel, File file) {
         this.model = paintModel;
         this.file = file;
     }
+
+    /**
+     * Executes the SaveCommand by writing the shapes from the PaintModel to the specified file.
+     */
 
     @Override
     public void execute() {
@@ -25,6 +39,12 @@ public class SaveCommand implements Command {
             e.printStackTrace();
         }
     }
+    /**
+     * Formats a Shape object into a string representation suitable for saving to a file.
+     *
+     * @param shape The Shape object.
+     * @return A string representation of the Shape.
+     */
 
     private String formatShape(Shape shape) {
         Color color = shape.getColor();

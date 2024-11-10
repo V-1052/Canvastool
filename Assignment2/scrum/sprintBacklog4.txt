@@ -4,7 +4,6 @@
 
 # Sprint 4 Nov 10-Nov 10, 2024
 # Sprint 4 Backlog UserStories go below
-<<<<<<< HEAD
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
 TYPE : USER STORY US4.013 : zhaoy439 : Complete
@@ -17,9 +16,6 @@ I can lock, hide, or reorder layers.
 SO THAT : I can manage complex drawings more effectively without affecting
 other parts of my artwork.
 --------------------------------------------------------------------------
---------------------------------------------------------------------------
-=======
-
 --------------------------------------------------------------------------
 TYPE     : USER STORY US4.007 : songboy3 : Completed
 NAME     : Line thickness selector
@@ -100,4 +96,3 @@ I WANT   : To select brush tool, set the radius and the color, click and sweep o
            the canvas to fill a large area with the color
 SO THAT  : I can rapidly fill color on a large area
 --------------------------------------------------------------------------
->>>>>>> b20d1399fba822e37b2903d3534fc2a7998cb778

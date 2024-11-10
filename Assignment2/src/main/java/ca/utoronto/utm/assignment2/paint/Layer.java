@@ -23,9 +23,19 @@ public class Layer {
         this.name = name;
         commands = new ArrayList<>();
     }
+
+    /**
+     * get the name of the layer
+     * @return
+     */
     public String getName() {
         return name;
     }
+
+    /**
+     * add a new command to this.commands
+     * @param command
+     */
     public void addCommand(ShapeDrawingCommand command) {
         commands.add(command);
     }

@@ -13,11 +13,30 @@ import javafx.stage.Stage;
 
 import java.util.ArrayList;
 
+/**
+ * Triangle is a shape.
+ */
 public class Triangle extends Shape {
+
     private String type = "Triangle";
+
+    /**
+     * Construct a new triangle
+     * @param start
+     */
     public Triangle(Point start) {
         super(start);
     }
+
+
+    @Override
+    public String getType() {
+        return "Triangle";
+    }
+
+    /**
+     * Remove the last point of the triangle
+     */
     @Override
     public void removePoint() {this.points.remove(points.size() - 1);}
 }

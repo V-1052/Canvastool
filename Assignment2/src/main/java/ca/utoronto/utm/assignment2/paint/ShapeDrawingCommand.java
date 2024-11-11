@@ -4,22 +4,46 @@ import javafx.scene.canvas.GraphicsContext;
 
 import java.util.ArrayList;
 
+/**
+ *
+ */
 public class ShapeDrawingCommand implements Command {
     private Shape shape;
-    public ShapeDrawingCommand(Shape shape) {
-        this.shape = shape;
-    }
-    public Shape getShape() {return shape;}
     static private PaintModel model;
     static private GraphicsContext g2d;
 
+    /**
+     * Construct a new ShapeDrawingCommand
+     * @param shape
+     */
+    public ShapeDrawingCommand(Shape shape) {
+        this.shape = shape;
+    }
+
+    /**
+     * return the shape
+     * @return
+     */
+    public Shape getShape() {return shape;}
+
+    /**
+     * set the current model
+     * @param model
+     */
     public static void setModel(PaintModel model) {
         ShapeDrawingCommand.model = model;
         g2d = model.getG2d();
     }
+
+
+    /**
+     * execute the command
+     */
+
     @Override
     public void execute() {
         GraphicsContext g2d = ShapeDrawingCommand.g2d;
+        g2d.setLineWidth(shape.getThickness());
         g2d.setFill(shape.getColor());
         g2d.setStroke(shape.getColor());
         if (shape instanceof Circle) {
@@ -90,7 +114,11 @@ public class ShapeDrawingCommand implements Command {
         }
         else if(shape instanceof Triangle){
             Triangle triangle = (Triangle)shape;
-            if (triangle.getNumPoints()==2) {
+            if ((triangle.getNumPoints()==1)){
+                ArrayList<Point> triangles = triangle.getPoints();
+                g2d.fillRect(triangles.get(0).x, triangles.get(0).y, 1, 1);
+            }
+            else if (triangle.getNumPoints()==2) {
                 ArrayList<Point> triangles = triangle.getPoints();
                 g2d.strokeLine(triangles.get(0).x, triangles.get(0).y,
                         triangles.get(1).x ,triangles.get(1).y);
@@ -102,7 +130,7 @@ public class ShapeDrawingCommand implements Command {
                         new double[]{triangles.get(0).y,
                                 triangles.get(1).y, triangles.get(2).y}, 3);
             }
-            else {
+            else if(triangle.getNumPoints()==3 && !triangle.getOutline()) {
                 ArrayList<Point> triangles = triangle.getPoints();
                 g2d.fillPolygon(new double[]{triangles.get(0).x,
                                 triangles.get(1).x, triangles.get(2).x},

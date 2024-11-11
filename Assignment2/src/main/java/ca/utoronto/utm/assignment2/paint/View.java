@@ -16,7 +16,10 @@ import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
 
-public class View extends Canvas implements EventHandler<ActionEvent>{
+/**
+ * The view of the application
+ */
+public class View extends Canvas implements EventHandler<ActionEvent>, Observer {
 
 
         private PaintModel paintModel;
@@ -26,8 +29,13 @@ public class View extends Canvas implements EventHandler<ActionEvent>{
         private ColorChoosePanel colorChosePanel;
         private ThicknessChooserPanel thicknessChooserPanel;
         private LayerManagerPanel layerManagerPanel;
-        public View(PaintModel model, Stage stage) {
 
+    /**
+     * Construct a new View
+     * @param model
+     * @param stage
+     */
+    public View(PaintModel model, Stage stage) {
             this.paintModel = model;
             this.paintPanel = new PaintPanel(this.paintModel);
             this.shapeChooserPanel = new ShapeChooserPanel(this);
@@ -51,6 +59,10 @@ public class View extends Canvas implements EventHandler<ActionEvent>{
             stage.show();
         }
 
+    /**
+     *
+     * @return the related PaintModel
+     */
     public PaintModel getPaintModel() {
         return this.paintModel;
     }
@@ -62,9 +74,19 @@ public class View extends Canvas implements EventHandler<ActionEvent>{
         }
 
          */
+
+    /**
+     *
+     * @return the related PaintPanel
+     */
     public PaintPanel getPaintPanel() {
         return this.paintPanel;
     }
+
+    /**
+     *
+     * @return the menubar
+     */
     private MenuBar createMenuBar() {
 
         MenuBar menuBar = new MenuBar();
@@ -92,26 +114,12 @@ public class View extends Canvas implements EventHandler<ActionEvent>{
         menuItem = new MenuItem("Exit");
         menuItem.setOnAction(this);
         menu.getItems().add(menuItem);
-
         menuBar.getMenus().add(menu);
 
         // Another menu for Edit
 
         menu = new Menu("Edit");
 
-        menuItem = new MenuItem("Cut");
-        menuItem.setOnAction(this);
-        menu.getItems().add(menuItem);
-
-        menuItem = new MenuItem("Copy");
-        menuItem.setOnAction(this);
-        menu.getItems().add(menuItem);
-
-        menuItem = new MenuItem("Paste");
-        menuItem.setOnAction(this);
-        menu.getItems().add(menuItem);
-
-        menu.getItems().add(new SeparatorMenuItem());
         menuItem = new MenuItem("Undo");
         menuItem.setOnAction(this);
         menu.getItems().add(menuItem);
@@ -126,6 +134,10 @@ public class View extends Canvas implements EventHandler<ActionEvent>{
     }
 
 
+    /**
+     * handle the mouse clicks on the menubar
+     * @param event
+     */
     @Override
         public void handle(ActionEvent event) {
                 System.out.println(((MenuItem) event.getSource()).getText());
@@ -163,6 +175,12 @@ public class View extends Canvas implements EventHandler<ActionEvent>{
                 }else if (command.equals("Undo")) {
                     paintModel.undo();
                 }
+                else if (command.equals("Redo")) {
+                    paintModel.redo();
+                }
         }
+
+    public void update(Observable o, Object arg) {
+    }
 
 }

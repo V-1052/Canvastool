@@ -3,9 +3,22 @@ package ca.utoronto.utm.assignment2.paint;
 import javafx.event.EventType;
 import javafx.scene.input.MouseEvent;
 
+/**
+ * CurveDrawingStrategy aims to handle mouse events when the mode is selected
+ * and drawing a curve
+ */
 public class CurveDrawingStrategy extends DrawingStrategy {
+
+    /**
+     * Construct a new CurveDrawingStrategy
+     */
     public CurveDrawingStrategy() {super();}
 
+    /**
+     * Construct a new curve
+     * @param model
+     * @param e
+     */
     @Override
     public void handleMousePressed(PaintModel model, MouseEvent e) {
         System.out.println("Started Curve");
@@ -16,14 +29,18 @@ public class CurveDrawingStrategy extends DrawingStrategy {
         curve.setThickness(model.getSize());
         curve.setModel(model);
         curve.setColor(model.getColor());
-        curve.update();
-        model.addShape(curve);
+        model.addShape(curve);curve.update();
 
     }
+
+    /**
+     * update the curve
+     * @param model
+     * @param e
+     */
     @Override
     public void handleMouseDragged(PaintModel model, MouseEvent e) {
         Curve c = (Curve)model.getLastShape();
-
 
         if (c.getStart()!=null) {
             Point start = c.getPoints().get(0);
@@ -40,6 +57,12 @@ public class CurveDrawingStrategy extends DrawingStrategy {
         }
 
     }
+
+    /**
+     * Finish the curve
+     * @param model
+     * @param e
+     */
     @Override
     public void handleMouseReleased(PaintModel model, MouseEvent e) {
         Curve c = (Curve)model.getLastShape();
@@ -65,6 +88,5 @@ public class CurveDrawingStrategy extends DrawingStrategy {
         } else if (mouseEventType == MouseEvent.MOUSE_RELEASED) {
             handleMouseReleased(model, e);
         }
-
     }
 }

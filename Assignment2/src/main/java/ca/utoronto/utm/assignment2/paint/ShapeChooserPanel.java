@@ -7,11 +7,18 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 
+/**
+ * ShapeChooserPanel allows the user to switch between the drawing mode of shapes
+ */
 public class ShapeChooserPanel extends GridPane implements EventHandler<ActionEvent> {
 
         private View view;
         private Button selectedButton;
 
+        /**
+         * Construct a new ShapeChooserPanel
+         * @param view
+         */
         public ShapeChooserPanel(View view) {
                 this.view = view;
 
@@ -128,6 +135,10 @@ public class ShapeChooserPanel extends GridPane implements EventHandler<ActionEv
 
         }
 
+        /**
+         * handle every click on the buttons
+         * @param event
+         */
         @Override
         public void handle(ActionEvent event) {
                 if (selectedButton != null) {

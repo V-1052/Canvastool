@@ -7,6 +7,10 @@ import javafx.scene.input.MouseEvent;
  * when the user is trying to construct a new instance of brush
  */
 public class BrushDrawingStrategy extends DrawingStrategy {
+
+    /**
+     * Construct a new BrushDrawingStrategy
+     */
     public BrushDrawingStrategy() {
         super();
     }

@@ -8,6 +8,9 @@ import javafx.scene.input.MouseEvent;
  * when the user is trying to construct a new instance of circle
  */
 public class CircleDrawingStrategy extends DrawingStrategy {
+    /**
+     * Construct a new EraserDrawingStrategy
+     */
     public CircleDrawingStrategy() {
         super();
     }

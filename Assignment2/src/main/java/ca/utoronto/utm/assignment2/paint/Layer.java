@@ -8,12 +8,12 @@ import java.util.*;
 public class Layer {
     private String name;
     ArrayList<ShapeDrawingCommand> commands;
-
+    ArrayList<ShapeDrawingCommand> undo_commands;
     /**
      * Construct a new layer
      */
     public Layer() {
-        commands = new ArrayList<>();
+        commands = new ArrayList<>();undo_commands= new ArrayList<>();
     }
 
     /**
@@ -21,7 +21,7 @@ public class Layer {
      */
     public Layer(String name) {
         this.name = name;
-        commands = new ArrayList<>();
+        commands = new ArrayList<>();undo_commands= new ArrayList<>();
     }
 
     /**
@@ -40,13 +40,7 @@ public class Layer {
         commands.add(command);
     }
 
-    /**
-     * remove the command in this.commands
-     * @param command
-     */
-    public void removeCommand(Command command) {
-        commands.remove(command);
-    }
+
 
     /**
      *
@@ -59,13 +53,32 @@ public class Layer {
         return null;
     }
 
+
     /**
-     * Remove the last command
+     * Remove the last command and add it to undo_commands
      */
-    public void undo(){
-        commands.remove(commands.size()-1);
+    public void undo() {
+        if (commands.size() > 0) {
+            ShapeDrawingCommand lastCommand = commands.remove(commands.size() - 1);
+            undo_commands.add(lastCommand);
+        }
+        else {
+            System.out.println("Nothing to undo");
+        }
     }
 
+    /**
+     * Redo the last undone command by moving it back to commands
+     */
+    public void redo() {
+        if (undo_commands.size() > 0) {
+            ShapeDrawingCommand lastUndoneCommand = undo_commands.remove(undo_commands.size() - 1);
+            commands.add(lastUndoneCommand);
+        }
+        else {
+            System.out.println("Nothing to redo");
+        }
+    }
 
     /**
      * execute the commands

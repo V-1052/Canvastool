@@ -171,11 +171,23 @@ public class PaintModel extends Observable {
          */
         public void undo(){
                 if (onVaildLayer()){
-                        layers.get(currentLayer).undo();
+                        getLayer().undo();
                         update();
                 }
                 else {
-                        System.out.println("Layer not valid");
+                        System.out.println("Layer not valid, Cannot undo");
+                }
+        }
+        /**
+         * Redo the last command
+         */
+        public void redo(){
+                if (onVaildLayer()){
+                        getLayer().redo();
+                        update();
+                }
+                else {
+                        System.out.println("Layer not valid, Cannot redo");
                 }
         }
 

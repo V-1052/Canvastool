@@ -1,21 +1,21 @@
 (replicate sections below for each feature you want to highlight)
 --------------------------------------------------------------------------------
-FeatureName: (name)
+FeatureName: Brush
 
 Description: 
-	(describe the feature)
+	The brush tool allows the user to rapidly fill in a large area
 
 
 Reference: 
-	(list of the BUG/US involved in creating this feature)
+	US1.009
 --------------------------------------------------------------------------------
-FeatureName: (name)
+FeatureName: Eraser
 
 Description: 
-	(describe the feature)
+	The eraser tool allows the user to wipe off the existing shapes
 
 
 Reference: 
-	(list of the BUG/US involved in creating this feature)
+	US1.008
 --------------------------------------------------------------------------------
 ...

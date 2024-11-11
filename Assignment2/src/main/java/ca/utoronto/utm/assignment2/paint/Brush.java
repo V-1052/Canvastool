@@ -6,12 +6,13 @@ package ca.utoronto.utm.assignment2.paint;
  *
  */
 public class Brush extends Shape{
-
+    private String type;
     /**
      * Construct a new instance of brush
      * @param p the starting point
      */
     public Brush(Point p) {
         super(p);
+        type = "Brush";
     }
 }

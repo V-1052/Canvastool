@@ -12,6 +12,7 @@ public class Curve extends Shape {
      */
     public Curve(Point start) {
         super(start);
+        this.type = "Curve";
     }
 
     /**

@@ -8,7 +8,6 @@ package ca.utoronto.utm.assignment2.paint;
 public class Circle extends Shape{
 
         private double radius;
-        private String type = "Circle";
 
         /**
          * Construct a new instance of brush
@@ -18,6 +17,7 @@ public class Circle extends Shape{
         public Circle(Point centre, int radius){
                 super(centre);
                 this.radius = radius;
+                this.setType("Circle");
         }
 
         /**

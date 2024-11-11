@@ -9,7 +9,6 @@ public class Square extends Shape{
 
     private double width;
     private double height;
-    private String type = "Square";
 
     /**
      * Construct a new Square object
@@ -20,6 +19,7 @@ public class Square extends Shape{
         points.add(new Point(0,0));
         this.width = 0;
         this.height = 0;
+        this.setType("Square");
         update();
     }
 

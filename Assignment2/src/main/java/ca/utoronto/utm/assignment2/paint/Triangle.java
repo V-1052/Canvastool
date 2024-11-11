@@ -18,14 +18,13 @@ import java.util.ArrayList;
  */
 public class Triangle extends Shape {
 
-    private String type = "Triangle";
-
     /**
      * Construct a new triangle
      * @param start
      */
     public Triangle(Point start) {
         super(start);
+        this.setType("Triangle");
     }
 
 

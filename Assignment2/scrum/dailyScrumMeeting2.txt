@@ -33,7 +33,7 @@ Oct 19,2024
 
 Oct 20,2024
 	What I did yesterday:
-	What I will do today:
+	What I will do today: start US1.003 and figure out BUD1.001
 	Obstacles I face:
 
 Oct 21,2024
@@ -63,12 +63,12 @@ Oct 25,2024
 
 Oct 26,2024
 	What I did yesterday:
-	What I will do today:
+	What I will do today: Start US2.231 US2.232
 	Obstacles I face:
 
 Oct 27,2024
-	What I did yesterday:
-	What I will do today:
+	What I did yesterday:Start US2.231 US2.232
+	What I will do today:Complete US2.231 US2.232
 	Obstacles I face:
 
 Oct 28,2024
@@ -103,12 +103,12 @@ Nov 2,2024
 
 Nov 3,2024
 	What I did yesterday:
-	What I will do today:
+	What I will do today:Start US3.005
 	Obstacles I face:
 
 Nov 4,2024
-	What I did yesterday:
-	What I will do today:
+	What I did yesterday:Start US3.005
+	What I will do today: Complete US3.005
 	Obstacles I face:
 
 Nov 5,2024
@@ -137,8 +137,8 @@ Nov 9,2024
 	Obstacles I face:
 
 Nov 10,2024
-	What I did yesterday:
-	What I will do today:
+	What I did yesterday:fix some problem with these mode and start new mode
+	What I will do today: add some docstring and improve command
 	Obstacles I face:
 
 Nov 11,2024

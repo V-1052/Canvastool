@@ -2,11 +2,46 @@
 
 # MVC
 # ModelClasses
-	(list your classes here, no description)
+	Brush
+    Circle
+    Curve
+    Eraser
+    Layer
+    Oval
+    PaintModel
+    Point
+    Polyline
+    Rectangle
+    Shape
+    Squiggle
+    Square
+    Triangle
 # ViewClasses
-	(list your classes here, no description)
+	ColorChoosePanel
+	LayerManagerPanel
+	OutlineChooserPanel
+	PaintPanel
+	ShapeChooserPanel
+	ThicknessChooserPanel
+	View
 # ControllerClasses
-	(list your classes here, no description)
+	BrushDrawingStrategy
+    CircleDrawingStrategy
+    CurveDrawingStrategy
+    DrawingStrategyFactory
+    EraserDrawingStrategy
+    OvalDrawingStrategy
+    PolylineDrawingStrategy
+    RectangleDrawingStrategy
+    ShapeDrawingCommand
+    SquareDrawingStrategy
+    SquiggleDrawingStrategy
+    TriangleDrawingStrategy
+    Command
+    NewCommand
+    OpenCommand
+    SaveCommand
+    Paint
 
 # (other logical  ways of collecting your classes)
 	

@@ -141,14 +141,13 @@ public class ShapeDrawingCommand implements Command {
 
             if (points.size() <= 2){
                 Point p1 = points.get(0);
-                Point p2 = points.get(1);
-                g2d.strokeLine(p1.x, p1.y, p2.x, p2.y);
+                g2d.strokeLine(p1.x, p1.y, p1.x, p1.y);
             }
 
             if (points.size() > 2) {
-                Point startPoint = points.get(1);
-                Point controlPoint = points.get(2);
-                Point endPoint = points.get(3);
+                Point startPoint = points.get(0);
+                Point controlPoint = points.get(1);
+                Point endPoint = points.get(2);
                 double prevX = startPoint.x;
                 double prevY = startPoint.y;
                 double tStep = 0.01;

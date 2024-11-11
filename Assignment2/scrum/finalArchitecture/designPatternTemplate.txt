@@ -24,3 +24,44 @@ Usage:
 	the code and how they would use it to achieve that purpose)
 
 --------------------------------------------------------------------------------
+Name: Drawing Strategy (name) (so you can refer to it below)
+Pattern Name: Strategy
+Reference: https://www.oodesign.com/strategy-pattern/#google_vignette
+
+Purpose:
+	The Strategy pattern is used here to allow different drawing algorithms for
+	different shapes. By using this pattern, the system follows the Open-Closed
+	Principle (OCP), allowing new shapes to be added without modifying existing
+	code, thereby enhancing flexibility and maintainability.
+
+UML:
+	(include a UML or refer to one included in the finalArchitecture directory)
+	(make it easy on us, and organize the diagram so that it looks like the
+	reference pattern).
+
+Classes:
+	BrushDrawingStrategy: Implements the drawing logic for Brush.
+
+    CircleDrawingStrategy: Implements the drawing logic for Circle.
+
+    CurveDrawingStrategy: Implements the drawing logic for Curve.
+
+    EraserDrawingStrategy: Implements the logic for erasing parts of drawings.
+
+    OvalDrawingStrategy: Implements the drawing logic for Oval.
+
+    PolylineDrawingStrategy: Implements the drawing logic for Polyline.
+
+    RectangleDrawingStrategy: Implements the drawing logic for Rectangle.
+
+    SquareDrawingStrategy: Implements the drawing logic for Square.
+
+    SquiggleDrawingStrategy: Implements the drawing logic for Squiggle.
+
+    TriangleDrawingStrategy: Implements the drawing logic for Triangle.
+
+Usage:
+	(Briefly describe why a developer would be playing with this part of
+	the code and how they would use it to achieve that purpose)
+
+--------------------------------------------------------------------------------

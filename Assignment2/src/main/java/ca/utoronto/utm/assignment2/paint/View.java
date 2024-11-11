@@ -114,7 +114,6 @@ public class View extends Canvas implements EventHandler<ActionEvent>, Observer 
         menuItem = new MenuItem("Exit");
         menuItem.setOnAction(this);
         menu.getItems().add(menuItem);
-
         menuBar.getMenus().add(menu);
 
         // Another menu for Edit

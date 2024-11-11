@@ -138,3 +138,16 @@ SO THAT  : I can make adjustments to specific layers without affecting
            compositions with multiple layers.
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
+TYPE     : USER STORY US4.017 : zhaoy439 : Complete
+NAME     : Redo Feature
+PRIORITY : 2
+ESTIMATE : 1 day    ACTUAL : 1 hour
+AS A     : user
+I WANT   : To redo actions only within the currently selected layer on the
+           canvas, allowing each layer to maintain its own independent redo
+           history.
+SO THAT  : I can easily reapply changes that were previously undone within
+           specific layers without impacting other layers, enhancing control
+           and flexibility in managing complex, multi-layer compositions.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------

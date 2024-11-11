@@ -6,8 +6,7 @@ import javafx.scene.paint.Color;
 import java.util.*;
 
 public class PaintModel extends Observable {
-        private ArrayList<Point> points=new ArrayList<Point>();
-        private ArrayList<Shape> shapes=new ArrayList<Shape>();
+
         private ArrayList<Layer> layers=
                 new ArrayList<Layer>(Arrays.asList(new Layer("new layer 1")));
 
@@ -27,9 +26,6 @@ public class PaintModel extends Observable {
                 this.notifyObservers();
         }
 
-        public ArrayList<Shape> getShapes(){
-                return shapes;
-        }
 
         public Shape getLastShape(){
                 if(currentLayer != -1) {return getLayers().get(getCurrentLayer()).getLastShape();}
@@ -39,19 +35,14 @@ public class PaintModel extends Observable {
         public void update(){
                 setChanged();notifyObservers();
         }
-
+        public ArrayList<Layer> getlayers(){
+                return layers;
+        }
         public void setColor(Color color){
                 this.color=color;
         }
         public Color getColor(){
                 return color;
-        }
-        public void removeLastShape(){
-                if(!shapes.isEmpty()) {
-                        shapes.removeLast();
-                        this.setChanged();
-                        this.notifyObservers();
-                }
         }
 
         public void setOutline(boolean outline){
@@ -76,6 +67,9 @@ public class PaintModel extends Observable {
         }
         public int getCurrentLayer(){
                 return currentLayer;
+        }
+        public Layer getLayer(){
+                return layers.get(getCurrentLayer());
         }
         public void setLayer(int layer){
                 currentLayer=layer;

@@ -91,7 +91,11 @@ public class ShapeDrawingCommand implements Command {
         }
         else if(shape instanceof Triangle){
             Triangle triangle = (Triangle)shape;
-            if (triangle.getNumPoints()==2) {
+            if ((triangle.getNumPoints()==1)){
+                ArrayList<Point> triangles = triangle.getPoints();
+                g2d.fillRect(triangles.get(0).x, triangles.get(0).y, 1, 1);
+            }
+            else if (triangle.getNumPoints()==2) {
                 ArrayList<Point> triangles = triangle.getPoints();
                 g2d.strokeLine(triangles.get(0).x, triangles.get(0).y,
                         triangles.get(1).x ,triangles.get(1).y);
@@ -103,7 +107,7 @@ public class ShapeDrawingCommand implements Command {
                         new double[]{triangles.get(0).y,
                                 triangles.get(1).y, triangles.get(2).y}, 3);
             }
-            else {
+            else if(triangle.getNumPoints()==3 && !triangle.getOutline()) {
                 ArrayList<Point> triangles = triangle.getPoints();
                 g2d.fillPolygon(new double[]{triangles.get(0).x,
                                 triangles.get(1).x, triangles.get(2).x},

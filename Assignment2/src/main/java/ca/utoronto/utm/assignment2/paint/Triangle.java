@@ -14,9 +14,14 @@ import javafx.stage.Stage;
 import java.util.ArrayList;
 
 public class Triangle extends Shape {
-    private String type = "Triangle";
+    private String type;
     public Triangle(Point start) {
         super(start);
+    }
+
+    @Override
+    public String getType() {
+        return "Triangle";
     }
     @Override
     public void removePoint() {this.points.remove(points.size() - 1);}

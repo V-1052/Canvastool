@@ -34,4 +34,7 @@ public class Layer {
             command.execute();
         }
     }
+    public int getNumofShapes() {
+        return commands.size();
+    }
 }

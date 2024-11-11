@@ -7,51 +7,55 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Polygon;
 
 public class TriangleDrawingStrategy extends DrawingStrategy {
-    private boolean newTriangle=true;
-    public TriangleDrawingStrategy() {
-        super();
-        newTriangle=true;
-    }
-    @Override
-    public void handleMousePressed(PaintModel model, MouseEvent e) {}
-    @Override
-    public void handleMouseDragged(PaintModel model, MouseEvent e) {}
-    @Override
-    public void handleMouseReleased(PaintModel model, MouseEvent e) {}
 
-    public void handleMouseClicked(PaintModel model, MouseEvent e) {
-        Point start = new Point(e.getX(), e.getY());
-        Shape s = model.getLastShape();
-        if (e.getButton() == MouseButton.PRIMARY && newTriangle) {
-            System.out.println("Started Triangle (Right click to cancel)");
+    @Override
+    public void handleMousePressed(PaintModel model, MouseEvent e) {
+        if (model.getLastShape() == null || model.getLastShape().getType()!=
+                "Triangle" || model.getLastShape().getNumPoints() == 3){
+            Point start = new Point(e.getX(), e.getY());
+            System.out.println("Started Triangle");
             Triangle triangle = new Triangle(start);
             triangle.setModel(model);
             triangle.setThickness(model.getSize());
-            triangle.addPoint(start);
             triangle.setColor(model.getColor());
             triangle.setOutline(model.getOutline());
             model.addShape(triangle);
-            newTriangle=false;
+
         }
-        else if (e.getButton() == MouseButton.PRIMARY && s.getNumPoints()!=3) {
-            s.addPoint(start);
-        }
-        else if (e.getButton() == MouseButton.PRIMARY && s.getNumPoints()==3){
-            newTriangle=true;
-        }
-        else if (e.getButton() == MouseButton.SECONDARY && !newTriangle) {
-            model.removeLastShape();
-            newTriangle=true;
-            System.out.println("Cancelled Triangle");
+        else{
+            Point start = new Point(e.getX(), e.getY());
+            Triangle triangle = (Triangle) model.getLastShape();
+            triangle.addPoint(start);
+
         }
     }
-    public void handleMouseMoved(PaintModel model, MouseEvent e) {
-        if (!newTriangle){
-            Shape triangle = model.getLastShape();
+    @Override
+    public void handleMouseDragged(PaintModel model, MouseEvent e) {
+        if (model.getLastShape().getType() ==
+                "Triangle" && model.getLastShape().getNumPoints() == 1){
+        Point start = new Point(e.getX(), e.getY());
+        Triangle triangle = (Triangle) model.getLastShape();
+        triangle.addPoint(start);
+    }else{
+            Point start = new Point(e.getX(), e.getY());
+            Triangle triangle = (Triangle) model.getLastShape();
             triangle.removePoint();
-            triangle.addPoint(new Point(e.getX(), e.getY()));
+            triangle.addPoint(start);
         }
     }
+
+    @Override
+    public void handleMouseReleased(PaintModel model, MouseEvent e) {
+        if (model.getLastShape().getType() ==
+                "Triangle" && model.getLastShape().getNumPoints() == 3){
+            Point start = new Point(e.getX(), e.getY());
+            Triangle triangle = (Triangle) model.getLastShape();
+            triangle.removePoint();
+            triangle.addPoint(start);
+            System.out.println("Added Triangle");
+        }
+    }
+
     @Override
     public void handle(PaintModel model, MouseEvent e) {
         EventType<MouseEvent> mouseEventType = (EventType<MouseEvent>) e.getEventType();
@@ -61,10 +65,6 @@ public class TriangleDrawingStrategy extends DrawingStrategy {
             handleMouseDragged(model, e);
         } else if (mouseEventType == MouseEvent.MOUSE_RELEASED) {
             handleMouseReleased(model, e);
-        } else if (mouseEventType == MouseEvent.MOUSE_CLICKED) {
-            handleMouseClicked(model, e);
-        } else if (mouseEventType == MouseEvent.MOUSE_MOVED) {
-            handleMouseMoved(model, e);
         }
     }
 }

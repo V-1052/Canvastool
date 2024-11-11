@@ -37,11 +37,11 @@ DESIGN PATTERNS USED
 	discuss it below. Only add design patterns if they simplify and improve
 	the code. I see at least two that would greatly improve code. 
 		
-	Strategy:
-	Command: 
+	Strategy: Drawing Strategies
+	Command: Drawing commands
 	Singleton:
 	Composite:
-	Factory:
+	Factory: Drawing Strategy Factory
 	Builder:
 	Observer/Observable:
 	... (any others you find useful) ...

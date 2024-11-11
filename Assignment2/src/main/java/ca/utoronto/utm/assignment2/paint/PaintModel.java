@@ -187,7 +187,7 @@ public class PaintModel extends Observable {
                         update();
                 }
                 else {
-                        System.out.println("Layer not valid, Cannot redo");
+                        System.out.println("Layer not valid, Cannot redof");
                 }
         }
 
@@ -226,7 +226,13 @@ public class PaintModel extends Observable {
          * Delete the selected layer
          */
         public void deleteLayer(){
+                if (layers.size() >0 && currentLayer >= 0) {
                 layers.remove(currentLayer);
+                setLayer(layers.size()-1);
+        }
+        else {
+                System.out.println("Layer not valid, Cannot delete layer");
+        }
         }
 
         /**

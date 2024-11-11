@@ -11,9 +11,7 @@ Purpose:
 	code.
 
 UML:
-	(include a UML or refer to one included in the finalArchitecture directory)
-	(make it easy on us, and organize the diagram so that it looks like the
-	reference pattern).
+	DrawingStrategy_structure.png
 
 Classes:
 	BrushDrawingStrategy: Implements the drawing logic for Brush.
@@ -48,9 +46,7 @@ Purpose:The Command pattern is used to encapsulate requests for different action
 (e.g., opening, saving, creating new canvas). This allows for loose coupling
 between the user interface and the action handling.
 UML:
-	(include a UML or refer to one included in the finalArchitecture directory)
-	(make it easy on us, and organize the diagram so that it looks like the
-	reference pattern).
+	Command_structure.png
 
 Classes:
 	Command: Base interface for all commands.
@@ -85,9 +81,7 @@ Purpose:
 	strategies without modifying existing code.
 
 UML:
-	(include a UML or refer to one included in the finalArchitecture directory)
-	(make it easy on us, and organize the diagram so that it looks like the
-	reference pattern).
+	DrawingStrategy_structure.png
 
 Classes:
 	DrawingStrategyFactory: Creates the right DrawingStrategy based on the selected shape.

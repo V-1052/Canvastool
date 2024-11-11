@@ -47,8 +47,34 @@
 	
 # Design Patterns Used (collections of classes into DP)
 --------------------------------------------------------------------------------
-	(For each design pattern, pull from  and modify designPatternTemplate.txt)
-
+Strategy: DrawingStrategy(interface)
+          BrushDrawingStrategy
+          CircleDrawingStrategy
+          CurveDrawingStrategy
+          EraserDrawingStrategy
+          OvalDrawingStrategy
+          PolylineDrawingStrategy
+          RectangleDrawingStrategy
+          SquareDrawingStrategy
+          SquiggleDrawingStrategy
+          TriangleDrawingStrategy
+Command: Command
+         NewCommand
+         OpenCommand
+         SaveCommand
+         ShapeDrawingCommand
+Factory: DrawingStrategyFactory
+         BrushDrawingStrategy
+         CircleDrawingStrategy
+         CurveDrawingStrategy
+         DrawingStrategy (interface)
+         EraserDrawingStrategy
+         OvalDrawingStrategy
+         PolylineDrawingStrategy
+         RectangleDrawingStrategy
+         SquareDrawingStrategy
+         SquiggleDrawingStrategy
+         TriangleDrawingStrategy
 --------------------------------------------------------------------------------
 # High Level Architecture Discussion
 

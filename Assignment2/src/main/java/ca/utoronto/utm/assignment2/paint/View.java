@@ -177,6 +177,7 @@ public class View extends Canvas implements EventHandler<ActionEvent>, Observer 
                     paintModel.redo();
                 }
         }
+
     public void update(Observable o, Object arg) {
     }
 

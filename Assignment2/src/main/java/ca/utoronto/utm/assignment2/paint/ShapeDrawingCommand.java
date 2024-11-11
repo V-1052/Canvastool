@@ -4,22 +4,44 @@ import javafx.scene.canvas.GraphicsContext;
 
 import java.util.ArrayList;
 
+/**
+ *
+ */
 public class ShapeDrawingCommand implements Command {
     private Shape shape;
-    public ShapeDrawingCommand(Shape shape) {
-        this.shape = shape;
-    }
-    public Shape getShape() {return shape;}
     static private PaintModel model;
     static private GraphicsContext g2d;
 
+    /**
+     * Construct a new ShapeDrawingCommand
+     * @param shape
+     */
+    public ShapeDrawingCommand(Shape shape) {
+        this.shape = shape;
+    }
+
+    /**
+     * return the shape
+     * @return
+     */
+    public Shape getShape() {return shape;}
+
+    /**
+     * set the current model
+     * @param model
+     */
     public static void setModel(PaintModel model) {
         ShapeDrawingCommand.model = model;
         g2d = model.getG2d();
     }
+
+    /**
+     * execute the command
+     */
     @Override
     public void execute() {
         GraphicsContext g2d = ShapeDrawingCommand.g2d;
+        g2d.setLineWidth(model.getSize());
         g2d.setFill(shape.getColor());
         g2d.setStroke(shape.getColor());
         if (shape instanceof Circle) {

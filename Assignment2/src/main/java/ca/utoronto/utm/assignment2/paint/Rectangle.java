@@ -4,11 +4,22 @@ import javafx.scene.canvas.GraphicsContext;
 
 import javafx.scene.paint.Color;
 
+/**
+ * rectangle is a shape.
+ */
 public class Rectangle extends Shape{
     private double width;
     private double height;
     private String type = "Rectangle";
 
+    /**
+     * Construct a new rectangle object
+     * @param startpoint
+     * @param endpoint
+     * @param width
+     * @param height
+     * @param color
+     */
     public Rectangle(Point startpoint, Point endpoint, double width,
                      double height, Color color) {
 
@@ -18,6 +29,10 @@ public class Rectangle extends Shape{
         height = getEnd().y - getStart().y;
     }
 
+    /**
+     * Construct a new rectangle object
+     * @param startpoint
+     */
     public Rectangle(Point startpoint) {
         super(startpoint);
         setEnd(new Point(0,0));
@@ -25,6 +40,10 @@ public class Rectangle extends Shape{
         this.height = 0;
     }
 
+    /**
+     * Set the endpoint of the rectangle
+     * @param endpoint
+     */
     public void setEnd(Point endpoint) {
         if (points.size() > 1) {
             super.setEnd(endpoint);
@@ -35,8 +54,18 @@ public class Rectangle extends Shape{
         this.height = Math.abs(getStart().y - getEnd().y);
         update();
     }
+
+    /**
+     *
+     * @return the width
+     */
     public double GetWidth(){return width;}
 //    public void SetWidth(double width){this.width = width;}
+
+    /**
+     *
+     * @return the height
+     */
     public double GetHeight(){return height;}
 //    public void SetHeight(double height){this.height = height;}
     /*

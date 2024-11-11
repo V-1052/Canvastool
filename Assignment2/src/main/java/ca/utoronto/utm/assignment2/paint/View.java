@@ -120,19 +120,6 @@ public class View extends Canvas implements EventHandler<ActionEvent>, Observer 
 
         menu = new Menu("Edit");
 
-        menuItem = new MenuItem("Cut");
-        menuItem.setOnAction(this);
-        menu.getItems().add(menuItem);
-
-        menuItem = new MenuItem("Copy");
-        menuItem.setOnAction(this);
-        menu.getItems().add(menuItem);
-
-        menuItem = new MenuItem("Paste");
-        menuItem.setOnAction(this);
-        menu.getItems().add(menuItem);
-
-        menu.getItems().add(new SeparatorMenuItem());
         menuItem = new MenuItem("Undo");
         menuItem.setOnAction(this);
         menu.getItems().add(menuItem);
@@ -187,6 +174,9 @@ public class View extends Canvas implements EventHandler<ActionEvent>, Observer 
                     }
                 }else if (command.equals("Undo")) {
                     paintModel.undo();
+                }
+                else if (command.equals("Redo")) {
+                    paintModel.redo();
                 }
         }
     public void update(Observable o, Object arg) {

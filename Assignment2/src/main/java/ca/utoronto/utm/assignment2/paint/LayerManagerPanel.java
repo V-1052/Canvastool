@@ -29,6 +29,7 @@ public class LayerManagerPanel extends BorderPane implements EventHandler<MouseE
     private ListView<Node> Listview;
     private TextField newLayerNameField;
     private ArrayList<Layer> layers;
+    private static int producedLayer = 1;
 
     /**
      * Construct a new LayerManagerPanel
@@ -48,7 +49,24 @@ public class LayerManagerPanel extends BorderPane implements EventHandler<MouseE
         addLayerButton.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent event) {
-                model.addLayer(new Layer("new layer"));
+                String layerName = newLayerNameField.getText().trim();
+                // Get input and trim any whitespace
+
+                if (layerName.isEmpty()) {
+                    // If the input field is empty, generate a default
+                    // layer name and display a message
+                    producedLayer++;
+                    layerName = "new layer " + producedLayer;
+
+                    System.out.println("Layer name is empty. Using default name: " + layerName);
+                // Console message
+                }
+
+                // Create a new layer with the specified or default name
+                model.addLayer(new Layer(layerName));
+
+                // Clear the input field
+                newLayerNameField.clear();
             }
         });
         Button deleteLayerButton = new Button("Delete Layer");

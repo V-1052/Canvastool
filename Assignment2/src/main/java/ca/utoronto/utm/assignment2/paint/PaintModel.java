@@ -155,7 +155,6 @@ public class PaintModel extends Observable {
                 layers.add(layer);
                 this.setChanged();
                 this.notifyObservers();
-                System.out.println(layers.size());
         }
 
         /**

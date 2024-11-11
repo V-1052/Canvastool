@@ -1,36 +1,84 @@
 --------------------------------------------------------------------------------
-New Drawing Mode:
-Description:
-	(description of what the feature is and how it is tied to the architecture
-	application and the code...)
-
-	A drawing mode enables a user to naturally draw a shape on the screen. The 
-	drawing mode consists of an image icon appearing in the left button panel.
-	When the user clicks the image icon, the drawing mode is enabled. This means
-	that a strategy for handling user input for this drawing mode is installed.
-
-	At this point, all mouse events in ... 
-
+Triangle Mode:
+Description: Allows the user to draw triangles by selecting the Triangle icon. A strategy handles user input to define the triangle's vertices and appearance.
 Implementation:
-	(inventory of ideas, required files, how they are tied to the architecture,
-		naming conventions (example: images/ButtonIconSquare.jpg, MHStrategySquare, ShapeSquare...)
+    Image Icon: src/main/java/ca/utoronto/utm/assignment2/paint/images/triangle.jpg
+    MouseHandlerStrategy: Implement a strategy to capture user inputs for triangle vertices and populate the PaintModel.
+    PaintShape: Define attributes like fill color, outline thickness, and any customization available in TriangleDrawingStrategy.
 
-	To add a new drawing mode named X provide...
+Curve Mode:
+Description: Allows free-form curve drawing.
+Implementation:
+    Image Icon: src/main/java/ca/utoronto/utm/assignment2/paint/images/curve.jpg
+    MouseHandlerStrategy: Capture points continuously while dragging, saving each point in CurveDrawingStrategy.
+    PaintShape: Update the Curve object in PaintModel with line thickness and color properties.
 
-	(list of aspects of code to touch to implement the new drawing mode)
+Brush Mode:
+Description: Enables smooth, continuous drawing with customizable thickness and color.
+Implementation:
+    Image Icon: src/main/java/ca/utoronto/utm/assignment2/paint/images/brush.jpg
+    MouseHandlerStrategy: Handle continuous brush strokes and store each stroke's data in BrushDrawingStrategy.
+    PaintShape: Adjust Brush thickness and color through BrushDrawingStrategy.
 
-	image icon: Create a jpg image with dimensions 128x128, and place it
-		on display in the Button Panel, placed in images/ButtonIconX.jpg
-		(any special discussion...)
+Eraser Mode:
+Description: Allows users to erase parts of the drawing.
+Implementation:
+    Image Icon: src/main/java/ca/utoronto/utm/assignment2/paint/images/eraser.jpg
+    MouseHandlerStrategy: Capture eraser strokes, using EraserDrawingStrategy to remove parts of the drawing.
+    PaintShape: Implement eraser functionality that targets specific layers based on settings.
 
-	MouseHandlerStrategy: 
-		describing how user events are used to build the PaintModel...
-		(any special discussion...)
-		
-	PaintShape:
-		 describing the attributes of the new shape as well as how it is drawn...
-		(any special discussion...)
+Thickness Adjustment:
+Description: Allows the user to adjust the thickness of shapes or brush strokes.
+Implementation:
+    Image Icon:
+    Control Panel: Add ThicknessChooserPanel for selecting thickness.
+    Effect on PaintModel: Dynamically updates the line thickness for any selected shape or drawing tool.
 
-Example: 
-	(for example, a list of files involved in the implementation of the Square drawing mode)
---------------------------------------------------------------------------------
+Color Selection:
+Description: Allows users to pick a color for drawing and shape outlines.
+Implementation:
+    Image Icon:
+    Control Panel: Implement ColorChoosePanel to display color options.
+    Effect on PaintModel: Updates the PaintModel with the selected color for the active tool.
+
+Layer Management:
+Description: Allows the user to organize shapes across different layers.
+Implementation:
+    Image Icon:
+    LayerManagerPanel: Implement layer creation, deletion, and visibility toggling.
+    Effect on PaintModel: Store shapes across layers in Layer objects.
+
+Save Command:
+Description: Enables users to save their current work to a file.
+Implementation:
+    Image Icon:
+    Command Pattern: Implement SaveCommand to save the PaintModel state.
+    Effect on PaintModel: Serializes the PaintModel and writes it to disk.
+
+Open Command:
+Description: Allows users to open a saved file.
+Implementation:
+    Image Icon:
+    Command Pattern: Implement OpenCommand to load saved data into the PaintModel.
+    Effect on PaintModel: Replaces the current state with loaded file data.
+
+New Command:
+Description: Resets the canvas for a new project.
+Implementation:
+    Image Icon:
+    Command Pattern: Implement NewCommand to clear the PaintModel.
+    Effect on PaintModel: Clears all data, creating a blank canvas.
+
+Redo Command:
+Description: Allows users to redo the last undone action.
+Implementation:
+    Image Icon:
+    Command Pattern: Implement RedoCommand.
+    Effect on PaintModel: Restores the last undone action.
+
+Undo Command:
+Description: Allows users to undo the last action.
+Implementation:
+    Image Icon:
+    Command Pattern: Implement UndoCommand.
+    Effect on PaintModel: Reverts the last change

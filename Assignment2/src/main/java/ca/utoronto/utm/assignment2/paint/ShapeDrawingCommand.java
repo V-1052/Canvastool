@@ -41,7 +41,7 @@ public class ShapeDrawingCommand implements Command {
     @Override
     public void execute() {
         GraphicsContext g2d = ShapeDrawingCommand.g2d;
-        g2d.setLineWidth(model.getSize());
+        g2d.setLineWidth(shape.getThickness());
         g2d.setFill(shape.getColor());
         g2d.setStroke(shape.getColor());
         if (shape instanceof Circle) {

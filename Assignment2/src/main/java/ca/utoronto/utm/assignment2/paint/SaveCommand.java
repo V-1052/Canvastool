@@ -66,7 +66,7 @@ public class SaveCommand implements Command {
             sb.append(",").append(point.x).append(",").append(point.y);
         }
 
-        if (shape.getType().equals("Curve")) {
+        if (shape.getType().equals("Circle")) {
             Circle circle = (Circle) shape;
             sb.append(",").append(circle.getRadius());
         } else if (shape.getType().equals("Square")) {

@@ -16,14 +16,12 @@ public class CurveDrawingStrategy extends DrawingStrategy {
         curve.setThickness(model.getSize());
         curve.setModel(model);
         curve.setColor(model.getColor());
-        curve.update();
-        model.addShape(curve);
+        model.addShape(curve);curve.update();
 
     }
     @Override
     public void handleMouseDragged(PaintModel model, MouseEvent e) {
         Curve c = (Curve)model.getLastShape();
-
 
         if (c.getStart()!=null) {
             Point start = c.getPoints().get(0);
@@ -65,6 +63,5 @@ public class CurveDrawingStrategy extends DrawingStrategy {
         } else if (mouseEventType == MouseEvent.MOUSE_RELEASED) {
             handleMouseReleased(model, e);
         }
-
     }
 }

@@ -17,6 +17,7 @@ public class ShapeDrawingCommand implements Command {
         ShapeDrawingCommand.model = model;
         g2d = model.getG2d();
     }
+
     @Override
     public void execute() {
         GraphicsContext g2d = ShapeDrawingCommand.g2d;

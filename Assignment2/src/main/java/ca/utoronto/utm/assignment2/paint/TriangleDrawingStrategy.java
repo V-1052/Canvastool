@@ -6,8 +6,16 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Polygon;
 
+/**
+ * TriangleDrawingStrategy aims to handle the mouse events under mode Triangle
+ */
 public class TriangleDrawingStrategy extends DrawingStrategy {
 
+    /**
+     * add a new triangle, update it if it already exists
+     * @param model
+     * @param e
+     */
     @Override
     public void handleMousePressed(PaintModel model, MouseEvent e) {
         if (model.getLastShape() == null || model.getLastShape().getType()!=
@@ -28,6 +36,12 @@ public class TriangleDrawingStrategy extends DrawingStrategy {
 
         }
     }
+
+    /**
+     * Update the triangle
+     * @param model
+     * @param e
+     */
     @Override
     public void handleMouseDragged(PaintModel model, MouseEvent e) {
         if (model.getLastShape().getType() ==
@@ -43,6 +57,11 @@ public class TriangleDrawingStrategy extends DrawingStrategy {
         }
     }
 
+    /**
+     * Add a triangle
+     * @param model
+     * @param e
+     */
     @Override
     public void handleMouseReleased(PaintModel model, MouseEvent e) {
         if (model.getLastShape().getType() ==
@@ -55,15 +74,4 @@ public class TriangleDrawingStrategy extends DrawingStrategy {
         }
     }
 
-    @Override
-    public void handle(PaintModel model, MouseEvent e) {
-        EventType<MouseEvent> mouseEventType = (EventType<MouseEvent>) e.getEventType();
-        if (mouseEventType == MouseEvent.MOUSE_PRESSED) {
-            handleMousePressed(model, e);
-        } else if (mouseEventType == MouseEvent.MOUSE_DRAGGED) {
-            handleMouseDragged(model, e);
-        } else if (mouseEventType == MouseEvent.MOUSE_RELEASED) {
-            handleMouseReleased(model, e);
-        }
-    }
 }

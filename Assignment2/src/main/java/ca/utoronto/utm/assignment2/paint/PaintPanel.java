@@ -7,6 +7,9 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Polygon;
 
+import java.awt.*;
+import java.awt.image.BufferedImage;
+
 import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
@@ -32,7 +35,6 @@ public class PaintPanel extends Canvas implements EventHandler<MouseEvent>, Obse
         this.model.addObserver(this);
         this.model.addG2d(g2d);
         this.currentStrategy = DrawingStrategyFactory.getStrategy(mode);
-
 
         this.addEventHandler(MouseEvent.MOUSE_PRESSED, this);
         this.addEventHandler(MouseEvent.MOUSE_RELEASED, this);

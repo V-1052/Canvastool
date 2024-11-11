@@ -47,6 +47,10 @@ public class PolylineDrawingStrategy extends DrawingStrategy {
      * @param e
      */
     public void handleMouseClicked(PaintModel model, MouseEvent e) {
+        if (model.getLastShape() == null||!model.getLastShape().getType().equals("Polyline")) {
+            newline = true;
+        }
+
         if (e.getButton() == MouseButton.SECONDARY && !newline) {
             Shape polyline = model.getLastShape();
             polyline.removePoint();

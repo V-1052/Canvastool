@@ -5,6 +5,10 @@ import javafx.scene.paint.Color;
 
 import java.util.*;
 
+/**
+ * PaintModel stores the basic information of the canvas, including the current color,
+ * existing shapes and other options
+ */
 public class PaintModel extends Observable {
         private ArrayList<Point> points=new ArrayList<Point>();
         private ArrayList<Shape> shapes=new ArrayList<Shape>();
@@ -17,35 +21,67 @@ public class PaintModel extends Observable {
         private int size = 1;
         private GraphicsContext g2d;
 
+        /**
+         * Add a GraphicsContext
+         * @param g2d
+         */
         public void addG2d(GraphicsContext g2d) {
                 this.g2d = g2d;
         }
 
+        /**
+         * add a new shape to this.shapes
+         * @param shape
+         */
         public void addShape(Shape shape){
                 layers.get(getCurrentLayer()).addCommand(new ShapeDrawingCommand(shape));
                 this.setChanged();
                 this.notifyObservers();
         }
 
+        /**
+         *
+         * @return shapes
+         */
         public ArrayList<Shape> getShapes(){
                 return shapes;
         }
 
+        /**
+         *
+         * @return the last shape
+         */
         public Shape getLastShape(){
                 if(currentLayer != -1) {return getLayers().get(getCurrentLayer()).getLastShape();}
                 return null;
         }
 
+        /**
+         * Update the changes
+         */
         public void update(){
                 setChanged();notifyObservers();
         }
 
+        /**
+         * set the current color
+         * @param color
+         */
         public void setColor(Color color){
                 this.color=color;
         }
+
+        /**
+         *
+         * @return the current color
+         */
         public Color getColor(){
                 return color;
         }
+
+        /**
+         * remove the last shape in shapes
+         */
         public void removeLastShape(){
                 if(!shapes.isEmpty()) {
                         shapes.removeLast();
@@ -54,43 +90,94 @@ public class PaintModel extends Observable {
                 }
         }
 
+        /**
+         * set the current drawing style to be outline or not
+         * @param outline
+         */
         public void setOutline(boolean outline){
                 this.outline=outline;
         }
+
+        /**
+         *
+         * @return if the user is drawing outlines
+         */
         public boolean getOutline(){
                 return outline;
         }
 
+        /**
+         * set the size of the line or brush/eraser
+         * @param size
+         */
         public void setSize(int size){
                 this.size=size;
         }
+
+        /**
+         *
+         * @return the size of the line or brush/eraser
+         */
         public int getSize(){
                 return size;
         }
 
+        /**
+         *
+         * @return GraphicsContext
+         */
         public GraphicsContext getG2d(){
                 return g2d;
         }
+
+        /**
+         *
+         * @return the layers
+         */
         public ArrayList<Layer> getLayers() {
                 return layers;
         }
+
+        /**
+         *
+         * @return the current layer
+         */
         public int getCurrentLayer(){
                 return currentLayer;
         }
+
+        /**
+         * set the current layer
+         * @param layer
+         */
         public void setLayer(int layer){
                 currentLayer=layer;
                 this.setChanged();
                 this.notifyObservers();
         }
+
+        /**
+         *
+         * @param layer
+         */
         public void addLayer(Layer layer){
                 layers.add(layer);
                 this.setChanged();
                 this.notifyObservers();
                 System.out.println(layers.size());
         }
+
+        /**
+         * switch between layers
+         * @param newLayer
+         */
         public void changeLayer(int newLayer){
                 currentLayer=newLayer;
         }
+
+        /**
+         * move the layer one level up
+         */
         public void moveLayerUp(){
                 if (currentLayer == 0) {
                         System.out.println("The layer is already at the top and " +
@@ -102,6 +189,10 @@ public class PaintModel extends Observable {
                         update();
                 }
         }
+
+        /**
+         * move the layer one level down
+         */
         public void moveLayerDown(){
                 if (currentLayer == layers.size() - 1) {
                         System.out.println("The layer is already at the buttom and" +
@@ -114,9 +205,18 @@ public class PaintModel extends Observable {
                         update();
                 }
         }
+
+        /**
+         * Delete the selected layer
+         */
         public void deleteLayer(){
                 layers.remove(currentLayer);
         }
+
+        /**
+         *
+         * @return true if the current layer is valid
+         */
         public boolean onVaildLayer(){
                 return currentLayer >= 0;
         }

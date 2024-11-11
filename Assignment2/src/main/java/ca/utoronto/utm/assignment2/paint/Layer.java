@@ -39,15 +39,29 @@ public class Layer {
     public void addCommand(ShapeDrawingCommand command) {
         commands.add(command);
     }
+
+    /**
+     * remove the command in this.commands
+     * @param command
+     */
     public void removeCommand(Command command) {
         commands.remove(command);
     }
+
+    /**
+     *
+     * @return the last shape
+     */
     public Shape getLastShape(){
         if(commands.size()>0) {return commands.get(commands.size()-1).getShape();
         }
 
         return null;
     }
+
+    /**
+     * execute the commands
+     */
     public void execute() {
         for (Command command : commands) {
             command.execute();

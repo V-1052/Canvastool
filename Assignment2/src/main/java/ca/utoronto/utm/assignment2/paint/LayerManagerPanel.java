@@ -19,6 +19,9 @@ import java.util.Observable;
 import java.util.Observer;
 import javafx.scene.Node;
 
+/**
+ * LayerManagerPanel allows users to operate between layers
+ */
 public class LayerManagerPanel extends BorderPane implements EventHandler<MouseEvent>,
         Observer {
     private View view;
@@ -27,6 +30,10 @@ public class LayerManagerPanel extends BorderPane implements EventHandler<MouseE
     private TextField newLayerNameField;
     private ArrayList<Layer> layers;
 
+    /**
+     * Construct a new LayerManagerPanel
+     * @param model
+     */
     public LayerManagerPanel(PaintModel model) {
         this.model = model;
         this.model.addObserver(this);
@@ -74,6 +81,10 @@ public class LayerManagerPanel extends BorderPane implements EventHandler<MouseE
         update(null, null);
     }
 
+    /**
+     *
+     * @param event
+     */
     @Override
     public void handle(MouseEvent event) {
         int selectedIndex = Listview.getSelectionModel().getSelectedIndex();
@@ -84,6 +95,12 @@ public class LayerManagerPanel extends BorderPane implements EventHandler<MouseE
         }
     }
 
+    /**
+     * Update the layer
+     * @param o     the observable object.
+     * @param arg   an argument passed to the {@code notifyObservers}
+     *                 method.
+     */
     @Override
     public void update(Observable o, Object arg) {
         Listview.getItems().clear();

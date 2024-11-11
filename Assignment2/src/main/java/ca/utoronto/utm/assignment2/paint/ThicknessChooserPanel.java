@@ -7,9 +7,17 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 
+/**
+ * ThicknessChooserPanel allows the user to choose the thickness of the line and brush/eraser
+ */
 public class ThicknessChooserPanel extends GridPane implements EventHandler<ActionEvent> {
     private View view;
     private Button selectedButton;
+
+    /**
+     * Construct a new ThicknessChooserPanel object
+     * @param view
+     */
     public ThicknessChooserPanel(View view) {
         this.view = view;
 
@@ -89,6 +97,11 @@ public class ThicknessChooserPanel extends GridPane implements EventHandler<Acti
         selectedButton.setStyle("-fx-border-color: transparent; -fx-focus-color: transparent;  -fx-border-color: darkblue; -fx-border-width: 2; -fx-border-radius: 5;");
 
     }
+
+    /**
+     * handle mouse clicks on the buttons
+     * @param event
+     */
     @Override
     public void handle(ActionEvent event) {
         if (selectedButton != null) {

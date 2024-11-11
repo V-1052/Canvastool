@@ -20,7 +20,6 @@ public class TriangleDrawingStrategy extends DrawingStrategy {
             triangle.setColor(model.getColor());
             triangle.setOutline(model.getOutline());
             model.addShape(triangle);
-
         }
         else{
             Point start = new Point(e.getX(), e.getY());

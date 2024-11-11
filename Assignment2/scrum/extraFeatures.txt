@@ -18,4 +18,45 @@ Description:
 Reference: 
 	(list of the BUG/US involved in creating this feature)
 --------------------------------------------------------------------------------
-...
+FeatureName: Undo Feature
+
+Description:
+    The Undo feature allows users to revert recent actions within the currently
+    selected layer on the canvas. Each layer maintains its own independent undo
+    history, ensuring that users can make changes specific to a single layer
+    without affecting the content of other layers. This feature provides greater
+    control over complex compositions, making it easier to correct mistakes or
+    modify the design step-by-step within a specific layer.
+
+Reference:
+    US4.016,
+--------------------------------------------------------------------------------
+FeatureName: Redo Feature
+
+Description:
+    The Redo feature enables users to reapply previously undone actions within
+    the currently selected layer, restoring any changes they chose to reverse.
+    Each layer has its own redo history, meaning users can control layer-specific
+    content without impacting other layers. This feature allows for flexible
+    adjustment, as users can selectively undo and redo actions to refine the
+    design of individual layers in a multi-layered project.
+
+Reference:
+    US4.017
+--------------------------------------------------------------------------------
+FeatureName: Layer Manager
+
+Description:
+    The Layer Manager feature provides an organized interface for managing
+    multiple layers within a drawing.
+    The Layer Manager ensures that users can work independently within each
+    layer, adjusting specific elements without impacting other parts of their
+    artwork.
+    A key functionality of the Layer Manager is the ability to move layers
+    up or down in the layer stack, allowing users to control the stacking
+    order and create overlapping effects.
+
+Reference:
+    US4.013, US4.016, US4.017, BUG4.001, BUG4.002
+--------------------------------------------------------------------------------
+

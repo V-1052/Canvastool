@@ -1,163 +1,142 @@
 # Fill in, commit and push each day.
-Member name:      email:     utorid:   
+Member name: YANMING ZHAO   email: yanming.zhao@mail.utoronto.ca  utorid: zhaoy439
 
-Oct 14,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Oct 14, 2024
+    What I did yesterday: Reviewed project requirements and set up the development environment.
+    What I will do today: Begin implementation of US1.001 (Draw Circle).
+    Obstacles I face: Ensuring that the circle center aligns with the cursor.
 
-Oct 15,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Oct 15, 2024
+    What I did yesterday: Implemented circle drawing functionality for US1.001.
+    What I will do today: Start developing US1.002 (Draw Circle Feedback).
+    Obstacles I face: Achieving smooth feedback rendering during drag.
 
-Oct 16,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Oct 16, 2024
+    What I did yesterday: Added feedback preview for US1.002.
+    What I will do today: Begin implementation of US1.003 (Draw Rectangle).
+    Obstacles I face: Managing rectangle dimensions based on drag direction.
 
-Oct 17,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Oct 17, 2024
+    What I did yesterday: Completed basic rectangle drawing for US1.003.
+    What I will do today: Implement rectangle feedback (US1.004).
+    Obstacles I face: Ensuring feedback aligns accurately with mouse movement.
 
-Oct 18,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Oct 18, 2024
+    What I did yesterday: Finished rectangle feedback for US1.004.
+    What I will do today: Begin implementing US2.211 (Draw Square).
+    Obstacles I face: Calculating square side length from diagonal drag input.
 
-Oct 19,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Oct 19, 2024
+    What I did yesterday: Completed square drawing for US2.211.
+    What I will do today: Add square feedback preview for US2.212.
+    Obstacles I face: Aligning preview with drag, ensuring square proportions.
 
-Oct 20,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Oct 20, 2024
+    What I did yesterday: Finalized square feedback for US2.212.
+    What I will do today: Participate in architecture discussion for Sprint 1.
+    Obstacles I face: Aligning architecture for flexibility with upcoming features.
 
-Oct 21,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Oct 21, 2024
+    What I did yesterday: Discussed architecture adjustments for Sprint 1.
+    What I will do today: Begin implementing US2.231 (Draw Triangle).
+    Obstacles I face: Managing triangle coordinates based on drag behavior.
 
-Oct 22,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Oct 22, 2024
+    What I did yesterday: Completed initial triangle drawing for US2.231.
+    What I will do today: Add feedback preview for US2.232 (Draw Triangle Feedback).
+    Obstacles I face: Ensuring feedback updates in real-time during the drag.
 
-Oct 23,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Oct 23, 2024
+    What I did yesterday: Finished feedback for triangle drawing (US2.232).
+    What I will do today: Start refactoring for modularity (BUG3.303).
+    Obstacles I face: Structuring the codebase to support future expansions.
 
-Oct 24,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Oct 24, 2024
+    What I did yesterday: Refactored code for better modularity (BUG3.303).
+    What I will do today: Begin developing US3.005 (Color Selector).
+    Obstacles I face: Integrating color selection smoothly into drawing flow.
 
-Oct 25,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Oct 25, 2024
+    What I did yesterday: Implemented basic color selector for US3.005.
+    What I will do today: Test color selector integration with different shapes.
+    Obstacles I face: Ensuring consistent color application across shapes.
 
-Oct 26,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Oct 26, 2024
+    What I did yesterday: Tested color selector across different shapes.
+    What I will do today: Implement line thickness selector for US4.007.
+    Obstacles I face: Adapting line thickness setting to various shapes.
 
-Oct 27,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Oct 27, 2024
+    What I did yesterday: Completed line thickness selector (US4.007); wrapped up Sprint 2 tasks.
+    What I will do today: Finalize Sprint 2 review and confirm stability.
+    Obstacles I face: Ensuring all features are functional and bug-free.
 
-Oct 28,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Oct 28, 2024
+    What I did yesterday: Completed Sprint 2 review and feature testing.
+    What I will do today: Start work on BUG4.002 (Fix curve and eraser/brush tool issues).
+    Obstacles I face: Identifying the root cause of tool malfunctions after merge.
 
-Oct 29,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Oct 29, 2024
+    What I did yesterday: Investigated and fixed issues with curves and tools (BUG4.002).
+    What I will do today: Begin implementation of US4.013 (Layer Management).
+    Obstacles I face: Structuring Layer Manager for flexible reordering and visibility.
 
-Oct 30,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Oct 30, 2024
+    What I did yesterday: Built the base structure for Layer Manager (US4.013).
+    What I will do today: Add functionality to lock and hide layers in Layer Manager.
+    Obstacles I face: Ensuring lock and hide states don’t affect editing.
 
-Oct 31,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Oct 31, 2024
+    What I did yesterday: Completed lock and hide functionality for layers.
+    What I will do today: Implement undo functionality for each layer (US4.016).
+    Obstacles I face: Managing independent undo stacks per layer.
 
-Nov 1,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Nov 1, 2024
+    What I did yesterday: Implemented undo feature for layers (US4.016).
+    What I will do today: Test undo functionality across multiple layers.
+    Obstacles I face: Ensuring undo history is isolated per layer.
 
-Nov 2,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Nov 2, 2024
+    What I did yesterday: Tested undo across layers and fixed minor issues.
+    What I will do today: Begin implementing redo functionality (US4.017).
+    Obstacles I face: Syncing redo with undo for each layer.
 
-Nov 3,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Nov 3, 2024
+    What I did yesterday: Completed redo functionality for layers (US4.017).
+    What I will do today: Conduct final Sprint 3 review and document findings.
+    Obstacles I face: Ensuring all layer-specific features are functional.
 
-Nov 4,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Nov 4, 2024
+    What I did yesterday: Reviewed Sprint 3 and began preparing Sprint 4 tasks.
+    What I will do today: Start implementing US4.031 (New Canvas).
+    Obstacles I face: Managing multiple canvases without performance loss.
 
-Nov 5,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Nov 5, 2024
+    What I did yesterday: Implemented basic new canvas functionality for US4.031.
+    What I will do today: Test new canvas with multiple layers and tools.
+    Obstacles I face: Ensuring seamless switching between canvases.
 
-Nov 6,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Nov 6, 2024
+    What I did yesterday: Completed tests for multiple canvases.
+    What I will do today: Refine Layer Manager interactions (US4.013).
+    Obstacles I face: Handling edge cases with multiple active canvases.
 
-Nov 7,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Nov 7, 2024
+    What I did yesterday: Refined Layer Manager to handle multiple canvases.
+    What I will do today: Document architecture updates for multi-canvas support.
+    Obstacles I face: Detailing all recent architecture changes.
 
-Nov 8,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Nov 8, 2024
+    What I did yesterday: Finalized documentation for Layer Manager and new canvas.
+    What I will do today: Review all components for final deployment.
+    Obstacles I face: Ensuring that every feature is thoroughly tested.
 
-Nov 9,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
+Nov 9, 2024
+    What I did yesterday: Completed final code review and tests.
+    What I will do today: Push final version to repository and monitor initial feedback.
+    Obstacles I face: Ready to address any immediate feedback post-deployment.
 
-Nov 10,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
-
-Nov 11,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
-
-Nov 12,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
-
-Nov 13,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
-
-Nov 14,2024
-	What I did yesterday:
-	What I will do today:
-	Obstacles I face:
-
+Nov 10, 2024
+    What I did yesterday: Monitored deployment and reviewed initial feedback.
+    What I will do today: Archive the project and finalize documentation.
+    Obstacles I face: Ensuring final documentation is comprehensive for archival.

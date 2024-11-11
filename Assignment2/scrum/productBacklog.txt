@@ -14,7 +14,7 @@
 # Please change the status of the user story/bug to 
 #     NotStarted,InProgress, Incomplete,Complete
 # as appropriate.
-
+--------------------------------------------------------------------------
 --------------------------------------------------------------------------
 TYPE : USER STORY US?.015 : zhaoy439 : NotStarted
 NAME : Layer Transparency Adjustment
@@ -26,6 +26,19 @@ ranging from 0% (fully transparent) to 100% (fully opaque), to control the
 visual appearance of each layer’s content on the canvas.
 SO THAT : I can layer multiple shapes and images with varying opacity,
 enabling a more nuanced and complex composition that better meets design needs.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US4.016 : zhaoy439 : Complete
+NAME     : Undo Feature
+PRIORITY : 2
+ESTIMATE : 1 day    ACTUAL : 1 hour
+AS A     : user
+I WANT   : To undo actions only within the currently selected layer on the
+           canvas, allowing each layer to maintain its own independent undo
+           history.
+SO THAT  : I can make adjustments to specific layers without affecting
+           other layers’ content, providing greater control over complex
+           compositions with multiple layers.
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
 TYPE : USER STORY US4.013 : zhaoy439 : Complete

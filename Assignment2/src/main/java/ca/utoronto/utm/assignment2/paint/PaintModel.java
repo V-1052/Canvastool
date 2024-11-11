@@ -91,6 +91,15 @@ public class PaintModel extends Observable {
         public void changeLayer(int newLayer){
                 currentLayer=newLayer;
         }
+        public void undo(){
+                if (onVaildLayer()){
+                        layers.get(currentLayer).undo();
+                        update();
+                }
+                else {
+                        System.out.println("Layer not valid");
+                }
+        }
         public void moveLayerUp(){
                 if (currentLayer == 0) {
                         System.out.println("The layer is already at the top and " +

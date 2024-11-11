@@ -125,3 +125,16 @@ ISSUE    : Users are unable to draw curves on the canvas, and both the
            within the drawing and erasing functionalities.
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
+TYPE     : USER STORY US4.016 : zhaoy439 : Complete
+NAME     : Undo Feature
+PRIORITY : 2
+ESTIMATE : 1 day    ACTUAL : 1 hour
+AS A     : user
+I WANT   : To undo actions only within the currently selected layer on the
+           canvas, allowing each layer to maintain its own independent undo
+           history.
+SO THAT  : I can make adjustments to specific layers without affecting
+           other layers’ content, providing greater control over complex
+           compositions with multiple layers.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------

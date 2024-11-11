@@ -14,97 +14,7 @@
 # Please change the status of the user story/bug to 
 #     NotStarted,InProgress, Incomplete,Complete
 # as appropriate.
---------------------------------------------------------------------------
---------------------------------------------------------------------------
-TYPE : USER STORY US?.015 : zhaoy439 : NotStarted
-NAME : Layer Transparency Adjustment
-PRIORITY : 3
-ESTIMATE : 2 days ACTUAL :
-AS A : user
-I WANT : To adjust the transparency level of each layer independently,
-ranging from 0% (fully transparent) to 100% (fully opaque), to control the
-visual appearance of each layer’s content on the canvas.
-SO THAT : I can layer multiple shapes and images with varying opacity,
-enabling a more nuanced and complex composition that better meets design needs.
---------------------------------------------------------------------------
---------------------------------------------------------------------------
-TYPE     : USER STORY US4.016 : zhaoy439 : Complete
-NAME     : Undo Feature
-PRIORITY : 2
-ESTIMATE : 1 day    ACTUAL : 1 hour
-AS A     : user
-I WANT   : To undo actions only within the currently selected layer on the
-           canvas, allowing each layer to maintain its own independent undo
-           history.
-SO THAT  : I can make adjustments to specific layers without affecting
-           other layers’ content, providing greater control over complex
-           compositions with multiple layers.
---------------------------------------------------------------------------
---------------------------------------------------------------------------
-TYPE : USER STORY US4.013 : zhaoy439 : Complete
-NAME : Layer Management
-PRIORITY : 3
-ESTIMATE : 2 days  ACTUAL : 1 day
-AS A : user
-I WANT : To organize different elements of my drawing into layers, where
-I can lock, hide, or reorder layers.
-SO THAT : I can manage complex drawings more effectively without affecting
-other parts of my artwork.
---------------------------------------------------------------------------
---------------------------------------------------------------------------
-TYPE     : USER STORY US4.017 : zhaoy439 : Complete
-NAME     : Redo Feature
-PRIORITY : 2
-ESTIMATE : 1 day    ACTUAL : 1 hour
-AS A     : user
-I WANT   : To redo actions only within the currently selected layer on the
-           canvas, allowing each layer to maintain its own independent redo
-           history.
-SO THAT  : I can easily reapply changes that were previously undone within
-           specific layers without impacting other layers, enhancing control
-           and flexibility in managing complex, multi-layer compositions.
---------------------------------------------------------------------------
---------------------------------------------------------------------------
-TYPE : USER STORY US?.014 : zhaoy439 : NotStarted
-NAME : Custom Canvas Size
-PRIORITY : 3
-ESTIMATE : 1 days ACTUAL :
-AS A : user
-I WANT : To define a custom canvas size upon creating a new project or modify
- the dimensions of the current canvas at any stage during the project.
-SO THAT : I can tailor the canvas to the specific requirements of different
-outputs, such as web, print, or social media, enhancing flexibility in how
-I prepare and display my designs.
---------------------------------------------------------------------------
---------------------------------------------------------------------------
-TYPE : USER STORY US?.015 : zhaoy439 : NotStarted
-NAME : Export in Multiple Formats
-PRIORITY : 3
-ESTIMATE : 1 day ACTUAL :
-AS A : user
-I WANT : To export my completed artwork in various file formats, such as
-PNG, JPEG, SVG, and PDF, to accommodate different use cases and platforms.
-SO THAT : I can seamlessly transfer my designs across applications, ensuring
-high-quality outputs suitable for print, digital media, or further vector
-editing as required.
---------------------------------------------------------------------------
---------------------------------------------------------------------------
-TYPE     : BUG BUG4.001 : zhaoy439 : Complete
-NAME     : Unable to Draw on Canvas after Merge
-PRIORITY : 2
-ESTIMATE : 3 hours    ACTUAL : 1 hour
-ISSUE    : After the recent merge in Sprint 4, clicking on the canvas
-           does not result in any drawing action.
 
-           **Suspected Cause**: The recent merge may have overwritten or
-           altered critical parts of the event handling code in
-           `PaintPanel`. This could involve modifications in mouse
-           listeners or initialization methods that trigger drawing actions.
-           Additionally, conflicts during the merge might have affected
-           state management in `ShapeChooserPanel` or `PaintPanel`,
-           resulting in the canvas not registering clicks for drawing.
---------------------------------------------------------------------------
---------------------------------------------------------------------------
 # COMPLETED USER STORIES/BUGS BELOW ###########################################
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
@@ -413,6 +323,59 @@ ISSUE    : The stored file type is incorrect, and the opened graphic cannot
 coexist with the new graphic
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
+TYPE     : USER STORY US4.016 : zhaoy439 : Complete
+NAME     : Undo Feature
+PRIORITY : 2
+ESTIMATE : 1 day    ACTUAL : 1 hour
+AS A     : user
+I WANT   : To undo actions only within the currently selected layer on the
+           canvas, allowing each layer to maintain its own independent undo
+           history.
+SO THAT  : I can make adjustments to specific layers without affecting
+           other layers’ content, providing greater control over complex
+           compositions with multiple layers.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE : USER STORY US4.013 : zhaoy439 : Complete
+NAME : Layer Management
+PRIORITY : 3
+ESTIMATE : 2 days  ACTUAL : 1 day
+AS A : user
+I WANT : To organize different elements of my drawing into layers, where
+I can lock, hide, or reorder layers.
+SO THAT : I can manage complex drawings more effectively without affecting
+other parts of my artwork.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US4.017 : zhaoy439 : Complete
+NAME     : Redo Feature
+PRIORITY : 2
+ESTIMATE : 1 day    ACTUAL : 1 hour
+AS A     : user
+I WANT   : To redo actions only within the currently selected layer on the
+           canvas, allowing each layer to maintain its own independent redo
+           history.
+SO THAT  : I can easily reapply changes that were previously undone within
+           specific layers without impacting other layers, enhancing control
+           and flexibility in managing complex, multi-layer compositions.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : BUG BUG4.001 : zhaoy439 : Complete
+NAME     : Unable to Draw on Canvas after Merge
+PRIORITY : 2
+ESTIMATE : 3 hours    ACTUAL : 1 hour
+ISSUE    : After the recent merge in Sprint 4, clicking on the canvas
+           does not result in any drawing action.
+
+           **Suspected Cause**: The recent merge may have overwritten or
+           altered critical parts of the event handling code in
+           `PaintPanel`. This could involve modifications in mouse
+           listeners or initialization methods that trigger drawing actions.
+           Additionally, conflicts during the merge might have affected
+           state management in `ShapeChooserPanel` or `PaintPanel`,
+           resulting in the canvas not registering clicks for drawing.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
 TYPE     : USER STORY US4.031 : xiejinc1 : Completed
 NAME     : New canvas
 PRIORITY : 4
@@ -455,4 +418,41 @@ ISSUE    : Users are unable to draw curves on the canvas, and both the
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
 # OMITTED USER STORIES/BUGS BELOW   ###########################################
-
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE : USER STORY US?.014 : zhaoy439 : NotStarted
+NAME : Custom Canvas Size
+PRIORITY : 3
+ESTIMATE : 1 days ACTUAL :
+AS A : user
+I WANT : To define a custom canvas size upon creating a new project or modify
+ the dimensions of the current canvas at any stage during the project.
+SO THAT : I can tailor the canvas to the specific requirements of different
+outputs, such as web, print, or social media, enhancing flexibility in how
+I prepare and display my designs.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE : USER STORY US?.015 : zhaoy439 : NotStarted
+NAME : Export in Multiple Formats
+PRIORITY : 3
+ESTIMATE : 1 day ACTUAL :
+AS A : user
+I WANT : To export my completed artwork in various file formats, such as
+PNG, JPEG, SVG, and PDF, to accommodate different use cases and platforms.
+SO THAT : I can seamlessly transfer my designs across applications, ensuring
+high-quality outputs suitable for print, digital media, or further vector
+editing as required.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE : USER STORY US?.015 : zhaoy439 : NotStarted
+NAME : Layer Transparency Adjustment
+PRIORITY : 3
+ESTIMATE : 2 days ACTUAL :
+AS A : user
+I WANT : To adjust the transparency level of each layer independently,
+ranging from 0% (fully transparent) to 100% (fully opaque), to control the
+visual appearance of each layer’s content on the canvas.
+SO THAT : I can layer multiple shapes and images with varying opacity,
+enabling a more nuanced and complex composition that better meets design needs.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------

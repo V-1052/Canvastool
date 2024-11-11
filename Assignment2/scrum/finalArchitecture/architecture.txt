@@ -47,34 +47,34 @@
 	
 # Design Patterns Used (collections of classes into DP)
 --------------------------------------------------------------------------------
-Strategy: DrawingStrategy(interface)
-          BrushDrawingStrategy
-          CircleDrawingStrategy
-          CurveDrawingStrategy
-          EraserDrawingStrategy
-          OvalDrawingStrategy
-          PolylineDrawingStrategy
-          RectangleDrawingStrategy
-          SquareDrawingStrategy
-          SquiggleDrawingStrategy
-          TriangleDrawingStrategy
-Command: Command
-         NewCommand
-         OpenCommand
-         SaveCommand
-         ShapeDrawingCommand
-Factory: DrawingStrategyFactory
-         BrushDrawingStrategy
-         CircleDrawingStrategy
-         CurveDrawingStrategy
-         DrawingStrategy (interface)
-         EraserDrawingStrategy
-         OvalDrawingStrategy
-         PolylineDrawingStrategy
-         RectangleDrawingStrategy
-         SquareDrawingStrategy
-         SquiggleDrawingStrategy
-         TriangleDrawingStrategy
+Strategy Pattern: DrawingStrategy(interface)
+                  BrushDrawingStrategy
+                  CircleDrawingStrategy
+                  CurveDrawingStrategy
+                  EraserDrawingStrategy
+                  OvalDrawingStrategy
+                  PolylineDrawingStrategy
+                  RectangleDrawingStrategy
+                  SquareDrawingStrategy
+                  SquiggleDrawingStrategy
+                  TriangleDrawingStrategy
+Command Pattern: Command
+                 NewCommand
+                 OpenCommand
+                 SaveCommand
+                 ShapeDrawingCommand
+Factory Pattern: DrawingStrategyFactory
+                 BrushDrawingStrategy
+                 CircleDrawingStrategy
+                 CurveDrawingStrategy
+                 DrawingStrategy (interface)
+                 EraserDrawingStrategy
+                 OvalDrawingStrategy
+                 PolylineDrawingStrategy
+                 RectangleDrawingStrategy
+                 SquareDrawingStrategy
+                 SquiggleDrawingStrategy
+                 TriangleDrawingStrategy
 --------------------------------------------------------------------------------
 # High Level Architecture Discussion
 

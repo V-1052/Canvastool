@@ -18,7 +18,6 @@ public class Shape {
     private int thickness=1;
     private String type;
 
-
     /**
      * Construct a new shape
      * @param start

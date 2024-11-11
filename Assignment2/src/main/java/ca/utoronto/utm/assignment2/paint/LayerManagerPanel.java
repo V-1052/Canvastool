@@ -13,7 +13,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.text.Text;
-
+import javafx.scene.control.ListCell;
 import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
@@ -121,9 +121,10 @@ public class LayerManagerPanel extends BorderPane implements EventHandler<MouseE
     @Override
     public void update(Observable o, Object arg) {
         Listview.getItems().clear();
-        for (int i=0; i<layers.size(); i++) {
+        for (int i = 0; i < layers.size(); i++) {
             Label label = new Label(layers.get(i).getName());
-            if(i==model.getCurrentLayer()) {
+            if (i == model.getCurrentLayer()) {
+                // Wrap the label in an HBox and apply additional components (e.g., up/down buttons)
                 Button down = new Button("down");
                 down.setStyle(
                         "-fx-shape: 'M 360 360 L 340 280 L 360 300 L 380 280 L 360 360 '; " +
@@ -154,9 +155,15 @@ public class LayerManagerPanel extends BorderPane implements EventHandler<MouseE
                 });
                 HBox hBox = new HBox(label, up, down);
                 hBox.setPadding(new Insets(10));
-                Listview.getItems().addAll(hBox);
+
+                // Apply border style to the selected layer
+                hBox.setStyle("-fx-border-color: blue; -fx-border-width: 2; -fx-border-radius: 5;");
+                Listview.getItems().add(hBox);
+            } else {
+                // For non-selected layers, just add the label without border
+                label.setStyle("-fx-padding: 5;");
+                Listview.getItems().add(label);
             }
-            else{Listview.getItems().addAll(label);}
         }
     }
 }

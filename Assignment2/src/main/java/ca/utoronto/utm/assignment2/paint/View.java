@@ -27,6 +27,7 @@ public class View extends Canvas implements EventHandler<ActionEvent>, Observer 
         private ThicknessChooserPanel thicknessChooserPanel;
         private LayerManagerPanel layerManagerPanel;
         public View(PaintModel model, Stage stage) {
+
             this.paintModel = model;
             this.paintPanel = new PaintPanel(this.paintModel);
             this.shapeChooserPanel = new ShapeChooserPanel(this);
@@ -159,6 +160,8 @@ public class View extends Canvas implements EventHandler<ActionEvent>, Observer 
                         openCommand.execute();
                         paintModel.update();
                     }
+                }else if (command.equals("Undo")) {
+                    paintModel.undo();
                 }
         }
     public void update(Observable o, Object arg) {

@@ -26,6 +26,9 @@ public class Layer {
 
         return null;
     }
+    public void undo(){
+        commands.remove(commands.size()-1);
+    }
     public void execute() {
         for (Command command : commands) {
             command.execute();

@@ -46,7 +46,7 @@ public class ShapeDrawingCommand implements Command {
         g2d.setLineWidth(shape.getThickness());
         g2d.setFill(shape.getColor());
         g2d.setStroke(shape.getColor());
-        if (shape instanceof Circle) {
+        if (shape.getType().equals("Circle")) {
             double x = shape.getStart().x;
             double y = shape.getStart().y;
             double radius = ((Circle)shape).getRadius();
@@ -56,7 +56,7 @@ public class ShapeDrawingCommand implements Command {
                 g2d.fillOval(x - radius, y - radius, radius * 2, radius * 2);
             }
         }
-        else if(shape instanceof Rectangle){
+        else if(shape.getType().equals("Rectangle")){
             Rectangle r = (Rectangle)shape;
             double x = Math.min(r.getStart().x, r.getEnd().x);
             double y = Math.min(r.getStart().y, r.getEnd().y);
@@ -68,7 +68,7 @@ public class ShapeDrawingCommand implements Command {
                 g2d.fillRect(x, y, w, h);
             }
         }
-        else if(shape instanceof Square){
+        else if(shape.getType().equals("Square")){
             Square s = (Square)shape;
             double x = Math.min(s.getStart().x, s.getEnd().x);
             double y = Math.min(s.getStart().y, s.getEnd().y);
@@ -100,7 +100,7 @@ public class ShapeDrawingCommand implements Command {
                 g2d.fillRect(s.getStart().x-side,  s.getStart().y-side, side, side);
             }
         }
-        else if(shape instanceof Oval){
+        else if(shape.getType().equals("Oval")){
             Oval oval = (Oval)shape;
             double x = Math.min(oval.getStart().x, oval.getEnd().x);
             double y = Math.min(oval.getStart().y, oval.getEnd().y);
@@ -112,7 +112,7 @@ public class ShapeDrawingCommand implements Command {
                 g2d.fillOval(x, y, w, h);
             }
         }
-        else if(shape instanceof Triangle){
+        else if(shape.getType().equals("Triangle")){
             Triangle triangle = (Triangle)shape;
             if ((triangle.getNumPoints()==1)){
                 ArrayList<Point> triangles = triangle.getPoints();
@@ -138,7 +138,7 @@ public class ShapeDrawingCommand implements Command {
                                 triangles.get(1).y, triangles.get(2).y}, 3);
             }
         }
-        else if(shape instanceof Squiggle){
+        else if(shape.getType().equals("Squiggle")){
             Squiggle squiggle = (Squiggle)shape;
             ArrayList<Point> points = squiggle.getPoints();
             for (int i = 0; i < points.size() - 1; i++) {
@@ -150,7 +150,7 @@ public class ShapeDrawingCommand implements Command {
                 }
             }
         }
-        else if(shape instanceof Polyline){
+        else if(shape.getType().equals("Polyline")){
             Polyline polyline = (Polyline)shape;
             ArrayList<Point> points = polyline.getPoints();
             for (int i = 0; i < points.size() - 1; i++) {
@@ -162,7 +162,7 @@ public class ShapeDrawingCommand implements Command {
                 }
             }
         }
-        else if(shape instanceof Curve){//instanceof should be changed
+        else if(shape.getType().equals("Curve")){//instanceof should be changed
             Curve curve = (Curve)shape;
             ArrayList<Point> points = curve.getPoints();
 
@@ -188,14 +188,14 @@ public class ShapeDrawingCommand implements Command {
                     prevY = y;
                 }
             }
-        }else if (shape instanceof Brush) {
+        }else if (shape.getType().equals("Brush")) {
             Brush brush = (Brush) shape;
             ArrayList<Point> points = brush.getPoints();
             for (Point p : points) {
                 g2d.fillOval(p.x - 2 * shape.getThickness(), p.y - 2 * shape.getThickness(),
                         4 * shape.getThickness(), 4 * shape.getThickness());
             }
-        } else if (shape instanceof Eraser) {
+        } else if (shape.getType().equals("Eraser")) {
             Eraser eraser = (Eraser) shape;
             ArrayList<Point> points = eraser.getPoints();
             for (Point p : points) {

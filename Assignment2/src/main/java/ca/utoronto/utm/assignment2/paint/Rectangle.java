@@ -10,7 +10,6 @@ import javafx.scene.paint.Color;
 public class Rectangle extends Shape{
     private double width;
     private double height;
-    private String type = "Rectangle";
 
     /**
      * Construct a new rectangle object
@@ -27,6 +26,7 @@ public class Rectangle extends Shape{
         setEnd(endpoint);
         width = getEnd().x - getStart().x;
         height = getEnd().y - getStart().y;
+        this.setType("Rectangle");
     }
 
     /**

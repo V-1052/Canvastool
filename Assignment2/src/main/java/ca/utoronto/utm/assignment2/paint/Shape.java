@@ -148,4 +148,9 @@ public class Shape {
      */
     public String getType() {return type;}
 
+    /**
+     * Set the type
+     * @param type
+     */
+    public void setType(String type) {this.type = type;}
 }

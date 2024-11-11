@@ -20,8 +20,6 @@ import java.util.Observer;
  * The view of the application
  */
 public class View extends Canvas implements EventHandler<ActionEvent>, Observer {
-
-
         private PaintModel paintModel;
         private PaintPanel paintPanel;
         private ShapeChooserPanel shapeChooserPanel;

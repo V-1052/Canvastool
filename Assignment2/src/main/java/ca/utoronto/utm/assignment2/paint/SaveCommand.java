@@ -66,14 +66,14 @@ public class SaveCommand implements Command {
             sb.append(",").append(point.x).append(",").append(point.y);
         }
 
-        if (shape instanceof Circle) {
+        if (shape.getType().equals("Circle")) {
             Circle circle = (Circle) shape;
             sb.append(",").append(circle.getRadius());
-        } else if (shape instanceof Square) {
+        } else if (shape.getType().equals("Square")) {
             Square square = (Square) shape;
             sb.append(",").append(square.getWidth())
               .append(",").append(square.getHeight());
-        } else if (shape instanceof Rectangle) {
+        } else if (shape.getType().equals("Rectangle")) {
             Rectangle rectangle = (Rectangle) shape;
             sb.append(",").append(rectangle.GetWidth())
                     .append(",").append(rectangle.GetHeight());

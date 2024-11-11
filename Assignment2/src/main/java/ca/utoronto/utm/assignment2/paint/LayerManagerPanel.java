@@ -91,8 +91,8 @@ public class LayerManagerPanel extends BorderPane implements EventHandler<MouseE
                         "-fx-padding: 5;"
         );
         Listview.setStyle(
-                "  -fx-selection-bar: pink;"
-                        + "  -fx-selection-bar-text: yellow;"
+                "  -fx-selection-bar:pink;"
+                        + "  -fx-selection-bar-text: black;"
         );
         Listview.setOnMouseClicked(this);
         update(null, null);
@@ -157,7 +157,8 @@ public class LayerManagerPanel extends BorderPane implements EventHandler<MouseE
                 hBox.setPadding(new Insets(10));
 
                 // Apply border style to the selected layer
-                hBox.setStyle("-fx-border-color: blue; -fx-border-width: 2; -fx-border-radius: 5;");
+                hBox.setStyle("-fx-border-color: darkblue; -fx-border-width: 2; " +
+                        "-fx-border-radius: 5;");
                 Listview.getItems().add(hBox);
             } else {
                 // For non-selected layers, just add the label without border

@@ -56,7 +56,6 @@ public class LayerManagerPanel extends BorderPane implements EventHandler<MouseE
             @Override
             public void handle(ActionEvent event) {
                 model.deleteLayer();
-                model.setLayer(-1);
             }
         });
         HBox controlButtons = new HBox(10, addLayerButton, deleteLayerButton);
